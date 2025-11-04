@@ -1,0 +1,383 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file    gpio.c
+  * @brief   This file provides code for the configuration
+  *          of all used GPIO pins.
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2024 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+
+/* Includes ------------------------------------------------------------------*/
+#include "gpio.h"
+
+/* USER CODE BEGIN 0 */
+#include "tim.h"
+//#include "spi.h"	// [Linus] SPI相關，目前沒有，後續再加
+//#include "PMIC_Control.h"	// [Linus] PMIC相關，後續再加
+//#include "CMD_DSP.h"	// [Linus] DSP相關，後續再加
+
+
+uint8_t DSP_working = 0;
+uint8_t LDD_working = 0;
+
+/* USER CODE END 0 */
+
+/*----------------------------------------------------------------------------*/
+/* Configure GPIO                                                             */
+/*----------------------------------------------------------------------------*/
+/* USER CODE BEGIN 1 */
+
+/* USER CODE END 1 */
+
+/** Configure pins
+     PB4(NJTRST)   ------> DEBUG_JTRST
+     PA15(JTDI)   ------> DEBUG_JTDI
+     PA14(JTCK/SWCLK)   ------> DEBUG_JTCK-SWCLK
+     PA13(JTMS/SWDIO)   ------> DEBUG_JTMS-SWDIO
+     PB3(JTDO/TRACESWO)   ------> DEBUG_JTDO-SWO
+     PC1   ------> ETH_MDC
+     PA2   ------> ETH_MDIO
+     PH12   ------> I2C4_SDA
+     PH11   ------> I2C4_SCL
+*/
+void MX_GPIO_Init(void)
+{
+
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+  /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOI_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
+  __HAL_RCC_GPIOD_CLK_ENABLE();
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOH_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+  __HAL_RCC_GPIOE_CLK_ENABLE();
+  __HAL_RCC_GPIOF_CLK_ENABLE();
+  __HAL_RCC_GPIOG_CLK_ENABLE();
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOI, EN_DCDC3V_Pin|EN_VDDIO_Pin|M_INT_Pin|I2C_SEL_Pin
+                          |MAX_CE_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOE, I2C_CE_Pin|Reset0_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOH, MAX_EN_Pin|LPM_R1_Pin|EN_3V_3_Pin|LD_RST_Pin
+                          |RESET_EX_VDAC2_Pin|RESET_EX_VDAC_Pin|LD_ON_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOA, MAX_CE2_Pin|EN_DCDC3V2_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOF, EN_5V5_Pin|Reset1_Pin|EN_3V_2_Pin|EN_3V_6_Pin
+                          |EN_1V5_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOC, EN_P72A_Pin|MODSELB1_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOG, EN_3V_5_Pin|MAX_EN2_Pin|EN_MPS_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(RSTL_DSP1_GPIO_Port, RSTL_DSP1_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOB, LPMode1_Pin|LPM_R0_Pin|EN_VTXDRV_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pins : PIPin PIPin PIPin PIPin
+                           PIPin */
+  GPIO_InitStruct.Pin = EN_DCDC3V_Pin|EN_VDDIO_Pin|M_INT_Pin|I2C_SEL_Pin
+                          |MAX_CE_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PDPin PDPin PDPin PDPin */
+  GPIO_InitStruct.Pin = OPRXLOS3_Pin|OPRXLOS4_Pin|OPRXLOS5_Pin|OPRXLOS7_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PCPin PCPin */
+  GPIO_InitStruct.Pin = OPRXLOS2_Pin|OPRXLOS1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PHPin PHPin */
+  GPIO_InitStruct.Pin = M_RSTn_Pin|RX_LOS0_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PtPin */
+  GPIO_InitStruct.Pin = OPRXLOS0_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(OPRXLOS0_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PtPin */
+  GPIO_InitStruct.Pin = M_LPWn_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(M_LPWn_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PEPin PEPin */
+  GPIO_InitStruct.Pin = I2C_CE_Pin|Reset0_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PHPin PHPin PHPin PHPin
+                           PHPin PHPin PHPin */
+  GPIO_InitStruct.Pin = MAX_EN_Pin|LPM_R1_Pin|EN_3V_3_Pin|LD_RST_Pin
+                          |RESET_EX_VDAC2_Pin|RESET_EX_VDAC_Pin|LD_ON_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PAPin PAPin */
+  GPIO_InitStruct.Pin = MAX_CE2_Pin|EN_DCDC3V2_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PFPin PFPin PFPin PFPin
+                           PFPin */
+  GPIO_InitStruct.Pin = EN_5V5_Pin|Reset1_Pin|EN_3V_2_Pin|EN_3V_6_Pin
+                          |EN_1V5_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOF, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PCPin PCPin */
+  GPIO_InitStruct.Pin = EN_P72A_Pin|MODSELB1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PGPin PGPin PGPin */
+  GPIO_InitStruct.Pin = EN_3V_5_Pin|MAX_EN2_Pin|EN_MPS_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PtPin */
+  GPIO_InitStruct.Pin = RSTL_DSP1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(RSTL_DSP1_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PtPin */
+  GPIO_InitStruct.Pin = MDC1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+  GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
+  HAL_GPIO_Init(MDC1_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PtPin */
+  GPIO_InitStruct.Pin = OPRXLOS6_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(OPRXLOS6_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PBPin PBPin PBPin */
+  GPIO_InitStruct.Pin = LPMode1_Pin|LPM_R0_Pin|EN_VTXDRV_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PtPin */
+  GPIO_InitStruct.Pin = REFDIV2_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(REFDIV2_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PtPin */
+  GPIO_InitStruct.Pin = MDIO1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+  GPIO_InitStruct.Alternate = GPIO_AF11_ETH;
+  HAL_GPIO_Init(MDIO1_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PHPin PHPin */
+  GPIO_InitStruct.Pin = I2C4_SDA_Pin|I2C4_SCL_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_OD;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Alternate = GPIO_AF4_I2C4;
+  HAL_GPIO_Init(GPIOH, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PtPin */
+  GPIO_InitStruct.Pin = RX_LOS1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(RX_LOS1_GPIO_Port, &GPIO_InitStruct);
+
+}
+
+/* USER CODE BEGIN 2 */
+void power_sequence(void)	//[DONE]
+{
+	// [Linus] IO相關，後續再加
+//	//Crystal_EN
+//	HAL_GPIO_WritePin(Crystal_EN_GPIO_Port, Crystal_EN_Pin, GPIO_PIN_SET);
+//
+//	delay_ms(1);
+//
+//	//P1V8_LDD
+//	HAL_GPIO_WritePin(P1V8_LDD_EN_GPIO_Port, P1V8_LDD_EN_Pin, GPIO_PIN_SET);
+//
+//	delay_ms(1);
+//
+//	//P3V63_LDD
+//	HAL_GPIO_WritePin(P3V63_LDD_EN_GPIO_Port, P3V63_LDD_EN_Pin, GPIO_PIN_SET);
+//
+//	delay_ms(1);
+//
+//	//P3V3_TIA
+//	HAL_GPIO_WritePin(P3V3_DC_EN_GPIO_Port, P3V3_DC_EN_Pin, GPIO_PIN_SET);
+//
+//	if (SW_Flag.COB_DSP)
+//	{
+//		delay_ms(1);
+//
+//		HAL_GPIO_WritePin(DSP_RESET_GPIO_Port, DSP_RESET_Pin, GPIO_PIN_RESET);
+//
+//		delay_ms(1);
+//
+//		//RGL_VDDIN_3P3(DSP_Enable)
+//		HAL_GPIO_WritePin(DSP_Enable_GPIO_Port, DSP_Enable_Pin, GPIO_PIN_SET);
+//
+//		delay_ms(5);
+//
+//		//ISL91212 Initial
+//		PMIC_init();
+//
+//		delay_ms(1);
+//
+//		//P0V75_DSP
+//		P0v75_EN;
+//
+//		delay_ms(1);
+//
+//		//P0V9_DSP
+//		P0v9_EN;
+//
+//		delay_ms(1);
+//
+//		//P1V8_DSP
+//		P1v8_EN;
+//
+//		DSP_Boot_FW();//ask DSP load FW from outer Flash
+//	}
+
+	PowerPinRefresh();
+}
+
+void power_sequence_lowpower_mode(void)	//[DONE]
+{
+	PowerPinRefresh();
+}
+
+void power_sequence_for_CDB_RUN(void) //[DONE]
+{
+	PowerPinRefresh();
+}
+
+
+void PowerPinRefresh(void)  //[DONE]
+{
+	// [Linus] IO相關，後續再加
+//	uint8_t levelTemp;
+//
+//	levelTemp = 0;
+//	levelTemp |= HAL_GPIO_ReadPin(REFDIV2_GPIO_Port, REFDIV2_Pin)			<< 0;
+//	levelTemp |= HAL_GPIO_ReadPin(P3V3_DC_EN_GPIO_Port, P3V3_DC_EN_Pin)		<< 1;
+//	levelTemp |= HAL_GPIO_ReadPin(P3V63_LDD_EN_GPIO_Port, P3V63_LDD_EN_Pin)	<< 2;
+//	levelTemp |= HAL_GPIO_ReadPin(ISL91212_EN_GPIO_Port, ISL91212_EN_Pin)	<< 3;
+//	levelTemp |= HAL_GPIO_ReadPin(Crystal_EN_GPIO_Port, Crystal_EN_Pin) 	<< 4;
+//	levelTemp |= HAL_GPIO_ReadPin(LDD_TXDIS1_GPIO_Port, LDD_TXDIS1_Pin)		<< 5;
+//	levelTemp |= HAL_GPIO_ReadPin(LDD_TXDIS2_GPIO_Port, LDD_TXDIS2_Pin) 	<< 6;
+//	levelTemp |= HAL_GPIO_ReadPin(DSP_MODSEL_GPIO_Port, DSP_MODSEL_Pin)		<< 7;
+//	DEBUG_MEMORY.PinControl[0] = levelTemp;
+//
+//	levelTemp = 0;
+//	levelTemp |= HAL_GPIO_ReadPin(DSP_LPMode_GPIO_Port, DSP_LPMode_Pin)		<< 0;
+//
+//	if(levelTemp & BIT0)
+//		IDENTIFY_PAGE[0x75] = DSP_STATUS_LOW_POWER_MODE;
+//	else
+//		IDENTIFY_PAGE[0x75] = DSP_STATUS_READY;
+//
+//	levelTemp |= HAL_GPIO_ReadPin(DSP_RESET_GPIO_Port, DSP_RESET_Pin)		<< 1;
+//	levelTemp |= HAL_GPIO_ReadPin(DSP_Enable_GPIO_Port, DSP_Enable_Pin)		<< 2;
+//	levelTemp |= HAL_GPIO_ReadPin(TIA_LOS1_GPIO_Port, TIA_LOS1_Pin)			<< 3;
+//	levelTemp |= HAL_GPIO_ReadPin(TIA_LOS2_GPIO_Port, TIA_LOS2_Pin)			<< 4;
+//	levelTemp |= HAL_GPIO_ReadPin(FLASH_HOLD_GPIO_Port, FLASH_HOLD_Pin)		<< 5;
+//	levelTemp |= HAL_GPIO_ReadPin(P1V8_LDD_EN_GPIO_Port, P1V8_LDD_EN_Pin)	<< 6;
+//	levelTemp |= HAL_GPIO_ReadPin(TIA_LPMODE_GPIO_Port, TIA_LPMODE_Pin)		<< 7;
+//	DEBUG_MEMORY.PinControl[1] = levelTemp;
+//
+//	levelTemp = 0;
+//	levelTemp |= HAL_GPIO_ReadPin(INT_GPIO_Port, INT_Pin)					<< 0;
+//	levelTemp |= HAL_GPIO_ReadPin(LPWn_GPIO_Port, LPWn_Pin)					<< 1;
+//	levelTemp |= PMIC_En_check(PMIC_P0V9_EN)								<< 2;
+//	levelTemp |= PMIC_En_check(PMIC_P0V75_EN)								<< 3;
+//	levelTemp |= PMIC_En_check(PMIC_P1V8_EN)								<< 4;
+//	DEBUG_MEMORY.PinControl[2] = levelTemp;
+//
+//	//Check DSP Pins working or not (i2c.master will Interrupt)
+//	if(	CHECK_PIN_CONTROL_0(ISL91212_EN_CHECK)	&& \
+//		CHECK_PIN_CONTROL_1(DSP_Enable_CHECK) )
+//	{
+//		DSP_working = 1;
+//	}
+//	else
+//	{
+//		DSP_working = 0;
+//	}
+//
+//	//Check LDD Pins working or not (i2c.master will Interrupt)
+//	if(	CHECK_PIN_CONTROL_1(P1V8_LDD_EN_CHECK) && \
+//		CHECK_PIN_CONTROL_0(P3V3_DC_EN_CHECK) && \
+//		CHECK_PIN_CONTROL_0(P3V63_LDD_EN_CHECK) )
+//	{
+//		LDD_working = 1;
+//	}
+//	else
+//	{
+//		LDD_working = 0;
+//	}
+}
+
+uint8_t DSP_WORKING(void) //[DONE]
+{
+	return DSP_working;
+}
+
+/* USER CODE END 2 */
