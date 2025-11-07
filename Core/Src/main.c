@@ -77,7 +77,7 @@ int main(void)
   /* USER CODE BEGIN 1 */
 	SCB->VTOR = (uint32_t)&_sfixed; //Redirect Interrupt pointer.
 
-//	CDB_LIVE_UPDATE = _CDB_Live_update_check();	// [Linus] CDB¬ÛÃö¡A«áÄò¦A¥[
+//	CDB_LIVE_UPDATE = _CDB_Live_update_check();	// [Linus] CDBï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½Aï¿½[
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -128,6 +128,49 @@ int main(void)
 //	  configure_memory_map_from_eeprom();
 //	#endif
 //	}
+
+	VccInit();
+	TemperatureInit();
+	delay_ms(150);
+	App_function_ini_and_config();
+
+//	monitor_LowPowerMode_init();
+
+//	if(CDB_LIVE_UPDATE)	//from CMD_0109 + Hitless Reset
+//	{
+//		CDB_Reset_Flag.Reset_Hitless_En = 0x00;    //Clear Hitless flag after jump.
+//		power_sequence_for_CDB_RUN();	//set each MCU's GPIO high
+//
+//		Init_Drivers_for_CDB_RUN();
+//		resampleADC();
+//	}
+//	else
+//	{
+//		if(LowPwrS()) ////If LowPwrs True, Enter ModuleLowPwr ;
+//		{
+//			LOWER_MEMORY.STATUS[1] = (LOWER_MEMORY.STATUS[1] & 0xF1) | MODULE_LOWPOWER_STATE;
+//			DEBUG_MEMORY.Now_State |= MODULE_LP;
+//			//Raise State Change Flag
+//			LOWER_MEMORY.L_ModuleStateChange |= BIT0;
+//			CheckMask(LOWER_MEMORY.L_ModuleStateChange & BIT0, MODULE_STATE_CHANGE_INT, LOWER_MEMORY.M_ModuleStateChange & BIT0);
+//			power_sequence_lowpower_mode();
+//
+//			delay_ms(50);
+//			resampleADC();
+//			HAL_I2C_DeInit(&hi2c2);
+//		}
+//		else //If LowPwrs False, Enter ModulePwrUp and prepare for ModuleReady
+//		{
+//			//Exit condition met, Set the State to MODULE_PWRUP_STATE and Bypass to ModuleReady
+//			LOWER_MEMORY.STATUS[1] = (LOWER_MEMORY.STATUS[1] & 0xF1) | MODULE_PWRUP_STATE;
+//			DEBUG_MEMORY.Now_State = MODULE_PWRUP;
+//			//SM = enter ModulePwrUp
+//			power_sequence();
+//			Init_Drivers();
+			//SM = exit ModulePwrUp
+//		}
+//	}
+	_Global_TCC_1s_init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -137,6 +180,11 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+//	  _Global_TCC_1s_Polling();
+//	  setModuleState();
+//	  QSFP_DD_SR8_StateMachine();
+//	  CDB_PM_Temp_Histogram_update();
+//	  CDB_Live_Update_Function();
   }
   /* USER CODE END 3 */
 }

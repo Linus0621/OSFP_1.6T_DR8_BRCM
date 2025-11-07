@@ -17,16 +17,16 @@ void App_function_ini_and_config(void)
 	//Enable EXT IRQ for ModSelL pin to enable I2C_Slave or not
 	I2C_slave_init();
 	
-#if VDM_Funtion
-	VDM_init();
-#endif //#if VDM_Funtion
-
-#if CDB_Function
-
-	DATA_RECORD_CHECK(CDB_FLAG_FLASH);
-	CDB_Function_init();
-
-#endif //#if CDB_Function
+//#if VDM_Funtion
+//	VDM_init();
+//#endif //#if VDM_Funtion
+//
+//#if CDB_Function
+//
+//	DATA_RECORD_CHECK(CDB_FLAG_FLASH);
+//	CDB_Function_init();
+//
+//#endif //#if CDB_Function
 
 	//CMIS 4.0
 	//update Active FW Version
@@ -291,16 +291,16 @@ void configure_memory_map(void)
 	
 	//CMIS4.0_190517, Get DataPath numbers, DataPath Groups and Groups data
 	DataPath_Config();
-	
-#if ARISTA_ERROR_CODE_CFG == 1
-	//Error code status default = Success, U11h Byte 202-205
-	memset((uint8_t*)&PAGE11_MEMORY.CONFIG_ERROR[0], 0x11, 4);
-	memcpy((uint8_t*)&ERRORCODE_BUFFER[0], (uint8_t*)&PAGE11_MEMORY.CONFIG_ERROR[0], 4);
-#else
-	//Error code status default = No Status, U11h Byte 202-205
-	memset((uint8_t*)&PAGE11_MEMORY.CONFIG_ERROR[0], 0x00, 4);
-	memcpy((uint8_t*)&ERRORCODE_BUFFER[0], (uint8_t*)&PAGE11_MEMORY.CONFIG_ERROR[0], 4);
-#endif
+	// [Linus] 記憶體相關，沒有mark的話，會跳到HardFault，待查
+//#if ARISTA_ERROR_CODE_CFG == 1
+//	//Error code status default = Success, U11h Byte 202-205
+//	memset((uint8_t*)&PAGE11_MEMORY.CONFIG_ERROR[0], 0x11, 4);
+//	memcpy((uint8_t*)&ERRORCODE_BUFFER[0], (uint8_t*)&PAGE11_MEMORY.CONFIG_ERROR[0], 4);
+//#else
+//	//Error code status default = No Status, U11h Byte 202-205
+//	memset((uint8_t*)&PAGE11_MEMORY.CONFIG_ERROR[0], 0x00, 4);
+//	memcpy((uint8_t*)&ERRORCODE_BUFFER[0], (uint8_t*)&PAGE11_MEMORY.CONFIG_ERROR[0], 4);
+//#endif
 	
 	//G2 v00.11 add for report POR state
 	DEBUG_MEMORY.POWERON_MODE = _get_reset_reason();

@@ -806,7 +806,7 @@ void Write_To_Memory(void)
 				{
 					PAGE14_MEMORY.DiagnosticsSelector = UPPER_MEMORY[0];
 					memset((uint8_t*)PAGE14_MEMORY.ErrInformationRegisters, 0x00, 64);
-					UpdatePRBSInformation();
+//					UpdatePRBSInformation();	// [Linus] DSP相關，先mark
 				}
 			}
 			#endif
@@ -950,7 +950,7 @@ void Write_To_Memory(void)
 						if(ucAddr == 0xFF && ucCount == 1)
 						{
 							MACOM_LDD[die].read_page = i2c_rx_buffer[0];	//reg:0xE1
-							LDD_read_All(die);
+//							LDD_read_All(die);	// [Linus] LDD相關，先mark
 						}
 						else if(ucAddr == 0xFB && ucCount == 4)
 						{
@@ -958,7 +958,8 @@ void Write_To_Memory(void)
 							MACOM_LDD[die].data_addr	= i2c_rx_buffer[1];
 							MACOM_LDD[die].data			= i2c_rx_buffer[2];
 							MACOM_LDD[die].direct_RW	= i2c_rx_buffer[3];
-							MACOM_LDD[die].direct_ctrl_status = LDD_Direct_Control(MACOM_LDD[die].page_select, MACOM_LDD[die].data_addr, &MACOM_LDD[die].data, MACOM_LDD[die].direct_RW);
+							// [Linus] LDD相關，先mark
+//							MACOM_LDD[die].direct_ctrl_status = LDD_Direct_Control(MACOM_LDD[die].page_select, MACOM_LDD[die].data_addr, &MACOM_LDD[die].data, MACOM_LDD[die].direct_RW);
 						}
 						else
 						{
@@ -1039,7 +1040,8 @@ void Write_To_Memory(void)
 						if(ucAddr == 0xFF && ucCount == 1)
 						{
 							MACOM_TIA[die].read_page = i2c_rx_buffer[0];
-							TIA_read_All(die);
+							// [Linus] TIA相關，先mark
+//							TIA_read_All(die);
 						}
 						else if(ucAddr == 0xFB && ucCount == 4)
 						{
@@ -1047,7 +1049,8 @@ void Write_To_Memory(void)
 							MACOM_TIA[die].data_addr	= i2c_rx_buffer[1];
 							MACOM_TIA[die].data			= i2c_rx_buffer[2];
 							MACOM_TIA[die].direct_RW	= i2c_rx_buffer[3];
-							MACOM_TIA[die].direct_ctrl_status = TIA_Direct_Control(MACOM_TIA[die].page_select, MACOM_TIA[die].data_addr, &MACOM_TIA[die].data, MACOM_TIA[die].direct_RW);
+							// [Linus] TIA相關，先mark
+//							MACOM_TIA[die].direct_ctrl_status = TIA_Direct_Control(MACOM_TIA[die].page_select, MACOM_TIA[die].data_addr, &MACOM_TIA[die].data, MACOM_TIA[die].direct_RW);
 						}
 						else
 						{
@@ -1063,7 +1066,7 @@ void Write_To_Memory(void)
 
 							SourceAddr = (uint8_t*)(&MACOM_TIA[die]);
 
-							TIA_INIT();
+//							TIA_INIT();	// [Linus] TIA相關，先mark
 						}
 					}
 				}
@@ -1320,7 +1323,7 @@ void Write_To_Memory(void)
 
 					if(I2C_S_FLAG.BC_DSP_HISTOGRAM)
 					{
-						DSP_GET_CMIS_HISTOGRAM();
+//						DSP_GET_CMIS_HISTOGRAM();	// [Linus] DSP相關，先mark
 						I2C_S_FLAG.BC_DSP_HISTOGRAM = 0;
 					}
 
@@ -2201,59 +2204,59 @@ static void I2C_S_stop_complete(struct __I2C_HandleTypeDef *hi2c)
 static HAL_StatusTypeDef I2C_Slave_ISR_OPT(struct __I2C_HandleTypeDef *hi2c, uint32_t ITFlags, uint32_t ITSources)
 {
 	// [Linus] I2C相關，根據實際應用修改，後續再加
-//	uint32_t tmpITFlags = ITFlags;
-//	uint8_t flag1, flag2;
-//	/* Process locked */
-//	__HAL_LOCK(hi2c);
-//	/* Check if Add is set */
-//	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_ADDR);
-//	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_ADDRI);
-//
-//	if ((flag1 != RESET) && (flag2 != RESET))
-//	{
-//		__HAL_I2C_CLEAR_FLAG(hi2c, I2C_FLAG_ADDR);
-//		I2C_S_COUNT_RESET();
-//	}
-//	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_AF);
-//	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_NACKI);
-//	if ((flag1 != RESET) && (flag2 != RESET))
-//	{
-//		__HAL_I2C_CLEAR_FLAG(hi2c, I2C_FLAG_AF);
-//	}
-//
-//	/* Check if STOPF is set */
-//	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_STOPF);
-//	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_STOPI);
-//	if ((flag1 != RESET) && (flag2 != RESET))
-//	{
-//	/* Call I2C Slave complete process */
-//	  /* Clear STOP Flag */
-//	  __HAL_I2C_CLEAR_FLAG(hi2c, I2C_FLAG_STOPF);
-//	  hi2c->ListenCpltCallback(hi2c);
-//	  /* Flush TX register if not empty */
-//	  if (__HAL_I2C_GET_FLAG(hi2c, I2C_FLAG_TXE) == RESET)
-//	  {
-//		__HAL_I2C_CLEAR_FLAG(hi2c, I2C_FLAG_TXE);
-//	  }
-//	}
-//
-//	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_TXIS);
-//	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_TXI);
-//	if ((flag1 != RESET) && (flag1 != RESET))
-//	{
-//		hi2c->SlaveTxCpltCallback(hi2c);
-//	}
-//
-//	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_RXNE);
-//	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_RXI);
-//	if ((flag1 != RESET) && (flag2 != RESET))
-//	{
-//		//Receive data register not empty
-//		hi2c->SlaveRxCpltCallback(hi2c);
-//	}
-//
-//  /* Process Unlocked */
-//  __HAL_UNLOCK(hi2c);
+	uint32_t tmpITFlags = ITFlags;
+	uint8_t flag1, flag2;
+	/* Process locked */
+	__HAL_LOCK(hi2c);
+	/* Check if Add is set */
+	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_ADDR);
+	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_ADDRI);
+
+	if ((flag1 != RESET) && (flag2 != RESET))
+	{
+		__HAL_I2C_CLEAR_FLAG(hi2c, I2C_FLAG_ADDR);
+		I2C_S_COUNT_RESET();
+	}
+	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_AF);
+	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_NACKI);
+	if ((flag1 != RESET) && (flag2 != RESET))
+	{
+		__HAL_I2C_CLEAR_FLAG(hi2c, I2C_FLAG_AF);
+	}
+
+	/* Check if STOPF is set */
+	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_STOPF);
+	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_STOPI);
+	if ((flag1 != RESET) && (flag2 != RESET))
+	{
+	/* Call I2C Slave complete process */
+	  /* Clear STOP Flag */
+	  __HAL_I2C_CLEAR_FLAG(hi2c, I2C_FLAG_STOPF);
+	  hi2c->ListenCpltCallback(hi2c);
+	  /* Flush TX register if not empty */
+	  if (__HAL_I2C_GET_FLAG(hi2c, I2C_FLAG_TXE) == RESET)
+	  {
+		__HAL_I2C_CLEAR_FLAG(hi2c, I2C_FLAG_TXE);
+	  }
+	}
+
+	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_TXIS);
+	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_TXI);
+	if ((flag1 != RESET) && (flag1 != RESET))
+	{
+		hi2c->SlaveTxCpltCallback(hi2c);
+	}
+
+	flag1 = I2C_CHECK_FLAG(tmpITFlags, I2C_FLAG_RXNE);
+	flag2 = I2C_CHECK_IT_SOURCE(ITSources, I2C_IT_RXI);
+	if ((flag1 != RESET) && (flag2 != RESET))
+	{
+		//Receive data register not empty
+		hi2c->SlaveRxCpltCallback(hi2c);
+	}
+
+  /* Process Unlocked */
+  __HAL_UNLOCK(hi2c);
 
   return HAL_OK;
 }
@@ -2261,35 +2264,35 @@ static HAL_StatusTypeDef I2C_Slave_ISR_OPT(struct __I2C_HandleTypeDef *hi2c, uin
 void I2C_slave_init(void)
 {
 	// [Linus] I2C相關，根據實際應用修改，後續再加
-//	struct __I2C_HandleTypeDef *hi2c_tmp = &hi2c1;
-//
-//	HAL_I2C_RegisterCallback(hi2c_tmp, HAL_I2C_LISTEN_COMPLETE_CB_ID	,I2C_S_stop_complete);
-//	HAL_I2C_RegisterCallback(hi2c_tmp, HAL_I2C_SLAVE_TX_COMPLETE_CB_ID	,I2C_S_tx_complete);
-//	HAL_I2C_RegisterCallback(hi2c_tmp, HAL_I2C_SLAVE_RX_COMPLETE_CB_ID	,I2C_S_rx_complete);
-//
-//    hi2c_tmp->State       = HAL_I2C_STATE_BUSY_TX;
-//    hi2c_tmp->Mode        = HAL_I2C_MODE_SLAVE;
-//    hi2c_tmp->ErrorCode   = HAL_I2C_ERROR_NONE;
-//
-//    /* Enable Address Acknowledge */
-//    hi2c_tmp->Instance->CR2 &= ~I2C_CR2_NACK;
-//
-//    /* Prepare transfer parameters */
-//    hi2c_tmp->pBuffPtr    = 0;
-//    hi2c_tmp->XferCount   = 0;
-//    hi2c_tmp->XferSize    = 0;
-//    hi2c_tmp->XferOptions = I2C_NO_OPTION_FRAME;
-//    hi2c_tmp->XferISR     = I2C_Slave_ISR_OPT;
-//
-//
-//
-//	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_ERRI);
-//	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_TCI);
-//	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_STOPI);
-//	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_NACKI);
-//	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_ADDRI);
-//	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_RXI);
-//	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_TXI);
+	struct __I2C_HandleTypeDef *hi2c_tmp = &hi2c1;
+
+	HAL_I2C_RegisterCallback(hi2c_tmp, HAL_I2C_LISTEN_COMPLETE_CB_ID	,I2C_S_stop_complete);
+	HAL_I2C_RegisterCallback(hi2c_tmp, HAL_I2C_SLAVE_TX_COMPLETE_CB_ID	,I2C_S_tx_complete);
+	HAL_I2C_RegisterCallback(hi2c_tmp, HAL_I2C_SLAVE_RX_COMPLETE_CB_ID	,I2C_S_rx_complete);
+
+    hi2c_tmp->State       = HAL_I2C_STATE_BUSY_TX;
+    hi2c_tmp->Mode        = HAL_I2C_MODE_SLAVE;
+    hi2c_tmp->ErrorCode   = HAL_I2C_ERROR_NONE;
+
+    /* Enable Address Acknowledge */
+    hi2c_tmp->Instance->CR2 &= ~I2C_CR2_NACK;
+
+    /* Prepare transfer parameters */
+    hi2c_tmp->pBuffPtr    = 0;
+    hi2c_tmp->XferCount   = 0;
+    hi2c_tmp->XferSize    = 0;
+    hi2c_tmp->XferOptions = I2C_NO_OPTION_FRAME;
+    hi2c_tmp->XferISR     = I2C_Slave_ISR_OPT;
+
+
+
+	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_ERRI);
+	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_TCI);
+	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_STOPI);
+	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_NACKI);
+	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_ADDRI);
+	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_RXI);
+	__HAL_I2C_ENABLE_IT(&hi2c1, I2C_IT_TXI);
 
 }
 
