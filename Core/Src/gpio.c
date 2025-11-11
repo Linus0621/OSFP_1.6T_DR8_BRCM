@@ -26,6 +26,7 @@
 //#include "spi.h"	// [Linus] SPI相關，目前沒有，後續再加
 //#include "PMIC_Control.h"	// [Linus] PMIC相關，後續再加
 //#include "CMD_DSP.h"	// [Linus] DSP相關，後續再加
+#include "MAX77812.h"
 
 
 uint8_t DSP_working = 0;
@@ -79,7 +80,9 @@ void MX_GPIO_Init(void)
                           |RESET_EX_VDAC2_Pin|RESET_EX_VDAC_Pin|LD_ON_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, MAX_CE2_Pin|EN_DCDC3V2_Pin, GPIO_PIN_RESET);
+  //HAL_GPIO_WritePin(GPIOA, MAX_CE2_Pin|EN_DCDC3V2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, MAX_CE2_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, EN_DCDC3V2_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOF, EN_5V5_Pin|Reset1_Pin|EN_3V_2_Pin|EN_3V_6_Pin
@@ -241,60 +244,91 @@ void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 2 */
+extern I2C_HandleTypeDef hi2c2;
 void power_sequence(void)	//[DONE]
 {
 	// [Linus] IO相關，後續再加
-//	//Crystal_EN
-//	HAL_GPIO_WritePin(Crystal_EN_GPIO_Port, Crystal_EN_Pin, GPIO_PIN_SET);
-//
-//	delay_ms(1);
-//
-//	//P1V8_LDD
-//	HAL_GPIO_WritePin(P1V8_LDD_EN_GPIO_Port, P1V8_LDD_EN_Pin, GPIO_PIN_SET);
-//
-//	delay_ms(1);
-//
-//	//P3V63_LDD
-//	HAL_GPIO_WritePin(P3V63_LDD_EN_GPIO_Port, P3V63_LDD_EN_Pin, GPIO_PIN_SET);
-//
-//	delay_ms(1);
-//
-//	//P3V3_TIA
-//	HAL_GPIO_WritePin(P3V3_DC_EN_GPIO_Port, P3V3_DC_EN_Pin, GPIO_PIN_SET);
-//
-//	if (SW_Flag.COB_DSP)
-//	{
-//		delay_ms(1);
-//
-//		HAL_GPIO_WritePin(DSP_RESET_GPIO_Port, DSP_RESET_Pin, GPIO_PIN_RESET);
-//
-//		delay_ms(1);
-//
-//		//RGL_VDDIN_3P3(DSP_Enable)
-//		HAL_GPIO_WritePin(DSP_Enable_GPIO_Port, DSP_Enable_Pin, GPIO_PIN_SET);
-//
-//		delay_ms(5);
-//
-//		//ISL91212 Initial
-//		PMIC_init();
-//
-//		delay_ms(1);
-//
-//		//P0V75_DSP
-//		P0v75_EN;
-//
-//		delay_ms(1);
-//
-//		//P0V9_DSP
-//		P0v9_EN;
-//
-//		delay_ms(1);
-//
-//		//P1V8_DSP
-//		P1v8_EN;
-//
-//		DSP_Boot_FW();//ask DSP load FW from outer Flash
-//	}
+	max77812_t pwr;
+	int test_val = 0;
+	int r_val = 0;
+
+	max77812_init(&pwr, &hi2c2, /*addr7=*/0x33, /*timeout_ms=*/20);
+
+	HAL_GPIO_WritePin(EN_3V_5_GPIO_Port, EN_3V_5_Pin, GPIO_PIN_SET);	//EN_3V_5(PG6) ON
+
+	delay_ms(5);	//TBD(4.5ms)
+
+	HAL_GPIO_WritePin(EN_DCDC3V_GPIO_Port, EN_DCDC3V_Pin, GPIO_PIN_SET);	//EN_DCDC3V(PI7) ON
+
+	delay_ms(4);	//TBD(3.8ms)
+
+	HAL_GPIO_WritePin(MAX_CE_GPIO_Port, MAX_CE_Pin, GPIO_PIN_SET);	//MAX_CE(PI1) ON
+
+	delay_ms(1);
+
+	HAL_GPIO_WritePin(EN_DCDC3V2_GPIO_Port, EN_DCDC3V2_Pin, GPIO_PIN_SET);	//EN_DCDC3V2(PA9) ON
+
+	delay_ms(5);	//TBD(4.5ms)
+
+	HAL_GPIO_WritePin(MAX_CE2_GPIO_Port, MAX_CE2_Pin, GPIO_PIN_SET);	//MAX_CE2(PA11) ON
+
+	delay_ms(4);	//TBD(3.8ms)
+
+	//I2C_CE(PE5)=high, I2C_SEL(PI5)=low, MCU Access U21
+	HAL_GPIO_WritePin(I2C_CE_GPIO_Port, I2C_CE_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(I2C_SEL_GPIO_Port, I2C_SEL_Pin, GPIO_PIN_RESET);
+
+	//U21 setting
+	r_val = max77812_get_pok(&pwr,&test_val);
+	// 設定電壓：LX1=0.60V、LX2=0.60V、LX4=0.72V（LX3不需設定也可）
+	max77812_set_vout_mv(&pwr, 1, 600);   // M1 → LX1 = 0.60V
+	max77812_set_vout_mv(&pwr, 2, 600);   // M2 → LX2 = 0.60V
+	max77812_set_vout_mv(&pwr, 4, 720);   // M4 → LX4 = 0.72V
+	// max77812_set_vout_mv(&pwr, 3, xxx); // LX3 不輸出，可不設
+
+	// 啟用/停用：開 LX1、LX2、LX4；關 LX3
+	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/0, /*M4*/1);
+
+	delay_ms(1);
+
+	//I2C_CE(PE5)=high, I2C_SEL(PI5)=high, DSP Access U21
+	HAL_GPIO_WritePin(I2C_CE_GPIO_Port, I2C_CE_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(I2C_SEL_GPIO_Port, I2C_SEL_Pin, GPIO_PIN_SET);
+
+	//U22 setting
+	// 設定電壓：LX1=0.60V、LX2=0.60V、LX4=0.72V（LX3不需設定也可）
+	max77812_set_vout_mv(&pwr, 1, 900);   // M1 → LX1 = 0.90V
+	max77812_set_vout_mv(&pwr, 2, 900);   // M2 → LX2 = 0.90V
+	max77812_set_vout_mv(&pwr, 4, 720);   // M4 → LX4 = 0.72V
+	max77812_set_vout_mv(&pwr, 3, 1500);  // M3 → LX3 = 1.50V
+
+	// 啟用/停用：開 LX1、LX2、LX4、LX3
+	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/1, /*M4*/1);
+
+	delay_ms(1);
+
+	HAL_GPIO_WritePin(MAX_EN_GPIO_Port, MAX_EN_Pin, GPIO_PIN_SET);	//MAX_EN(PH13) ON
+
+	delay_ms(1);	// TBD(300us) multi-phase?
+
+	HAL_GPIO_WritePin(EN_P72A_GPIO_Port, EN_P72A_Pin, GPIO_PIN_SET);	//EN_P72A(PC13) ON
+
+	delay_ms(1);	// TBD(300us)
+
+	HAL_GPIO_WritePin(EN_VDDIO_GPIO_Port, EN_VDDIO_Pin, GPIO_PIN_SET);	//EN_VDDIO(PI6) ON
+
+	delay_ms(1);	// TBD(500us)
+
+	HAL_GPIO_WritePin(MAX_EN2_GPIO_Port, MAX_EN2_Pin, GPIO_PIN_SET);	//MAX_EN2(PG8) ON
+
+	delay_ms(1);	// TBD(300us)
+
+	HAL_GPIO_WritePin(EN_VTXDRV_GPIO_Port, EN_VTXDRV_Pin, GPIO_PIN_SET);	//EN_VTXDRV(PB2) ON
+
+	delay_ms(1);	// TBD(500us)
+
+	HAL_GPIO_WritePin(RSTL_DSP1_GPIO_Port, RSTL_DSP1_Pin, GPIO_PIN_SET);	//RSTL_DSP1(PD14) ON
+
 
 	PowerPinRefresh();
 }

@@ -1,0 +1,150 @@
+#include "All_Include.h"
+
+/* 依資料表：V[mV] = 250 + 5*code */
+uint8_t max77812_vout_code_from_mv(unsigned mv)
+{
+    if (mv < 250)  mv = 250;
+    if (mv > 1525) mv = 1525;
+    return (uint8_t)((mv - 250) / 5);
+}
+
+static inline uint8_t sr_code_from_mv_per_us(unsigned mv_per_us)
+{
+    switch (mv_per_us) {
+        case 1:   return 0b000;
+        case 2:   return 0b001;
+        case 5:   return 0b010;
+        case 10:  return 0b011;
+        case 20:  return 0b100;
+        case 40:  return 0b101;
+        case 60:  return 0b110; /* 0b111 亦代表 60 */
+        default:  return 0b100; /* 預設 20 */
+    }
+}
+
+/* ---- 低階 I2C：用 HAL_I2C_Mem_*，自動左移位址 ---- */
+static int i2c_write_reg8_hal(max77812_t *dev, uint8_t reg, uint8_t val)
+{
+    if (!dev || !dev->hi2c)
+    	return -1;
+    uint16_t dev8 = (uint16_t)(dev->addr7 << 1);
+    if (HAL_I2C_Mem_Write(dev->hi2c, dev8, reg, I2C_MEMADD_SIZE_8BIT, &val, 1, dev->timeout_ms) != HAL_OK)
+        return -1;
+    return 0;
+}
+static int i2c_read_reg8_hal(max77812_t *dev, uint8_t reg, uint8_t *val)
+{
+    if (!dev || !dev->hi2c || !val)
+    	return -1;
+    uint16_t dev8 = (uint16_t)(dev->addr7 << 1);
+    if (HAL_I2C_Mem_Read(dev->hi2c, dev8, reg, I2C_MEMADD_SIZE_8BIT, val, 1, dev->timeout_ms) != HAL_OK)
+        return -1;
+    return 0;
+}
+
+/* ---- 公開 API ---- */
+void max77812_init(max77812_t *dev, I2C_HandleTypeDef *hi2c, uint8_t addr7, uint32_t timeout_ms)
+{
+    dev->hi2c = hi2c;
+    dev->addr7 = (addr7 == 0) ? MAX77812_ADDR_DEFAULT : addr7;
+    dev->timeout_ms = (timeout_ms == 0) ? 20u : timeout_ms; /* 20ms 預設 */
+}
+
+int max77812_set_vout_mv(max77812_t *dev, unsigned master_idx_1to4, unsigned mv)
+{
+    uint8_t reg = 0;
+    switch (master_idx_1to4)
+    {
+        case 1: reg = MAX77812_REG_M1_VOUT; break;
+        case 2: reg = MAX77812_REG_M2_VOUT; break;
+        case 3: reg = MAX77812_REG_M3_VOUT; break;
+        case 4: reg = MAX77812_REG_M4_VOUT; break;
+        default: return -1;
+    }
+    uint8_t code = max77812_vout_code_from_mv(mv);
+    return i2c_write_reg8_hal(dev, reg, code);
+}
+
+int max77812_set_enable(max77812_t *dev, unsigned m1, unsigned m2, unsigned m3, unsigned m4)
+{
+    uint8_t val = 0;
+    if (m1) val |= EN_M1;
+    if (m2) val |= EN_M2;
+    if (m3) val |= EN_M3;
+    if (m4) val |= EN_M4;
+    return i2c_write_reg8_hal(dev, MAX77812_REG_EN_CTRL, val);
+}
+
+int max77812_set_lpm(max77812_t *dev, unsigned m1, unsigned m2, unsigned m3, unsigned m4)
+{
+    uint8_t cur;
+    if (i2c_read_reg8_hal(dev, MAX77812_REG_EN_CTRL, &cur))
+    	return -1;
+    cur &= ~(EN_M1_LPM|EN_M2_LPM|EN_M3_LPM|EN_M4_LPM);
+    if (m1) cur |= EN_M1_LPM;
+    if (m2) cur |= EN_M2_LPM;
+    if (m3) cur |= EN_M3_LPM;
+    if (m4) cur |= EN_M4_LPM;
+    return i2c_write_reg8_hal(dev, MAX77812_REG_EN_CTRL, cur);
+}
+
+int max77812_get_pok(max77812_t *dev, uint8_t *pok_bits_out)
+{
+    return i2c_read_reg8_hal(dev, MAX77812_REG_BUCK_STAT, pok_bits_out);
+}
+
+int max77812_set_forced_pwm(max77812_t *dev, unsigned master_idx_2to4, int enable)
+{
+    uint8_t reg, v;
+    switch (master_idx_2to4) {
+        case 2: reg = MAX77812_REG_M2_CFG; break;
+        case 3: reg = MAX77812_REG_M3_CFG; break;
+        case 4: reg = MAX77812_REG_M4_CFG; break;
+        default: return -1;
+    }
+    if (i2c_read_reg8_hal(dev, reg, &v)) return -1;
+    if (enable) v |=  (1u<<1);  /* bit1: FPWM */
+    else        v &= ~(1u<<1);
+    return i2c_write_reg8_hal(dev, reg, v);
+}
+
+int max77812_set_slew(max77812_t *dev, unsigned ss_mv_us, unsigned ru_mv_us, unsigned rd_mv_us)
+{
+    uint8_t ss = sr_code_from_mv_per_us(ss_mv_us);
+    uint8_t ru = sr_code_from_mv_per_us(ru_mv_us);
+    uint8_t rd = sr_code_from_mv_per_us(rd_mv_us);
+    if (i2c_write_reg8_hal(dev, MAX77812_REG_GLB_CFG1, (uint8_t)(ss & 0x7))) return -1;
+    uint8_t cfg2 = (uint8_t)((rd & 0x7) << 4) | (uint8_t)(ru & 0x7);
+    return i2c_write_reg8_hal(dev, MAX77812_REG_GLB_CFG2, cfg2);
+}
+
+int max77812_set_power_seq(max77812_t *dev, int dly_step_2ms, uint8_t m2_up, uint8_t m3_up, uint8_t m4_up,
+                           uint8_t m1_dn, uint8_t m2_dn, uint8_t m3_dn, uint8_t m4_dn)
+{
+    uint8_t stup1 = (dly_step_2ms ? 0x80u : 0x00u) | (m2_up & 0x1Fu);
+    if (i2c_write_reg8_hal(dev, MAX77812_REG_STUP_DLY1, stup1)) return -1;
+    if (i2c_write_reg8_hal(dev, MAX77812_REG_STUP_DLY2, m3_up & 0x1Fu)) return -1;
+    if (i2c_write_reg8_hal(dev, MAX77812_REG_STUP_DLY3, m4_up & 0x1Fu)) return -1;
+    if (i2c_write_reg8_hal(dev, MAX77812_REG_SHDN_DLY1, m1_dn & 0x1Fu)) return -1;
+    if (i2c_write_reg8_hal(dev, MAX77812_REG_SHDN_DLY2, m2_dn & 0x1Fu)) return -1;
+    if (i2c_write_reg8_hal(dev, MAX77812_REG_SHDN_DLY3, m3_dn & 0x1Fu)) return -1;
+    if (i2c_write_reg8_hal(dev, MAX77812_REG_SHDN_DLY4, m4_dn & 0x1Fu)) return -1;
+    return 0;
+}
+
+int max77812_config_and_enable_4phase(max77812_t *dev, unsigned m1_mv, unsigned m2_mv,
+                                      unsigned m3_mv, unsigned m4_mv)
+{
+    if (max77812_set_vout_mv(dev, 1, m1_mv)) return -1;
+    if (max77812_set_vout_mv(dev, 2, m2_mv)) return -1;
+    if (max77812_set_vout_mv(dev, 3, m3_mv)) return -1;
+    if (max77812_set_vout_mv(dev, 4, m4_mv)) return -1;
+    return max77812_set_enable(dev, 1, 1, 1, 1);
+}
+
+int max77812_example_quick_start(max77812_t *dev)
+{
+    if (max77812_set_slew(dev, 10, 20, 20)) return -1;  /* SS 10 / RU 20 / RD 20 mV/us */
+    if (max77812_set_power_seq(dev, 0, 0, 1, 2, 2, 1, 0, 0)) return -1; /* 上電 M2/M3/M4 0/1/2 step；關機反序 */
+    return max77812_config_and_enable_4phase(dev, 1000, 1000, 1000, 1000);
+}

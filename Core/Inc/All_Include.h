@@ -48,7 +48,7 @@
 #include "StateMachine.h"
 
 //[Linus] Device後續再加
-//#include "PMIC_Control.h"
+#include "MAX77812.h"
 //#include "LDD_Control.h"
 //#include "TIA_Control.h"
 //#include "CMD_DSP.h"

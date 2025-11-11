@@ -165,7 +165,7 @@ int main(void)
 //			LOWER_MEMORY.STATUS[1] = (LOWER_MEMORY.STATUS[1] & 0xF1) | MODULE_PWRUP_STATE;
 //			DEBUG_MEMORY.Now_State = MODULE_PWRUP;
 //			//SM = enter ModulePwrUp
-//			power_sequence();
+			power_sequence();
 //			Init_Drivers();
 			//SM = exit ModulePwrUp
 //		}
