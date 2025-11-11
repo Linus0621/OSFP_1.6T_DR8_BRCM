@@ -27,7 +27,7 @@
 #define MSB_MSA_VERSION 		0x01	//normal active FW Version
 #define LSB_MSA_VERSION 		0x00	//normal active FW Version
 #define MSB_INTERNAL_VERSION 	0x00
-#define LSB_INTERNAL_VERSION 	0x01
+#define LSB_INTERNAL_VERSION 	0x02
 
 //#define MSB_DSP_API_VERSION		0x01
 //#define LSB_DSP_API_VERSION		0x31

@@ -46,8 +46,8 @@ MEMORY
 {
   RAM    (xrw)     : ORIGIN = 0x20000000,   LENGTH = 512K
   MEMORY_MAP (xrw) : ORIGIN = 0x20080000,   LENGTH = 128K /*For Memory Map*/
-  FLASH    (rx)    : ORIGIN = 0x0800C000,   LENGTH = 464K
-  TABLE	   (rx)    : ORIGIN = 0x081E8000,   LENGTH = 96K
+  FLASH    (rx)    : ORIGIN = 0x08000000,   LENGTH = 464K
+  TABLE	   (rx)    : ORIGIN = 0x081E0000,   LENGTH = 96K
 }
 
 /* Sections */

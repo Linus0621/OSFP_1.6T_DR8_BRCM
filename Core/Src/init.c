@@ -97,8 +97,8 @@ void configure_memory_map(void)
 	
 
 	//update latest Version 
-	DATA_RECORD_CHECK(BOOT_INFO_FLASH);
-	EEPROM_READ(CRC32_INFO_BOOTLOADER_VER, (uint8_t*)&IDENTIFY_PAGE[0x60], 2);
+//	DATA_RECORD_CHECK(BOOT_INFO_FLASH);
+//	EEPROM_READ(CRC32_INFO_BOOTLOADER_VER, (uint8_t*)&IDENTIFY_PAGE[0x60], 2);
 // 	memcpy((uint8_t*)&IDENTIFY_PAGE[0x60], (uint8_t*)CRC32_INFO_BOOTLOADER_VER, 2);//Get Bootloader Ver.           //bootloader check?????
 
 	*((uint16_t*)&IDENTIFY_PAGE[60]) = DEBUG_MEMORY.LCheckSumApp;
