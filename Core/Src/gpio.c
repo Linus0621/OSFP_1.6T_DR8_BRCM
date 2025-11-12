@@ -279,7 +279,7 @@ void power_sequence(void)	//[DONE]
 	HAL_GPIO_WritePin(I2C_SEL_GPIO_Port, I2C_SEL_Pin, GPIO_PIN_RESET);
 
 	//U21 setting
-	r_val = max77812_get_pok(&pwr,&test_val);
+	delay_ms(50);
 	// 設定電壓：LX1=0.60V、LX2=0.60V、LX4=0.72V（LX3不需設定也可）
 	max77812_set_vout_mv(&pwr, 1, 600);   // M1 → LX1 = 0.60V
 	max77812_set_vout_mv(&pwr, 2, 600);   // M2 → LX2 = 0.60V
