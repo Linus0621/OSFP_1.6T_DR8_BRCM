@@ -306,8 +306,8 @@ void Check_VDM_Mask(uint8_t LatchValue, uint16_t setBit, uint8_t maskValue)
 	}
 }
 
-// [Linus] DSP¬ÛÃö¡A«áÄò¦A¥[
-//void VDM_monitor_SNR_LTP(DSP_SIDE side)	//[Done]
+// [Linus] DSPï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½Aï¿½[
+//void VDM_monitor_SNR_LTP(DSP_SIDE side)
 //{
 //	/*
 //	input :
@@ -350,7 +350,7 @@ static uint16_t VDM_FEC_MAX_MIN_COMPARE(uint16_t Pre_Value, uint16_t New_Value, 
 	uint32_t Update_Mantissa = Update_Value & 0x07FF;
 	uint8_t exp_difference = 0;
 	
-	if(Update_Scale < Compare_Scale)//ï¿½ï¿½ï¿½Æ´ï¿½ï¿½ï¿½Pï¿½ï¿½ï¿½~ï¿½ï¿½ï¿?
+	if(Update_Scale < Compare_Scale)//ï¿½ï¿½ï¿½Æ´ï¿½ï¿½ï¿½Pï¿½ï¿½ï¿½~ï¿½ï¿½ï¿½?
 	{
 		exp_difference = Compare_Scale - Update_Scale;
 		if(exp_difference > 4)
@@ -439,9 +439,9 @@ void VDM_FLAG_CLEAN(void)
 	memset(MSA_FLAG.Parm_AW, 0, sizeof(MSA_FLAG.Parm_AW));
 }
 
-void VDM_Update(uint8_t update_count)	//[Done]
+void VDM_Update(uint8_t update_count)
 {	
-// [Linus] DSP¬ÛÃö¡A«áÄò¦A¥[
+// [Linus] DSPï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½Aï¿½[
 //	uint8_t Latch_Request, channel;
 //
 //

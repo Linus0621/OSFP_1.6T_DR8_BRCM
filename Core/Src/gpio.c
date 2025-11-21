@@ -52,9 +52,8 @@ uint8_t LDD_working = 0;
      PH12   ------> I2C4_SDA
      PH11   ------> I2C4_SCL
 */
-void MX_GPIO_Init(void)
+void MX_GPIO_Init(void)	// [DONE]
 {
-
   GPIO_InitTypeDef GPIO_InitStruct = {0};
 
   /* GPIO Ports Clock Enable */
@@ -80,16 +79,16 @@ void MX_GPIO_Init(void)
                           |RESET_EX_VDAC2_Pin|RESET_EX_VDAC_Pin|LD_ON_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  //HAL_GPIO_WritePin(GPIOA, MAX_CE2_Pin|EN_DCDC3V2_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(GPIOA, MAX_CE2_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(GPIOA, EN_DCDC3V2_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, MAX_CE2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, EN_DCDC3V2_Pin, GPIO_PIN_SET);	//EN_DCDC3V2 如果沒有先啟動，在PowerSequence時，U22會把I2C總線拉到Low，會讓U21無法通訊。
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOF, EN_5V5_Pin|Reset1_Pin|EN_3V_2_Pin|EN_3V_6_Pin
                           |EN_1V5_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, EN_P72A_Pin|MODSELB1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, EN_P72A_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, MODSELB1_Pin, GPIO_PIN_SET);	//EE提出需求，為了要讓BRCM GUI能夠跟DSP通訊，需先將MODSELB1設為HIGH
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOG, EN_3V_5_Pin|MAX_EN2_Pin|EN_MPS_Pin, GPIO_PIN_RESET);
@@ -245,106 +244,116 @@ void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 2 */
 extern I2C_HandleTypeDef hi2c2;
-void power_sequence(void)	//[DONE]
+void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順序OK
 {
-	// [Linus] IO相關，後續再加
 	max77812_t pwr;
-	int test_val = 0;
-	int r_val = 0;
+//	int test_val = 0;
+//	int r_val = 0;
 
 	max77812_init(&pwr, &hi2c2, /*addr7=*/0x33, /*timeout_ms=*/20);
 
+	//=== Step 1 ===
 	HAL_GPIO_WritePin(EN_3V_5_GPIO_Port, EN_3V_5_Pin, GPIO_PIN_SET);	//EN_3V_5(PG6) ON
 
-	delay_ms(5);	//TBD(4.5ms)
+	delay_us(4500);	//TBD(4.5ms)
 
+	//=== Step 2 ===
 	HAL_GPIO_WritePin(EN_DCDC3V_GPIO_Port, EN_DCDC3V_Pin, GPIO_PIN_SET);	//EN_DCDC3V(PI7) ON
 
-	delay_ms(4);	//TBD(3.8ms)
+	delay_us(3800);	//TBD(3.8ms)
 
+	//=== Step 3 ===
 	HAL_GPIO_WritePin(MAX_CE_GPIO_Port, MAX_CE_Pin, GPIO_PIN_SET);	//MAX_CE(PI1) ON
-
-	delay_ms(1);
-
-	HAL_GPIO_WritePin(EN_DCDC3V2_GPIO_Port, EN_DCDC3V2_Pin, GPIO_PIN_SET);	//EN_DCDC3V2(PA9) ON
-
-	delay_ms(5);	//TBD(4.5ms)
-
-	HAL_GPIO_WritePin(MAX_CE2_GPIO_Port, MAX_CE2_Pin, GPIO_PIN_SET);	//MAX_CE2(PA11) ON
-
-	delay_ms(4);	//TBD(3.8ms)
 
 	//I2C_CE(PE5)=high, I2C_SEL(PI5)=low, MCU Access U21
 	HAL_GPIO_WritePin(I2C_CE_GPIO_Port, I2C_CE_Pin, GPIO_PIN_SET);
 	HAL_GPIO_WritePin(I2C_SEL_GPIO_Port, I2C_SEL_Pin, GPIO_PIN_RESET);
 
+	delay_ms(100);
+
 	//U21 setting
-	delay_ms(50);
 	// 設定電壓：LX1=0.60V、LX2=0.60V、LX4=0.72V（LX3不需設定也可）
 	max77812_set_vout_mv(&pwr, 1, 600);   // M1 → LX1 = 0.60V
+	delay_ms(1);
 	max77812_set_vout_mv(&pwr, 2, 600);   // M2 → LX2 = 0.60V
+	delay_ms(1);
 	max77812_set_vout_mv(&pwr, 4, 720);   // M4 → LX4 = 0.72V
+	delay_ms(1);
 	// max77812_set_vout_mv(&pwr, 3, xxx); // LX3 不輸出，可不設
 
-	// 啟用/停用：開 LX1、LX2、LX4；關 LX3
+	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/0, /*M4*/0);
+	delay_us(300);
 	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/0, /*M4*/1);
+	delay_us(300);
+	HAL_GPIO_WritePin(MAX_EN_GPIO_Port, MAX_EN_Pin, GPIO_PIN_SET);	//MAX_EN(PH13) ON
 
-	delay_ms(1);
+	HAL_GPIO_WritePin(EN_DCDC3V2_GPIO_Port, EN_DCDC3V2_Pin, GPIO_PIN_SET);	//EN_DCDC3V2(PA9) ON
 
+	delay_us(3800);	//TBD(3.8ms)
+
+	//=== Step 4 ===
 	//I2C_CE(PE5)=high, I2C_SEL(PI5)=high, DSP Access U21
 	HAL_GPIO_WritePin(I2C_CE_GPIO_Port, I2C_CE_Pin, GPIO_PIN_SET);
 	HAL_GPIO_WritePin(I2C_SEL_GPIO_Port, I2C_SEL_Pin, GPIO_PIN_SET);
 
+
+	HAL_GPIO_WritePin(MAX_CE2_GPIO_Port, MAX_CE2_Pin, GPIO_PIN_SET);	//MAX_CE2(PA11) ON
+
 	//U22 setting
-	// 設定電壓：LX1=0.60V、LX2=0.60V、LX4=0.72V（LX3不需設定也可）
+	// 設定電壓：LX1=0.9V、LX2=0.9V、LX3=1.5V、LX4=0.72V
 	max77812_set_vout_mv(&pwr, 1, 900);   // M1 → LX1 = 0.90V
 	max77812_set_vout_mv(&pwr, 2, 900);   // M2 → LX2 = 0.90V
 	max77812_set_vout_mv(&pwr, 4, 720);   // M4 → LX4 = 0.72V
 	max77812_set_vout_mv(&pwr, 3, 1500);  // M3 → LX3 = 1.50V
 
-	// 啟用/停用：開 LX1、LX2、LX4、LX3
-	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/1, /*M4*/1);
-
 	delay_ms(1);
 
-	HAL_GPIO_WritePin(MAX_EN_GPIO_Port, MAX_EN_Pin, GPIO_PIN_SET);	//MAX_EN(PH13) ON
+	//=== Step 5 ===
+	delay_us(300);	// TBD(300us) multi-phase?
 
-	delay_ms(1);	// TBD(300us) multi-phase?
-
+	//=== Step 6 ===
 	HAL_GPIO_WritePin(EN_P72A_GPIO_Port, EN_P72A_Pin, GPIO_PIN_SET);	//EN_P72A(PC13) ON
 
-	delay_ms(1);	// TBD(300us)
+	delay_us(300);	// TBD(300us)
 
+	//=== Step 7 ===
 	HAL_GPIO_WritePin(EN_VDDIO_GPIO_Port, EN_VDDIO_Pin, GPIO_PIN_SET);	//EN_VDDIO(PI6) ON
 
-	delay_ms(1);	// TBD(500us)
+	delay_us(500);	// TBD(500us)
 
+	//=== Step 8 ===
+	max77812_set_enable(&pwr, /*M1*/0, /*M2*/0, /*M3*/0, /*M4*/1);
+	delay_us(300);
+	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/0, /*M4*/1);
+	delay_us(300);
+	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/1, /*M4*/1);
 	HAL_GPIO_WritePin(MAX_EN2_GPIO_Port, MAX_EN2_Pin, GPIO_PIN_SET);	//MAX_EN2(PG8) ON
+	delay_us(300);	// TBD(300us)
 
-	delay_ms(1);	// TBD(300us)
-
+	//=== Step 9 ===
 	HAL_GPIO_WritePin(EN_VTXDRV_GPIO_Port, EN_VTXDRV_Pin, GPIO_PIN_SET);	//EN_VTXDRV(PB2) ON
 
-	delay_ms(1);	// TBD(500us)
+	delay_ms(2);
 
+	//=== Step 10 ===
 	HAL_GPIO_WritePin(RSTL_DSP1_GPIO_Port, RSTL_DSP1_Pin, GPIO_PIN_SET);	//RSTL_DSP1(PD14) ON
 
 
 	PowerPinRefresh();
 }
 
-void power_sequence_lowpower_mode(void)	//[DONE]
+void power_sequence_lowpower_mode(void)
 {
 	PowerPinRefresh();
 }
 
-void power_sequence_for_CDB_RUN(void) //[DONE]
+void power_sequence_for_CDB_RUN(void)
 {
 	PowerPinRefresh();
 }
 
 
-void PowerPinRefresh(void)  //[DONE]
+void PowerPinRefresh(void)
 {
 	// [Linus] IO相關，後續再加
 //	uint8_t levelTemp;
@@ -409,7 +418,7 @@ void PowerPinRefresh(void)  //[DONE]
 //	}
 }
 
-uint8_t DSP_WORKING(void) //[DONE]
+uint8_t DSP_WORKING(void)
 {
 	return DSP_working;
 }

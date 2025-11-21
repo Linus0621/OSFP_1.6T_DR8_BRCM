@@ -3,9 +3,9 @@
 
 
 
-void CTLE_Index(uint8_t cmd)	//[Done]
+void CTLE_Index(uint8_t cmd)
 {
-// [Linus] DSP¬ÛÃö¡A«áÄò¦A¥[
+// [Linus] DSPï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½Aï¿½[
 //#if EMPHASIS
 //    if(cmd & EMPHASIS_SET)
 //    {
@@ -78,7 +78,7 @@ uint8_t TX_EQU_Index(uint16_t *Address)
 
 #if EMPHASIS
 /***************RX Pre Cursor******************/
-uint8_t RX_RRE_Compare(int16_t Level)	//[Done]
+uint8_t RX_RRE_Compare(int16_t Level)
 {
     uint8_t i = 1;
         
@@ -94,7 +94,7 @@ uint8_t RX_RRE_Compare(int16_t Level)	//[Done]
     
     return i;
 }
-uint8_t RX_PRE_Index(int16_t *Address)	//[Done]
+uint8_t RX_PRE_Index(int16_t *Address)
 {
     uint8_t Index;
   
@@ -166,9 +166,9 @@ uint8_t RX_AMP_Index(int16_t *Address)
 /***************RX Amplitude*******************/
 #endif
 
-void setToActiveCTLE(uint8_t acceptCh)	//[Done] ?ï¿½è€ƒQ112 FR4å¯«ï¿½???
+void setToActiveCTLE(uint8_t acceptCh)
 {
-// [Linus] DSP¬ÛÃö¡A«áÄò¦A¥[
+// [Linus] DSPï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½Aï¿½[
 //	uint8_t Channel, temp, checkLane, checkBit, checkByte, eraseRange;
 //	uint8_t *SetValue;
 //	uint8_t set_flag = 0;
@@ -288,16 +288,16 @@ void setToActiveCTLE(uint8_t acceptCh)	//[Done] ?ï¿½è€ƒQ112 FR4å¯«ï¿½???
 //		{
 //			set_flag = 0;
 //			//v00.21 add for immediately control tap value set
-//			//?ï¿½Brian ï¿?arista è¦immediately è¨­ï¿½??ï¿½ï¿½?å°±å¯«?ï¿½DSP
+//			//?ï¿½Brian ï¿½?arista è¦immediately è¨­ï¿½??ï¿½ï¿½?å°±å¯«?ï¿½DSP
 //			DSP_SET_HTX_CONFIG(Channel);
 //			DSP_GET_HTX_CONFIG(Channel);
 //		}
 //	}
 }
 
-void setActiveCTLE(uint8_t acceptCh)	//[Done] ?ï¿½è€ƒQ112 FR4å¯«ï¿½???
+void setActiveCTLE(uint8_t acceptCh)
 {
-// [Linus] DSP¬ÛÃö¡A«áÄò¦A¥[
+// [Linus] DSPï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½Aï¿½[
 //	uint8_t Channel, temp, checkLane, checkBit, checkByte, eraseRange;
 //	uint8_t *SetValue;
 //	uint8_t set_flag = 0;
@@ -411,7 +411,7 @@ void setActiveCTLE(uint8_t acceptCh)	//[Done] ?ï¿½è€ƒQ112 FR4å¯«ï¿½???
 //		{
 //			set_flag = 0;
 //			//v00.21 add for immediately control tap value set
-//			//?ï¿½Brian ï¿?arista è¦immediately è¨­ï¿½??ï¿½ï¿½?å°±å¯«?ï¿½DSP
+//			//?ï¿½Brian ï¿½?arista è¦immediately è¨­ï¿½??ï¿½ï¿½?å°±å¯«?ï¿½DSP
 //			DSP_SET_HTX_CONFIG(Channel);
 //			DSP_GET_HTX_CONFIG(Channel);
 //		}
