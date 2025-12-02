@@ -73,7 +73,6 @@ static void MPU_Config(void);
   */
 int main(void)
 {
-
   /* USER CODE BEGIN 1 */
 	SCB->VTOR = (uint32_t)&_sfixed; //Redirect Interrupt pointer.
 
@@ -130,7 +129,7 @@ int main(void)
 //	}
 
 	VccInit();
-	TemperatureInit();
+//	TemperatureInit();
 	delay_ms(150);
 	App_function_ini_and_config();
 
@@ -166,7 +165,7 @@ int main(void)
 //			DEBUG_MEMORY.Now_State = MODULE_PWRUP;
 //			//SM = enter ModulePwrUp
 			power_sequence();
-//			Init_Drivers();
+			Init_Drivers();
 			//SM = exit ModulePwrUp
 //		}
 //	}
@@ -182,7 +181,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
 //	  _Global_TCC_1s_Polling();
 //	  setModuleState();
-//	  QSFP_DD_SR8_StateMachine();
+	  QSFP_DD_SR8_StateMachine();
 //	  CDB_PM_Temp_Histogram_update();
 //	  CDB_Live_Update_Function();
   }

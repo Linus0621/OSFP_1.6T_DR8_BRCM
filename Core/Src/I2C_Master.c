@@ -15,13 +15,13 @@ uint8_t LDD_TIA_I2C_M_W(uint8_t slave_addr, uint8_t reg_addr, uint8_t data)
 
 	for(uint8_t times = 0; times < I2C_Redo_times; times++)
 	{
-		Fail = 	HAL_I2C_Mem_Write(&hi2c2, slave_addr, reg_addr, I2C_MEMADD_SIZE_8BIT, &data , 1, I2C_TIMEOUT);
+		Fail = 	HAL_I2C_Mem_Write(&hi2c3, slave_addr, reg_addr, I2C_MEMADD_SIZE_8BIT, &data , 1, I2C_TIMEOUT);
 		delay_us(20);
 		if(Fail)
 		{
 			DEBUG_MEMORY.LDD_I2C_FAIL ++;
-			HAL_I2C_DeInit(&hi2c2);
-			MX_I2C2_Init();
+			HAL_I2C_DeInit(&hi2c3);
+			MX_I2C3_Init();
 			delay_us(20);
 		}
 		else
@@ -42,13 +42,13 @@ uint8_t LDD_TIA_I2C_M_R(uint8_t slave_addr, uint8_t reg_addr, uint8_t *buffer, u
 
 	for(uint8_t times = 0; times < I2C_Redo_times; times++)
 	{
-		Fail = 	HAL_I2C_Mem_Read(&hi2c2, slave_addr, reg_addr, I2C_MEMADD_SIZE_8BIT, &Read_Buff, num_bytes, I2C_TIMEOUT);
+		Fail = 	HAL_I2C_Mem_Read(&hi2c3, slave_addr, reg_addr, I2C_MEMADD_SIZE_8BIT, &Read_Buff, num_bytes, I2C_TIMEOUT);
 		delay_us(20);
 		if(Fail)
 		{
 			DEBUG_MEMORY.LDD_I2C_FAIL ++;
-			HAL_I2C_DeInit(&hi2c2);
-			MX_I2C2_Init();
+			HAL_I2C_DeInit(&hi2c3);
+			MX_I2C3_Init();
 			delay_us(20);
 		}
 		else

@@ -33,7 +33,7 @@ static int32_t SumThermistor;
 static uint8_t RSSI_Index[2];
 #endif
 
-float Vref = 2.5f;
+float Vref = 3.3f;
 
 
 
@@ -346,7 +346,7 @@ static void VrefInit(void)
 
 void VccInit(void)
 {
-	VrefInit();
+//	VrefInit();
 
 	uint32_t ADC_Value_BUF = 0;
 	uint16_t ADC_CAL_timeout = 100;
@@ -392,46 +392,46 @@ void VccInit(void)
 }
 
 
-void TemperatureInit(void)
-{
-	uint32_t ADC_Value_BUF = 0;
-
-	ADC_Config(TEMPERATURE_M);
-
-
-	ADC_Value_BUF = HAL_ADC_GetValue(&hadc1);
-
-
-	DEBUG_MEMORY.ExternalTemp_ADC = _16bit_swap(ADC_Value_BUF);
-	unCalTemperature = ADC_Value_BUF;
-
-	//Calculation Temperature Index
-	unCalTemperature =(int16_t)(temp_calculate(unCalTemperature) * 256.0f);
-
-	#if !TXP_THREE_SLOPE_WITH_DDMI_TEMP
-	DEBUG_MEMORY.unCalTemperature = (int16_t)_16bit_swap((uint16_t)unCalTemperature);
-	#endif
-
-	#if MOVING_AVERAGE
-	for(uint8_t i=0; i<MOVING_AVERAGE_TEMP_SAMPLES; i++)
-	{
-		ThermistorArray[i] = ADC_Value_BUF;
-		SumThermistor += ADC_Value_BUF;
-	}
-	#endif
-	//Calculation Temperature Index
-	DEBUG_MEMORY.TINTEX = CalcTindex(unCalTemperature);
-
-	#if !CUSTOMIZABLE_A0
-	if(PAGE01_MEMORY.PAGE1_MEMORY[31] & BIT0)//Implement when Page01h Byte159 bit[0] is 1.
-	#endif
-	{
-		LOWER_DDMI.TEMPERATURE = (int16_t)_16bit_swap((uint16_t)unCalTemperature);
-		__disable_irq();
-		LOWER_MEMORY.TEMPERATURE = LOWER_DDMI.TEMPERATURE;
-		__enable_irq();
-	}
-}
+//void TemperatureInit(void)
+//{
+//	uint32_t ADC_Value_BUF = 0;
+//
+//	ADC_Config(TEMPERATURE_M);
+//
+//
+//	ADC_Value_BUF = HAL_ADC_GetValue(&hadc1);
+//
+//
+//	DEBUG_MEMORY.ExternalTemp_ADC = _16bit_swap(ADC_Value_BUF);
+//	unCalTemperature = ADC_Value_BUF;
+//
+//	//Calculation Temperature Index
+//	unCalTemperature =(int16_t)(temp_calculate(unCalTemperature) * 256.0f);
+//
+//	#if !TXP_THREE_SLOPE_WITH_DDMI_TEMP
+//	DEBUG_MEMORY.unCalTemperature = (int16_t)_16bit_swap((uint16_t)unCalTemperature);
+//	#endif
+//
+//	#if MOVING_AVERAGE
+//	for(uint8_t i=0; i<MOVING_AVERAGE_TEMP_SAMPLES; i++)
+//	{
+//		ThermistorArray[i] = ADC_Value_BUF;
+//		SumThermistor += ADC_Value_BUF;
+//	}
+//	#endif
+//	//Calculation Temperature Index
+//	DEBUG_MEMORY.TINTEX = CalcTindex(unCalTemperature);
+//
+//	#if !CUSTOMIZABLE_A0
+//	if(PAGE01_MEMORY.PAGE1_MEMORY[31] & BIT0)//Implement when Page01h Byte159 bit[0] is 1.
+//	#endif
+//	{
+//		LOWER_DDMI.TEMPERATURE = (int16_t)_16bit_swap((uint16_t)unCalTemperature);
+//		__disable_irq();
+//		LOWER_MEMORY.TEMPERATURE = LOWER_DDMI.TEMPERATURE;
+//		__enable_irq();
+//	}
+//}
 
 
 
@@ -479,11 +479,11 @@ static void DDMI_Vcc_UPDATE(void)
 {
 	uint32_t ADC_Value_BUF = 0;
 
-	ADC_Config(Vcc_DIG_M);
+	ADC_Config(ADC_CHANNEL_VREFINT);
 
 	ADC_Value_BUF = HAL_ADC_GetValue(&hadc1);
 
-	Real_Vcc = (uint16_t)((float)ADC_Value_BUF*((Vref*1000)/ADC_RESOLUTION_MCU))<<1;//單位 : 1mV
+	Real_Vcc = (uint16_t)((float)ADC_Value_BUF*((Vref*1000)/ADC_RESOLUTION_MCU));//單位 : 1mV
 
 	MCU_Vcc = (uint16_t)Real_Vcc * 10;//MSA 單位 : 0.1mV
 
@@ -521,64 +521,64 @@ static void DDMI_Vcc_UPDATE(void)
 
 
 
-static void DDMI_TEMPERATURE_UPDATE(void)
-{
-	if(CALIB_GB.TempSelect & BIT0)	//BIT0 = 1 -> Internal MCU Temperature , immediately exit this casse
-	{
-		return;
-	}
-
-	ADC_Config(TEMPERATURE_M);
-
-	temp = HAL_ADC_GetValue(&hadc1);
-
-	DEBUG_MEMORY.ExternalTemp_ADC = _16bit_swap(temp);
-
-	unCalTemperature = temp;
-
-	#if MOVING_AVERAGE
-		SumThermistor -= ThermistorArray[ThermistorIndex];
-		ThermistorArray[ThermistorIndex] = unCalTemperature;
-		SumThermistor += unCalTemperature;
-		if(ThermistorIndex)
-			ThermistorIndex--;
-		else
-			ThermistorIndex = MOVING_AVERAGE_TEMP_SAMPLES - 1;
-
-		unCalTemperature = SumThermistor >> MOVING_AVERAGE_TEMP_SHIFT;
-	#endif
-
-
-	//Calculation Temperature Index
-	unCalTemperature =(int16_t)(temp_calculate(unCalTemperature) * 256.0f);
-	DEBUG_MEMORY.TINTEX = CalcTindex(unCalTemperature);
-
-	#if !TXP_THREE_SLOPE_WITH_DDMI_TEMP
-		DEBUG_MEMORY.unCalTemperature = (int16_t)_16bit_swap((uint16_t)unCalTemperature);	//report w/o average
-	#endif
-
-	//Apply Calibration
-	temp = DDMITempCalibration(unCalTemperature);
-
-	#if !CUSTOMIZABLE_A0
-	if(PAGE01_MEMORY.PAGE1_MEMORY[31] & BIT0)//Implement when Page01h Byte159 bit[0] is 1.
-	#endif
-	{
-		LOWER_DDMI.TEMPERATURE = (int16_t)_16bit_swap((uint16_t)temp);
-		__disable_irq();
-		LOWER_MEMORY.TEMPERATURE = LOWER_DDMI.TEMPERATURE;
-		__enable_irq();
-
-		TempAlarmWarnsCheck();
-	}
-}
+//static void DDMI_TEMPERATURE_UPDATE(void)
+//{
+//	if(CALIB_GB.TempSelect & BIT0)	//BIT0 = 1 -> Internal MCU Temperature , immediately exit this casse
+//	{
+//		return;
+//	}
+//
+//	ADC_Config(TEMPERATURE_M);
+//
+//	temp = HAL_ADC_GetValue(&hadc1);
+//
+//	DEBUG_MEMORY.ExternalTemp_ADC = _16bit_swap(temp);
+//
+//	unCalTemperature = temp;
+//
+//	#if MOVING_AVERAGE
+//		SumThermistor -= ThermistorArray[ThermistorIndex];
+//		ThermistorArray[ThermistorIndex] = unCalTemperature;
+//		SumThermistor += unCalTemperature;
+//		if(ThermistorIndex)
+//			ThermistorIndex--;
+//		else
+//			ThermistorIndex = MOVING_AVERAGE_TEMP_SAMPLES - 1;
+//
+//		unCalTemperature = SumThermistor >> MOVING_AVERAGE_TEMP_SHIFT;
+//	#endif
+//
+//
+//	//Calculation Temperature Index
+//	unCalTemperature =(int16_t)(temp_calculate(unCalTemperature) * 256.0f);
+//	DEBUG_MEMORY.TINTEX = CalcTindex(unCalTemperature);
+//
+//	#if !TXP_THREE_SLOPE_WITH_DDMI_TEMP
+//		DEBUG_MEMORY.unCalTemperature = (int16_t)_16bit_swap((uint16_t)unCalTemperature);	//report w/o average
+//	#endif
+//
+//	//Apply Calibration
+//	temp = DDMITempCalibration(unCalTemperature);
+//
+//	#if !CUSTOMIZABLE_A0
+//	if(PAGE01_MEMORY.PAGE1_MEMORY[31] & BIT0)//Implement when Page01h Byte159 bit[0] is 1.
+//	#endif
+//	{
+//		LOWER_DDMI.TEMPERATURE = (int16_t)_16bit_swap((uint16_t)temp);
+//		__disable_irq();
+//		LOWER_MEMORY.TEMPERATURE = LOWER_DDMI.TEMPERATURE;
+//		__enable_irq();
+//
+//		TempAlarmWarnsCheck();
+//	}
+//}
 
 static void DDMI_INTERNAL_TEMPERATURE_UPDATE(void)
 {
-	if(!(CALIB_GB.TempSelect & BIT0))	//BIT0 = 1 -> Internal MCU Temperature , immediately exit this casse
-	{
-		return;
-	}
+//	if(!(CALIB_GB.TempSelect & BIT0))	//BIT0 = 1 -> Internal MCU Temperature , immediately exit this casse
+//	{
+//		return;
+//	}
 
 	uint32_t ADC_Value_BUF = 0;
 	int16_t Temperature = 0;
@@ -639,15 +639,15 @@ static void DDMI_RSSI_UPDATE(uint8_t die)
 
 	uint8_t TIA_CH = RSSI_channel[die] + (die << 2);
 
-	if((LOWER_MEMORY.STATUS[1] & 0x0E) != MODULE_READY)//TIA CMD execute in MODULE_READY state
-	{
-		return;
-	}
+//	if((LOWER_MEMORY.STATUS[1] & 0x0E) != MODULE_READY)//TIA CMD execute in MODULE_READY state
+//	{
+//		return;
+//	}
 
 
 
 	if(die == 0)
-		ADC_Config(ADC_RSSI2);
+		ADC_Config(ADC_RSSI0);
 	else if(die == 1)
 		ADC_Config(ADC_RSSI1);
 	else
@@ -752,8 +752,7 @@ static void DDMI_RSSI_UPDATE(uint8_t die)
 	else
 		RSSI_channel[die]++;
 
-// [Linus] TIA後續再加
-//	TIA_RSSI_switch_channel(die, TIA_CH_MAP[RSSI_channel[die] + (die << 2)]);//RSSI channel switch to next channel
+	TIA_RSSI_switch_channel(die, TIA_CH_MAP[RSSI_channel[die] + (die << 2)]);//RSSI channel switch to next channel
 }
 
 static void Internal_Monitor_Current(void)
@@ -869,18 +868,18 @@ static void Internal_Monitor_LDD_P1V8(void)
 	DEBUG_MEMORY.P1V8_LDD_monitor = _16bit_swap(LDD_P1V8);
 }
 
-static void Internal_Monitor_VCC_DIG(void)
-{
-	uint32_t ADC_Value_BUF = 0;
-	ADC_Config(Vcc_DIG_M);
-
-	ADC_Value_BUF = HAL_ADC_GetValue(&hadc1);
-
-	VCC_DIG = (uint16_t)((float)ADC_Value_BUF*((Vref*1000)/ADC_RESOLUTION_MCU));//單位 : 1mV
-	VCC_DIG *= 2;
-
-	DEBUG_MEMORY.VCC_DIG_monitor = _16bit_swap(VCC_DIG);
-}
+//static void Internal_Monitor_VCC_DIG(void)
+//{
+//	uint32_t ADC_Value_BUF = 0;
+//	ADC_Config(Vcc_DIG_M);
+//
+//	ADC_Value_BUF = HAL_ADC_GetValue(&hadc1);
+//
+//	VCC_DIG = (uint16_t)((float)ADC_Value_BUF*((Vref*1000)/ADC_RESOLUTION_MCU));//單位 : 1mV
+//	VCC_DIG *= 2;
+//
+//	DEBUG_MEMORY.VCC_DIG_monitor = _16bit_swap(VCC_DIG);
+//}
 
 void resampleADC(void)
 {
@@ -912,7 +911,7 @@ void ADC_Read(void)
 			break;
 
 		case 1://ADC_TEMP// External Thermistor Temp
-			DDMI_TEMPERATURE_UPDATE();
+//			DDMI_TEMPERATURE_UPDATE();
 			channel++;
 			break;
 
@@ -932,43 +931,43 @@ void ADC_Read(void)
 			break;
 
 		case 5:
-			Internal_Monitor_Current();
+//			Internal_Monitor_Current();
 			channel++;
 			break;
 		case 6:
-			Internal_Monitor_P3V3_DC();
+//			Internal_Monitor_P3V3_DC();
 			channel++;
 			break;
 		case 7:
-			Internal_Monitor_DSP_P0V75();
+//			Internal_Monitor_DSP_P0V75();
 			channel++;
 			break;
 		case 8:
-			Internal_Monitor_DSP_P0V9();
+//			Internal_Monitor_DSP_P0V9();
 			channel++;
 			break;
 		case 9:
-			Internal_Monitor_DSP_P1V8();
+//			Internal_Monitor_DSP_P1V8();
 			channel++;
 			break;
 		case 10:
-			Internal_Monitor_P3V63_LDD();
+//			Internal_Monitor_P3V63_LDD();
 			channel++;
 			break;
 		case 11:
-			Internal_Monitor_Current_DSP();
+//			Internal_Monitor_Current_DSP();
 			channel++;
 			break;
 		case 12:
-			Internal_Monitor_LDD_P1V8();
+//			Internal_Monitor_LDD_P1V8();
 			channel++;
 			break;
 		case 13:
-			Internal_Monitor_VCC_DIG();
+//			Internal_Monitor_VCC_DIG();
 			channel++;
 			break;
 		case 14:
-			Vref_UPDATE();
+//			Vref_UPDATE();
 			//DSP_GET_Temperature();
 			channel++;
 			break;

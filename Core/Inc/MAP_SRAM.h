@@ -972,25 +972,25 @@ typedef struct //page_0xB2 define
 /******************************************TIA MAP Start***********************************************/
 typedef struct
 {	//Register Page Broadcast : 1Fh, Channel : 20h-23h
-	uint8_t Output_Equalizer;		//Register address : 0x00
-	uint8_t	Reference_Swing;		//Register address : 0x02
-	uint8_t Manual_VGA0_Filter;		//Register address : 0x03
-	uint8_t	Manual_VGA1_Filter;		//Register address : 0x04
-	uint8_t	Manual_VGA2_Filter;		//Register address : 0x05
-	uint8_t	Tune_Ref_Sel_Ref_Low;	//Register address : 0x0A
-	uint8_t	Tia_Filter_Swing;		//Register address : 0x0D
-	uint8_t	Los_Thresh_Hyst; 		//Register address : 0x19
-	uint8_t	Los_Threshold;			//Register address : 0x1A
-	uint8_t	Agc_Value_Lower_Byte;	//Register address : 0xC0
-	uint8_t	Agc_Value_Upper_Byte; 	//Register address : 0xC1
-	uint8_t	Agc_Filter_Enable;		//Register address : 0xC2
-	uint8_t	Dcd_Value_Lower_Byte;	//Register address : 0xD0
-	uint8_t	Dcd_Value_Upper_Byte;	//Register address : 0xD1
-	uint8_t	Dcd_Filter_Enable;		//Register address : 0xD2
-	uint8_t	Bias_Value_Lower_Byte;	//Register address : 0xE0
-	uint8_t	Bias_Value_Upper_Byte;	//Register address : 0xE1
-	uint8_t	Bias_Filter_Enable;		//Register address : 0xE2
-
+	uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+	uint8_t REFERENCE_SWING;		//Register address : 0x02
+	uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+	uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+	uint8_t LOS_THRESH_HYST;		//Register address : 0x19
+	uint8_t LOS_THRESH;				//Register address : 0x1A
+	uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+	uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+	uint8_t AGC_FILTER_0;			//Register address : 0x92
+	uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+	uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+	uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+	uint8_t DCD_FILTER_0;			//Register address : 0xB2
+	uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+	uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+	uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+	uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+	uint8_t BIAS_AVERAGED_UP_DN;	//Register address : 0xE6
+	uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
 }TIA_CHANNEL_MAP;
 
 //TIA FAE support
@@ -1017,36 +1017,44 @@ typedef struct
 
 typedef struct //page_0xB4 define
 {
-	//Read-Write
-	//Register Page 00h
-	uint8_t	RESET;							//Address 0x80 => Register address : 0x02
-	uint8_t	I2C_ADR_MODE_SQUELCH;			//Address 0x81 => Register address : 0x03
-	uint8_t	INTERNAL_1V_REGULATOR_LEVEL; 	//Address 0x82 => Register address : 0x04
-	uint8_t	Device_ID_Program;				//Address 0x83 => Register address : 0x10
-	uint8_t	Device_ID_Value;				//Address 0x84 => Register address : 0x11
+	uint8_t	CHIPID;				//Address 0x80 => Register address : 00h / 0x00
+	uint8_t	REVID;				//Address 0x81 => Register address : 00h / 0x01
+	uint8_t	RESET; 				//Address 0x82 => Register address : 00h / 0x02
+	uint8_t	PIN_MODE;			//Address 0x83 => Register address : 00h / 0x03
+	uint8_t	SOFT_PIN;			//Address 0x84 => Register address : 00h / 0x04
+	uint8_t	DEVICE_ID_CODE;		//Address 0x85 => Register address : 00h / 0x50
+	uint8_t	DEVICE_ID_MODE;		//Address 0x86 => Register address : 00h / 0x51
+	uint8_t	DEVICE_ID_VALUE;	//Address 0x87 => Register address : 00h / 0x52
+	uint8_t	PAGE_SELECTION;		//Address 0x88 => Register address : 00h / 0xFF
 
-	TIA_CHANNEL_MAP SET_CHANNEL[4]; 		//Address 0x85 - 0xCC
+	uint8_t	OTP2;				//Address 0x89 => Register address : 01h / 0x02
+	uint8_t	OTP3;				//Address 0x8A => Register address : 01h / 0x03
+	uint8_t	OTP4;				//Address 0x8B => Register address : 01h / 0x04
+	uint8_t	OTP5;				//Address 0x8C => Register address : 01h / 0x05
+	uint8_t	OTP6;				//Address 0x8D => Register address : 01h / 0x06
 
-	//Read
-	uint8_t	CHIPID;							//Address 0xCD => Register address : 0x00
-	uint8_t	REVID;							//Address 0xCE => Register address : 0x01
+	uint8_t	DDMI10;				//Address 0x8E => Register address : 11h / 0x1A
+	uint8_t	TEMP_SENS;			//Address 0x8F => Register address : 11h / 0x23
+	uint8_t	DDMI_OUT_0H;		//Address 0x90 => Register address : 11h / 0x40
+	uint8_t	DDMI_OUT_1H;		//Address 0x91 => Register address : 11h / 0x41
+	uint8_t	DDMI_OUT_8H;		//Address 0x92 => Register address : 11h / 0x48
+	uint8_t	DDMI_OUT_9H;		//Address 0x93 => Register address : 11h / 0x49
+	uint8_t	DDMI_OUT_10H;		//Address 0x94 => Register address : 11h / 0x60
+	uint8_t	DDMI_OUT_11H;		//Address 0x95 => Register address : 11h / 0x61
+	uint8_t	DDMI_OUT_12H;		//Address 0x96 => Register address : 11h / 0x62
+	uint8_t	DDMI_OUT_13H;		//Address 0x97 => Register address : 11h / 0x63
+	uint8_t	DDMI_OUT_14H;		//Address 0x98 => Register address : 11h / 0x64
+	uint8_t	DDMI_OUT_15H;		//Address 0x99 => Register address : 11h / 0x65
+	uint8_t	DDMI_OUT_16H;		//Address 0x9A => Register address : 11h / 0x66
+	uint8_t	DDMI_OUT_17H;		//Address 0x9B => Register address : 11h / 0x67
+	uint8_t	DDMI_OUT_18H;		//Address 0x9C => Register address : 11h / 0x68
+	uint8_t	DDMI_OUT_19H;		//Address 0x9D => Register address : 11h / 0x69
 
-	TIA_BW_Set_MAP BW_Set_Channel[4];		//Address 0xCF - 0xD2
-	TIA_BW_Manual_MAP BW_Manual_Channel[4];	//Address 0xD3 - 0xD6
-	uint8_t AGC_Step_RxP;					//Address 0xD7
-	TIA_AGC_Min_MAP AGC_Min[4];				//Address 0xD8 - 0xE7
-	TIA_AGC_Gain_MAP AGC_Gain[4];			//Address 0xE8 - 0xEF
-	uint8_t AGC_Step_Temp;					//Address 0xF0
-	uint8_t AGC_CompLimit;					//Address 0xF1
-	uint8_t AGC_WriteInterval;				//Address 0xF2
-	uint8_t	RSVD[7];						//Address 0xF3 - 0xF9
-	uint8_t direct_ctrl_status;				//Address 0xFA
-	uint8_t page_select;					//Address 0xFB
-	uint8_t data_addr;						//Address 0xFC
-	uint8_t data;							//Address 0xFD
-	uint8_t direct_RW;						//Address 0xFE
-	uint8_t read_page;				        //Address 0xFF   Direct read all data in page
+	TIA_CHANNEL_MAP SET_CHANNEL[5]; //Address 0x9E - 0xFC
 
+	uint8_t	Reserved_1;			//Address 0xFD
+	uint8_t	Reserved_2;			//Address 0xFE
+	uint8_t	Reserved_3;			//Address 0xFF
 }MACOM_TIA_MAP;
 /******************************************LDD MAP End***********************************************/
 

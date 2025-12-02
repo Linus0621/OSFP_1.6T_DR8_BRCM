@@ -66,8 +66,30 @@ void HAL_MspInit(void)
   /* USER CODE BEGIN MspInit 0 */
 
   /* USER CODE END MspInit 0 */
+  PWREx_AVDTypeDef sConfigAVD = {0};
+  PWR_PVDTypeDef sConfigPVD = {0};
 
   /* System interrupt init*/
+
+  /** AVD Configuration
+  */
+  sConfigAVD.AVDLevel = PWR_AVDLEVEL_0;
+  sConfigAVD.Mode = PWR_AVD_MODE_NORMAL;
+  HAL_PWREx_ConfigAVD(&sConfigAVD);
+
+  /** Enable the AVD Output
+  */
+  HAL_PWREx_EnableAVD();
+
+  /** PVD Configuration
+  */
+  sConfigPVD.PVDLevel = PWR_PVDLEVEL_0;
+  sConfigPVD.Mode = PWR_PVD_MODE_NORMAL;
+  HAL_PWR_ConfigPVD(&sConfigPVD);
+
+  /** Enable the PVD Output
+  */
+  HAL_PWR_EnablePVD();
 
   /* USER CODE BEGIN MspInit 1 */
 

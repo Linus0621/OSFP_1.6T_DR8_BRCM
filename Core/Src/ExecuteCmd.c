@@ -1427,7 +1427,7 @@ void I2C_CommsState(void)
 		if(SW_Flag.ReInitLDD)
 		{
 			SW_Flag.ReInitLDD = 0;
-			LDD_INIT();
+//			LDD_INIT();
 		}
 		//TRX FLIP==================================================================================================
 		if(SW_Flag.MODIFY_TX_POLARITY_FLIP)//v1.11 add for fix Polarity //v1.15 check
@@ -1436,7 +1436,7 @@ void I2C_CommsState(void)
 
 #if TX_POLARITY_FLIP_ON
 			//Tx Polarity Flip
-			TxPolarityControl();
+//			TxPolarityControl();
 #endif
 		}
 		if(SW_Flag.MODIFY_RX_POLARITY_FLIP)
@@ -1445,7 +1445,7 @@ void I2C_CommsState(void)
 
 #if RX_POLARITY_FLIP_ON
 			//Rx Polarity Flip
-			RxPolarityControl();
+//			RxPolarityControl();
 #endif
 		}
 		//TRX FLIP end==============================================================================================
@@ -1453,7 +1453,7 @@ void I2C_CommsState(void)
 		//Tx Adapt Freeze start
 		if(SW_Flag.MODIFY_TX_EQ_ADAPTION_FREEZE)//v1.11 add for fix Polarity //v1.15 check
 		{
-			reconfigDSPFlag |= TX_EQ_ADAPTION_FREEZE(SW_Flag.MODIFY_TX_EQ_ADAPTION_FREEZE,PAGE10_MEMORY.TX_EQ_ADAPTION_FREEZE);
+//			reconfigDSPFlag |= TX_EQ_ADAPTION_FREEZE(SW_Flag.MODIFY_TX_EQ_ADAPTION_FREEZE,PAGE10_MEMORY.TX_EQ_ADAPTION_FREEZE);
 			SW_Flag.MODIFY_TX_EQ_ADAPTION_FREEZE = 0;
 		}
 		//Tx Adapt Freeze end
@@ -1551,7 +1551,7 @@ void I2C_CommsState(void)
 			__enable_irq();
 
 			//Rx Disable
-			RxOutput(temp, PAGE10_MEMORY.RX_DISABLE);
+//			RxOutput(temp, PAGE10_MEMORY.RX_DISABLE);
 		}
 
 		//V01.29d add for feature use
@@ -1563,7 +1563,7 @@ void I2C_CommsState(void)
 			__enable_irq();
 
 			//Rx SQ Disable
-			RxOutputSquelchDisable(temp, PAGE10_MEMORY.RX_SQUELCH_DISABLE);
+//			RxOutputSquelchDisable(temp, PAGE10_MEMORY.RX_SQUELCH_DISABLE);
 		}
 
 		//Copy to Latch if any lane is Frozen
@@ -1631,12 +1631,12 @@ void I2C_CommsState(void)
 		if(SW_Flag.PMIC_Voltage_Change_Flag)
 		{
 			SW_Flag.PMIC_Voltage_Change_Flag= 0;
-			PMIC_voltage_setting();
+//			PMIC_voltage_setting();
 		}
 
 		if (I2C_S_FLAG.EXECUTE.CMD_IS.DSP)
 		{
-			DSP_EXECUTE_CMD_CHECK();
+//			DSP_EXECUTE_CMD_CHECK();
 			I2C_S_FLAG.EXECUTE.CMD_IS.DSP = 0;
 		}
 	}
@@ -1646,7 +1646,7 @@ void I2C_CommsState(void)
 	{
 		if(SW_Flag.SET0_SET_APPLY_INIT_1)
 		{
-			acceptCh = Apply_DPInit_CheckSetValid(SW_Flag.SET0_SET_APPLY_INIT_1);
+//			acceptCh = Apply_DPInit_CheckSetValid(SW_Flag.SET0_SET_APPLY_INIT_1);
 			SW_Flag.SET0_SET_APPLY_INIT_1 = 0;
 			if(acceptCh)
 			{
@@ -1658,19 +1658,19 @@ void I2C_CommsState(void)
 	
 		if(SW_Flag.SET0_SET_APPLY_IMME_1)
 		{
-			acceptCh = Apply_Immediate_CheckSetValid(SW_Flag.SET0_SET_APPLY_IMME_1);
+//			acceptCh = Apply_Immediate_CheckSetValid(SW_Flag.SET0_SET_APPLY_IMME_1);
 			SW_Flag.SET0_SET_APPLY_IMME_1 = 0;
 		}
 		if(acceptCh & 0xFF)
 		{
-			setToActiveCTLE(acceptCh);
+//			setToActiveCTLE(acceptCh);
 		}
 	
 		//write to table
 		if(((LOWER_MEMORY.STATUS[1] & 0x0E) == MODULE_LOWPOWER_STATE) && SM_Reg.Apply_Init)
 		{//If LP Mode, direct update Datapath here. 202108013
 			SM_Reg.Apply_Init = 0;
-			DataPath_Config();
+//			DataPath_Config();
 		}
 	
 	}

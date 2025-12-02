@@ -1039,16 +1039,16 @@ void Write_To_Memory(void)
 					{
 						if(ucAddr == 0xFF && ucCount == 1)
 						{
-							MACOM_TIA[die].read_page = i2c_rx_buffer[0];
+//							MACOM_TIA[die].read_page = i2c_rx_buffer[0];
 							// [Linus] TIA相關，先mark
 //							TIA_read_All(die);
 						}
 						else if(ucAddr == 0xFB && ucCount == 4)
 						{
-							MACOM_TIA[die].page_select	= i2c_rx_buffer[0];
-							MACOM_TIA[die].data_addr	= i2c_rx_buffer[1];
-							MACOM_TIA[die].data			= i2c_rx_buffer[2];
-							MACOM_TIA[die].direct_RW	= i2c_rx_buffer[3];
+//							MACOM_TIA[die].page_select	= i2c_rx_buffer[0];
+//							MACOM_TIA[die].data_addr	= i2c_rx_buffer[1];
+//							MACOM_TIA[die].data			= i2c_rx_buffer[2];
+//							MACOM_TIA[die].direct_RW	= i2c_rx_buffer[3];
 							// [Linus] TIA相關，先mark
 //							MACOM_TIA[die].direct_ctrl_status = TIA_Direct_Control(MACOM_TIA[die].page_select, MACOM_TIA[die].data_addr, &MACOM_TIA[die].data, MACOM_TIA[die].direct_RW);
 						}

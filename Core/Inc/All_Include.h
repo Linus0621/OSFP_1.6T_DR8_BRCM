@@ -50,7 +50,7 @@
 //[Linus] Device後續再加
 #include "MAX77812.h"
 //#include "LDD_Control.h"
-//#include "TIA_Control.h"
+#include "TIA_Control.h"
 //#include "CMD_DSP.h"
 //#include "App_DSP_Control_BRCM.h"
 

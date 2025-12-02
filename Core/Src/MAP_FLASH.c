@@ -1519,179 +1519,282 @@ const uint8_t TXEQ_LUT_DEFAULT[8][128] __attribute__((section(".FLASH_LDD_TXEQ_L
 const uint8_t TIA_DEFAULT[2][128] __attribute__((section(".FLASH_TIA"))) =	//page 0xB4
 {
 	{//TIA1
-		0x00,//uint8_t 	RESET;
-		0x80,//uint8_t 	I2C_ADR_MODE_SQUELCH;
-		0x00,//uint8_t	INTERNAL_1V_REGULATOR_LEVEL;
-		0x00,//uint8_t	Device_ID_Program;
-		0x20,//uint8_t	Device_ID_Value;
-		//CH1
-		0xC8,//uint8_t 	Output_Equalizer;
-		0x0C,//uint8_t	Reference_Swing;
-		0x00,//uint8_t 	Manual_VGA0_Filter;
-		0x00,//uint8_t	Manual_VGA1_Filter;
-		0x00,//uint8_t	Manual_VGA2_Filter;
-		0x0A,//uint8_t	Tune_Ref_Sel_Ref_Low;
-		0x20,//uint8_t	Tia_Filter_Swing;
-		0x08,//uint8_t	Los_Thresh_Hyst;
-		0x0D,//uint8_t	Los_Threshold;
-		0x00,//uint8_t	Agc_Value_Lower_Byte;
-		0x00,//uint8_t	Agc_Value_Upper_Byte;
-		0x01,//uint8_t	Agc_Filter_Enable;
-		0x4A,//uint8_t	Dcd_Value_Lower_Byte;
-		0x00,//uint8_t	Dcd_Value_Upper_Byte;
-		0x01,//uint8_t	Dcd_Filter_Enable;
-		0x00,//uint8_t	Bias_Value_Lower_Byte;
-		0x00,//uint8_t	Bias_Value_Upper_Byte;
-		0x01,//uint8_t	Bias_Filter_Enable;
-		//CH2
-		0xC8,//uint8_t Output_Equalizer;
-		0x0C,//uint8_t	Reference_Swing;
-		0x00,//uint8_t Manual_VGA0_Filter;
-		0x00,//uint8_t	Manual_VGA1_Filter;
-		0x00,//uint8_t	Manual_VGA2_Filter;
-		0x0A,//uint8_t	Tune_Ref_Sel_Ref_Low;
-		0x20,//uint8_t	Tia_Filter_Swing;
-		0x08,//uint8_t	Los_Thresh_Hyst;
-		0x0D,//uint8_t	Los_Threshold;
-		0x00,//uint8_t	Agc_Value_Lower_Byte;
-		0x00,//uint8_t	Agc_Value_Upper_Byte;
-		0x01,//uint8_t	Agc_Filter_Enable;
-		0x4A,//uint8_t	Dcd_Value_Lower_Byte;
-		0x00,//uint8_t	Dcd_Value_Upper_Byte;
-		0x01,//uint8_t	Dcd_Filter_Enable;
-		0x00,//uint8_t	Bias_Value_Lower_Byte;
-		0x00,//uint8_t	Bias_Value_Upper_Byte;
-		0x01,//uint8_t	Bias_Filter_Enable;
-		//CH3
-		0xC8,//uint8_t Output_Equalizer;
-		0x0C,//uint8_t	Reference_Swing;
-		0x00,//uint8_t Manual_VGA0_Filter;
-		0x00,//uint8_t	Manual_VGA1_Filter;
-		0x00,//uint8_t	Manual_VGA2_Filter;
-		0x0A,//uint8_t	Tune_Ref_Sel_Ref_Low;
-		0x20,//uint8_t	Tia_Filter_Swing;
-		0x08,//uint8_t	Los_Thresh_Hyst;
-		0x0D,//uint8_t	Los_Threshold;
-		0x00,//uint8_t	Agc_Value_Lower_Byte;
-		0x00,//uint8_t	Agc_Value_Upper_Byte;
-		0x01,//uint8_t	Agc_Filter_Enable;
-		0x4A,//uint8_t	Dcd_Value_Lower_Byte;
-		0x00,//uint8_t	Dcd_Value_Upper_Byte;
-		0x01,//uint8_t	Dcd_Filter_Enable;
-		0x00,//uint8_t	Bias_Value_Lower_Byte;
-		0x00,//uint8_t	Bias_Value_Upper_Byte;
-		0x01,//uint8_t	Bias_Filter_Enable;
-		//CH4
-		0xC8,//uint8_t Output_Equalizer;
-		0x0C,//uint8_t	Reference_Swing;
-		0x00,//uint8_t Manual_VGA0_Filter;
-		0x00,//uint8_t	Manual_VGA1_Filter;
-		0x00,//uint8_t	Manual_VGA2_Filter;
-		0x0A,//uint8_t	Tune_Ref_Sel_Ref_Low;
-		0x20,//uint8_t	Tia_Filter_Swing;
-		0x08,//uint8_t	Los_Thresh_Hyst;
-		0x0D,//uint8_t	Los_Threshold;
-		0x00,//uint8_t	Agc_Value_Lower_Byte;
-		0x00,//uint8_t	Agc_Value_Upper_Byte;
-		0x01,//uint8_t	Agc_Filter_Enable;
-		0x4A,//uint8_t	Dcd_Value_Lower_Byte;
-		0x00,//uint8_t	Dcd_Value_Upper_Byte;
-		0x01,//uint8_t	Dcd_Filter_Enable;
-		0x00,//uint8_t	Bias_Value_Lower_Byte;
-		0x00,//uint8_t	Bias_Value_Upper_Byte;
-		0x01,//uint8_t	Bias_Filter_Enable;
-		[0x4D ... 0x4E] = 0x00,	//CHIPID & REVID
-		[0x4F ... 0x52] = 0x00,	//Ch1~Ch4 BW_Set
-		[0x53 ... 0x56] = 0xF7,	//Ch1~Ch4 BW_Manual
-		[0x57 ... 0x7F] = 0x00,
-
+		//Global Page
+		0x6C,//uint8_t	CHIPID;				//Address 0x80 => Register address : 00h / 0x00
+		0x00,//uint8_t	REVID;				//Address 0x81 => Register address : 00h / 0x01
+		0x00,//uint8_t	RESET; 				//Address 0x82 => Register address : 00h / 0x02
+		0x00,//uint8_t	PIN_MODE;			//Address 0x83 => Register address : 00h / 0x03
+		0x00,//uint8_t	SOFT_PIN;			//Address 0x84 => Register address : 00h / 0x04
+		0x00,//uint8_t	DEVICE_ID_CODE;		//Address 0x85 => Register address : 00h / 0x50
+		0x03,//uint8_t	DEVICE_ID_MODE;		//Address 0x86 => Register address : 00h / 0x51
+		0x16,//uint8_t	DEVICE_ID_VALUE;	//Address 0x87 => Register address : 00h / 0x52
+		0x00,//uint8_t	PAGE_SELECTION;		//Address 0x88 => Register address : 00h / 0xFF
+		//OTP REGISTERS
+		0x00,//uint8_t	OTP2;				//Address 0x89 => Register address : 01h / 0x02
+		0x00,//uint8_t	OTP3;				//Address 0x8A => Register address : 01h / 0x03
+		0x00,//uint8_t	OTP4;				//Address 0x8B => Register address : 01h / 0x04
+		0x00,//uint8_t	OTP5;				//Address 0x8C => Register address : 01h / 0x05
+		0x00,//uint8_t	OTP6;				//Address 0x8D => Register address : 01h / 0x06
+		//DDMI REGISTERS
+		0x00,//uint8_t	DDMI10;				//Address 0x8E => Register address : 11h / 0x1A
+		0x20,//uint8_t	TEMP_SENS;			//Address 0x8F => Register address : 11h / 0x23
+		0x00,//uint8_t	DDMI_OUT_0H;		//Address 0x90 => Register address : 11h / 0x40
+		0x00,//uint8_t	DDMI_OUT_1H;		//Address 0x91 => Register address : 11h / 0x41
+		0x00,//uint8_t	DDMI_OUT_8H;		//Address 0x92 => Register address : 11h / 0x48
+		0x00,//uint8_t	DDMI_OUT_9H;		//Address 0x93 => Register address : 11h / 0x49
+		0x00,//uint8_t	DDMI_OUT_10H;		//Address 0x94 => Register address : 11h / 0x60
+		0x00,//uint8_t	DDMI_OUT_11H;		//Address 0x95 => Register address : 11h / 0x61
+		0x00,//uint8_t	DDMI_OUT_12H;		//Address 0x96 => Register address : 11h / 0x62
+		0x00,//uint8_t	DDMI_OUT_13H;		//Address 0x97 => Register address : 11h / 0x63
+		0x00,//uint8_t	DDMI_OUT_14H;		//Address 0x98 => Register address : 11h / 0x64
+		0x00,//uint8_t	DDMI_OUT_15H;		//Address 0x99 => Register address : 11h / 0x65
+		0x00,//uint8_t	DDMI_OUT_16H;		//Address 0x9A => Register address : 11h / 0x66
+		0x00,//uint8_t	DDMI_OUT_17H;		//Address 0x9B => Register address : 11h / 0x67
+		0x00,//uint8_t	DDMI_OUT_18H;		//Address 0x9C => Register address : 11h / 0x68
+		0x00,//uint8_t	DDMI_OUT_19H;		//Address 0x9D => Register address : 11h / 0x69
+		//All Channel Setting
+		0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+		0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+		0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+		0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+		0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+		0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+		0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+		0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+		0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+		0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+		0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+		0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+		0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+		0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+		0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+		0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+		0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+		0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+		0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+		//Channel 1 Setting
+		0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+		0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+		0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+		0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+		0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+		0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+		0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+		0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+		0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+		0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+		0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+		0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+		0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+		0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+		0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+		0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+		0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+		0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+		0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+		//Channel 2 Setting
+		0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+		0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+		0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+		0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+		0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+		0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+		0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+		0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+		0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+		0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+		0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+		0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+		0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+		0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+		0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+		0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+		0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+		0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+		0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+		//Channel 3 Setting
+		0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+		0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+		0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+		0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+		0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+		0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+		0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+		0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+		0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+		0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+		0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+		0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+		0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+		0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+		0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+		0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+		0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+		0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+		0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+		//Channel 4 Setting
+		0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+		0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+		0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+		0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+		0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+		0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+		0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+		0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+		0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+		0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+		0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+		0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+		0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+		0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+		0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+		0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+		0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+		0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+		0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+		//Reserved
+		0x00,//uint8_t	Reserved_1;			//Address 0xFD
+		0x00,//uint8_t	Reserved_2;			//Address 0xFE
+		0x00,//uint8_t	Reserved_3;			//Address 0xFF
 	},
 	{//TIA2
-		0x00,//uint8_t 	RESET;
-		0x80,//uint8_t 	I2C_ADR_MODE_SQUELCH;
-		0x00,//uint8_t	INTERNAL_1V_REGULATOR_LEVEL;
-		0x00,//uint8_t	Device_ID_Program;
-		0x20,//uint8_t	Device_ID_Value;
-		//CH1
-		0xC8,//uint8_t Output_Equalizer;
-		0x0C,//uint8_t	Reference_Swing;
-		0x00,//uint8_t Manual_VGA0_Filter;
-		0x00,//uint8_t	Manual_VGA1_Filter;
-		0x00,//uint8_t	Manual_VGA2_Filter;
-		0x0A,//uint8_t	Tune_Ref_Sel_Ref_Low;
-		0x20,//uint8_t	Tia_Filter_Swing;
-		0x08,//uint8_t	Los_Thresh_Hyst;
-		0x0D,//uint8_t	Los_Threshold;
-		0x00,//uint8_t	Agc_Value_Lower_Byte;
-		0x00,//uint8_t	Agc_Value_Upper_Byte;
-		0x01,//uint8_t	Agc_Filter_Enable;
-		0x4A,//uint8_t	Dcd_Value_Lower_Byte;
-		0x00,//uint8_t	Dcd_Value_Upper_Byte;
-		0x01,//uint8_t	Dcd_Filter_Enable;
-		0x00,//uint8_t	Bias_Value_Lower_Byte;
-		0x00,//uint8_t	Bias_Value_Upper_Byte;
-		0x01,//uint8_t	Bias_Filter_Enable;
-		//CH2
-		0xC8,//uint8_t Output_Equalizer;
-		0x0C,//uint8_t	Reference_Swing;
-		0x00,//uint8_t Manual_VGA0_Filter;
-		0x00,//uint8_t	Manual_VGA1_Filter;
-		0x00,//uint8_t	Manual_VGA2_Filter;
-		0x0A,//uint8_t	Tune_Ref_Sel_Ref_Low;
-		0x20,//uint8_t	Tia_Filter_Swing;
-		0x08,//uint8_t	Los_Thresh_Hyst;
-		0x0D,//uint8_t	Los_Threshold;
-		0x00,//uint8_t	Agc_Value_Lower_Byte;
-		0x00,//uint8_t	Agc_Value_Upper_Byte;
-		0x01,//uint8_t	Agc_Filter_Enable;
-		0x4A,//uint8_t	Dcd_Value_Lower_Byte;
-		0x00,//uint8_t	Dcd_Value_Upper_Byte;
-		0x01,//uint8_t	Dcd_Filter_Enable;
-		0x00,//uint8_t	Bias_Value_Lower_Byte;
-		0x00,//uint8_t	Bias_Value_Upper_Byte;
-		0x01,//uint8_t	Bias_Filter_Enable;
-		//CH3
-		0xC8,//uint8_t Output_Equalizer;
-		0x0C,//uint8_t	Reference_Swing;
-		0x00,//uint8_t Manual_VGA0_Filter;
-		0x00,//uint8_t	Manual_VGA1_Filter;
-		0x00,//uint8_t	Manual_VGA2_Filter;
-		0x0A,//uint8_t	Tune_Ref_Sel_Ref_Low;
-		0x20,//uint8_t	Tia_Filter_Swing;
-		0x08,//uint8_t	Los_Thresh_Hyst;
-		0x0D,//uint8_t	Los_Threshold;
-		0x00,//uint8_t	Agc_Value_Lower_Byte;
-		0x00,//uint8_t	Agc_Value_Upper_Byte;
-		0x01,//uint8_t	Agc_Filter_Enable;
-		0x4A,//uint8_t	Dcd_Value_Lower_Byte;
-		0x00,//uint8_t	Dcd_Value_Upper_Byte;
-		0x01,//uint8_t	Dcd_Filter_Enable;
-		0x00,//uint8_t	Bias_Value_Lower_Byte;
-		0x00,//uint8_t	Bias_Value_Upper_Byte;
-		0x01,//uint8_t	Bias_Filter_Enable;
-		//CH4
-		0xC8,//uint8_t Output_Equalizer;
-		0x0C,//uint8_t	Reference_Swing;
-		0x00,//uint8_t Manual_VGA0_Filter;
-		0x00,//uint8_t	Manual_VGA1_Filter;
-		0x00,//uint8_t	Manual_VGA2_Filter;
-		0x0A,//uint8_t	Tune_Ref_Sel_Ref_Low;
-		0x20,//uint8_t	Tia_Filter_Swing;
-		0x08,//uint8_t	Los_Thresh_Hyst;
-		0x0D,//uint8_t	Los_Threshold;
-		0x00,//uint8_t	Agc_Value_Lower_Byte;
-		0x00,//uint8_t	Agc_Value_Upper_Byte;
-		0x01,//uint8_t	Agc_Filter_Enable;
-		0x4A,//uint8_t	Dcd_Value_Lower_Byte;
-		0x00,//uint8_t	Dcd_Value_Upper_Byte;
-		0x01,//uint8_t	Dcd_Filter_Enable;
-		0x00,//uint8_t	Bias_Value_Lower_Byte;
-		0x00,//uint8_t	Bias_Value_Upper_Byte;
-		0x01,//uint8_t	Bias_Filter_Enable;
-		[0x4D ... 0x4E] = 0x00,	//CHIPID & REVID
-		[0x4F ... 0x52] = 0x00,	//Ch5~Ch8 BW_Set
-		[0x53 ... 0x56] = 0xF7,	//Ch5~Ch8 BW_Manual
-		[0x57 ... 0x7F] = 0x00,
+			//Global Page
+			0x6C,//uint8_t	CHIPID;				//Address 0x80 => Register address : 00h / 0x00
+			0x00,//uint8_t	REVID;				//Address 0x81 => Register address : 00h / 0x01
+			0x00,//uint8_t	RESET; 				//Address 0x82 => Register address : 00h / 0x02
+			0x00,//uint8_t	PIN_MODE;			//Address 0x83 => Register address : 00h / 0x03
+			0x00,//uint8_t	SOFT_PIN;			//Address 0x84 => Register address : 00h / 0x04
+			0x00,//uint8_t	DEVICE_ID_CODE;		//Address 0x85 => Register address : 00h / 0x50
+			0x03,//uint8_t	DEVICE_ID_MODE;		//Address 0x86 => Register address : 00h / 0x51
+			0x16,//uint8_t	DEVICE_ID_VALUE;	//Address 0x87 => Register address : 00h / 0x52
+			0x00,//uint8_t	PAGE_SELECTION;		//Address 0x88 => Register address : 00h / 0xFF
+			//OTP REGISTERS
+			0x00,//uint8_t	OTP2;				//Address 0x89 => Register address : 01h / 0x02
+			0x00,//uint8_t	OTP3;				//Address 0x8A => Register address : 01h / 0x03
+			0x00,//uint8_t	OTP4;				//Address 0x8B => Register address : 01h / 0x04
+			0x00,//uint8_t	OTP5;				//Address 0x8C => Register address : 01h / 0x05
+			0x00,//uint8_t	OTP6;				//Address 0x8D => Register address : 01h / 0x06
+			//DDMI REGISTERS
+			0x00,//uint8_t	DDMI10;				//Address 0x8E => Register address : 11h / 0x1A
+			0x20,//uint8_t	TEMP_SENS;			//Address 0x8F => Register address : 11h / 0x23
+			0x00,//uint8_t	DDMI_OUT_0H;		//Address 0x90 => Register address : 11h / 0x40
+			0x00,//uint8_t	DDMI_OUT_1H;		//Address 0x91 => Register address : 11h / 0x41
+			0x00,//uint8_t	DDMI_OUT_8H;		//Address 0x92 => Register address : 11h / 0x48
+			0x00,//uint8_t	DDMI_OUT_9H;		//Address 0x93 => Register address : 11h / 0x49
+			0x00,//uint8_t	DDMI_OUT_10H;		//Address 0x94 => Register address : 11h / 0x60
+			0x00,//uint8_t	DDMI_OUT_11H;		//Address 0x95 => Register address : 11h / 0x61
+			0x00,//uint8_t	DDMI_OUT_12H;		//Address 0x96 => Register address : 11h / 0x62
+			0x00,//uint8_t	DDMI_OUT_13H;		//Address 0x97 => Register address : 11h / 0x63
+			0x00,//uint8_t	DDMI_OUT_14H;		//Address 0x98 => Register address : 11h / 0x64
+			0x00,//uint8_t	DDMI_OUT_15H;		//Address 0x99 => Register address : 11h / 0x65
+			0x00,//uint8_t	DDMI_OUT_16H;		//Address 0x9A => Register address : 11h / 0x66
+			0x00,//uint8_t	DDMI_OUT_17H;		//Address 0x9B => Register address : 11h / 0x67
+			0x00,//uint8_t	DDMI_OUT_18H;		//Address 0x9C => Register address : 11h / 0x68
+			0x00,//uint8_t	DDMI_OUT_19H;		//Address 0x9D => Register address : 11h / 0x69
+			//All Channel Setting
+			0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+			0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+			0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+			0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+			0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+			0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+			0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+			0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+			0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+			0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+			0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+			0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+			0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+			0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+			0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+			0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+			0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+			0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+			0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+			//Channel 1 Setting
+			0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+			0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+			0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+			0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+			0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+			0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+			0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+			0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+			0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+			0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+			0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+			0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+			0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+			0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+			0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+			0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+			0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+			0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+			0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+			//Channel 2 Setting
+			0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+			0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+			0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+			0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+			0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+			0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+			0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+			0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+			0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+			0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+			0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+			0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+			0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+			0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+			0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+			0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+			0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+			0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+			0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+			//Channel 3 Setting
+			0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+			0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+			0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+			0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+			0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+			0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+			0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+			0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+			0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+			0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+			0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+			0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+			0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+			0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+			0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+			0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+			0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+			0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+			0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+			//Channel 4 Setting
+			0x00,//uint8_t OUTPUT_EQUALIZER;		//Register address : 0x00
+			0x07,//uint8_t REFERENCE_SWING;			//Register address : 0x02
+			0x00,//uint8_t HIGH_FREQ_EQ;			//Register address : 0x05
+			0x00,//uint8_t TUNE_REF_SEL_REF_LOW;	//Register address : 0x0A
+			0x88,//uint8_t LOS_THRESH_HYST;			//Register address : 0x19
+			0x0D,//uint8_t LOS_THRESH;				//Register address : 0x1A
+			0x00,//uint8_t AGC_VALUE_LOWER_BYTE;	//Register address : 0x90
+			0x00,//uint8_t AGC_VALUE_UPPER_BYTE;	//Register address : 0x91
+			0x35,//uint8_t AGC_FILTER_0;			//Register address : 0x92
+			0x00,//uint8_t AGC_AVERAGED_UP_DN;		//Register address : 0xA6
+			0x7E,//uint8_t DCD_VALUE_LOWER_BYTE;	//Register address : 0xB0
+			0x00,//uint8_t DCD_VALUE_UPPER_BYTE;	//Register address : 0xB1
+			0x35,//uint8_t DCD_FILTER_0;			//Register address : 0xB2
+			0x00,//uint8_t DCD_AVERAGED_UP_DN;		//Register address : 0xC6
+			0x00,//uint8_t BIAS_VALUE_LOWER_BYTE;	//Register address : 0xD0
+			0x00,//uint8_t BIAS_VALUE_UPPER_BYTE;	//Register address : 0xD1
+			0x25,//uint8_t BIAS_FILTER_0;			//Register address : 0xD2
+			0x00,//uint8_t BIAS_AVERAGED_UP_DN;		//Register address : 0xE6
+			0x10,//uint8_t FILTER_LOCK_FREEZE;		//Register address : 0xF8
+			//Reserved
+			0x00,//uint8_t	Reserved_1;			//Address 0xFD
+			0x00,//uint8_t	Reserved_2;			//Address 0xFE
+			0x00,//uint8_t	Reserved_3;			//Address 0xFF
 	}
 };
 

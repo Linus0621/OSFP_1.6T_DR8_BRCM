@@ -557,32 +557,32 @@ void Init_Drivers(void)
 	TIA_INIT();
 
 	//Init LDD
-	LDD_SW_RST();
-	LDD_INIT();
-
-	if( (LOWER_MEMORY.SOFTWARE_RESET & BIT5) == BIT5)	//Bi5 = 1 = Pave , force TxP off
-	{
-		TxControl(~SM_Reg.Tx_temp);
-	}
-	else
-	{
-		TxControl(~SM_Reg.Tx_temp);
-		TX_ForceSQ(0x00);//Reset DSP squelch channel. 20230206. Eric.
-		TX_ForceSQ( (SM_Reg.Mute_Lanes) | (SM_Reg.Tx_Sq) );  //ask DSP do squelch
-	}
-
-	if(SW_Flag.COB_DSP)
-	{
-		//DSP Load Configure from MCU by I2C
-		DSP_init_cfg();
-	}
-
-	//Enable Rx Output with PAGE10 Register
-	RxOutput(ALL_CHANNEL, PAGE10_MEMORY.RX_DISABLE);
-
-	//Update Bias and Mod Currents for all channels based on TINDEX
-	for(uint8_t i=0; i<CHANNEL_NUM; i++)
-		UpdateBiasMod(i);
+//	LDD_SW_RST();
+//	LDD_INIT();
+//
+//	if( (LOWER_MEMORY.SOFTWARE_RESET & BIT5) == BIT5)	//Bi5 = 1 = Pave , force TxP off
+//	{
+//		TxControl(~SM_Reg.Tx_temp);
+//	}
+//	else
+//	{
+//		TxControl(~SM_Reg.Tx_temp);
+//		TX_ForceSQ(0x00);//Reset DSP squelch channel. 20230206. Eric.
+//		TX_ForceSQ( (SM_Reg.Mute_Lanes) | (SM_Reg.Tx_Sq) );  //ask DSP do squelch
+//	}
+//
+//	if(SW_Flag.COB_DSP)
+//	{
+//		//DSP Load Configure from MCU by I2C
+//		DSP_init_cfg();
+//	}
+//
+//	//Enable Rx Output with PAGE10 Register
+//	RxOutput(ALL_CHANNEL, PAGE10_MEMORY.RX_DISABLE);
+//
+//	//Update Bias and Mod Currents for all channels based on TINDEX
+//	for(uint8_t i=0; i<CHANNEL_NUM; i++)
+//		UpdateBiasMod(i);
 
 
 	//Update State to Debug Memory if not Manual Mode

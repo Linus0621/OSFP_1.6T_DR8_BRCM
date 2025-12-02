@@ -154,37 +154,37 @@ void QSFP_DD_SR8_StateMachine(void)
 //
 //				if(PAGE13_MEMORY.MediaChecker.Enable)
 //					GetPRBSInformation(LRX_SIDE);
-
-				UpdatePRBSInformation();
+//
+//				UpdatePRBSInformation();
 			}
-			if(DSP_WORKING() && SW_Flag.VDM_Update_En)
-			{
-				//Update count : 1 FEC Bypass (SNR); 2 Line BER ; 4 Host BER
-				update_count |= 0x03;	//SNR
-
-				#if VDM_Funtion
-				//Update all real time parameter value
-					VDM_Update(update_count);
-					CDB_PM_itam_update(CDB_PM_PAM);
-				//Check A/W For Additional Monitor, and raise INTL
-				#endif //VDM_Funtion
-			}
+//			if(DSP_WORKING() && SW_Flag.VDM_Update_En)
+//			{
+//				//Update count : 1 FEC Bypass (SNR); 2 Line BER ; 4 Host BER
+//				update_count |= 0x03;	//SNR
+//
+//				#if VDM_Funtion
+//				//Update all real time parameter value
+//					VDM_Update(update_count);
+//					CDB_PM_itam_update(CDB_PM_PAM);
+//				//Check A/W For Additional Monitor, and raise INTL
+//				#endif //VDM_Funtion
+//			}
 
 			//ALL channel Check if Tx need to Turn off or Squelch (Due to Tx LOS)
-			TxSQCtrl(0xFF);
+//			TxSQCtrl(0xFF);
 
 			//If Flag is raised, update driver ADC/LOS Info
 			if(DEBUG_MEMORY.Now_State & FLAG_SETTING)	//flag  = 0x20
 			{
 				//this state is update via I2C, so don't read too often, about every 40ms, read update once
-				UpdateLDDADC();
-				Read_DSP_LOSL();
-
-				DSP_LTX_MAIN_LUT_UPDATE();
-				DSP_LTX_PRE_LUT_UPDATE();
-				DSP_LTX_POST_LUT_UPDATE();
-
-				ChannelAlarmsWarnCheck();
+//				UpdateLDDADC();
+//				Read_DSP_LOSL();
+//
+//				DSP_LTX_MAIN_LUT_UPDATE();
+//				DSP_LTX_PRE_LUT_UPDATE();
+//				DSP_LTX_POST_LUT_UPDATE();
+//
+//				ChannelAlarmsWarnCheck();
 
 				Device_has_Read_Times = 0;
 				DEBUG_MEMORY.Now_State &= ~FLAG_SETTING;
@@ -194,7 +194,7 @@ void QSFP_DD_SR8_StateMachine(void)
 				OperationState();//Update MCU ADC data, and add counter, if count Device_has_Read_Times > 10, then set FLAG_SETTIMG
 			}
 			//CMIS4.0_190530, DataPath State Machine
-			DataPath_StateMachine_Update();
+//			DataPath_StateMachine_Update();
 
 			break;
 		
@@ -210,8 +210,8 @@ void QSFP_DD_SR8_StateMachine(void)
 			//If Flag is raised, update driver Info
 			if(DEBUG_MEMORY.Now_State & FLAG_SETTING)
 			{
-				ClearChannel();
-				RX_LOS(ALL_CHANNEL);
+//				ClearChannel();
+//				RX_LOS(ALL_CHANNEL);
 
 				DEBUG_MEMORY.Now_State &= ~FLAG_SETTING;
 			}
@@ -224,7 +224,7 @@ void QSFP_DD_SR8_StateMachine(void)
 			break;
 		
 		case MODULE_PWRUP_STATE:	//flag = 0x04
-			MX_I2C2_Init();
+//			MX_I2C2_Init();
 			//Power up the defined Pins
 			power_sequence();
 			//Power up Drivers
@@ -263,6 +263,7 @@ void QSFP_DD_SR8_StateMachine(void)
 
 			break;
 		default:
+			ADC_Read();
 			break;
 	}
 
