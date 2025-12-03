@@ -1035,22 +1035,20 @@ void Write_To_Memory(void)
 					uint8_t die = LOWER_MEMORY.PAGE - TIA_Page;
 
 					//DSP can only control in Manual mode
-					if((DEBUG_MEMORY.Now_State & MANUAL) == MANUAL)
-					{
+//					if((DEBUG_MEMORY.Now_State & MANUAL) == MANUAL)
+//					{
 						if(ucAddr == 0xFF && ucCount == 1)
 						{
-//							MACOM_TIA[die].read_page = i2c_rx_buffer[0];
-							// [Linus] TIA相關，先mark
-//							TIA_read_All(die);
-						}
-						else if(ucAddr == 0xFB && ucCount == 4)
-						{
-//							MACOM_TIA[die].page_select	= i2c_rx_buffer[0];
-//							MACOM_TIA[die].data_addr	= i2c_rx_buffer[1];
-//							MACOM_TIA[die].data			= i2c_rx_buffer[2];
-//							MACOM_TIA[die].direct_RW	= i2c_rx_buffer[3];
-							// [Linus] TIA相關，先mark
-//							MACOM_TIA[die].direct_ctrl_status = TIA_Direct_Control(MACOM_TIA[die].page_select, MACOM_TIA[die].data_addr, &MACOM_TIA[die].data, MACOM_TIA[die].direct_RW);
+							if(i2c_rx_buffer[0] & 0x01)
+							{
+								SW_Flag.TIA_Read_All |= (0x01 << die);
+								I2C_S_FLAG.EXECUTE.CMD_IS.TIA = 1;
+							}
+							else if(i2c_rx_buffer[0] & 0x02)
+							{
+								SW_Flag.TIA_Initial |= (0x01 << die);
+								I2C_S_FLAG.EXECUTE.CMD_IS.TIA = 1;
+							}
 						}
 						else
 						{
@@ -1066,9 +1064,9 @@ void Write_To_Memory(void)
 
 							SourceAddr = (uint8_t*)(&MACOM_TIA[die]);
 
-//							TIA_INIT();	// [Linus] TIA相關，先mark
+							SW_Flag.TIA_Initial |= (0x01 << die);
 						}
-					}
+//					}
 				}
 			}
 			/*************************** BRCM DSP Start *******************************/

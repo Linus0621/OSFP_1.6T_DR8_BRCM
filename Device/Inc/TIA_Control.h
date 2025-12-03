@@ -84,26 +84,11 @@
 
 #define	TIA_FILTER_LOCK_FREEZE		0xF8
 
-
 extern uint8_t TIA_CH_MAP[8];
 
-typedef enum
-{
-	success 		= 0,
-	page_err 		= 1,
-	read_fail		= 2,
-}READ_STATUS;
-
-void TIA_INIT(void);
-void TIA_RSSI_switch_channel(uint8_t die, uint8_t ADC_CH_switch);
-
-void TIA_read_All(uint8_t die);
-void TIA_Read_Data(void);
-extern void TIA_AGC_UPDATE(uint8_t channel);
-extern void TIA_DCD_UPDATE(uint8_t channel);
-extern void TIA_BIAS_UPDATE(uint8_t channel);
-extern void TIA_LUT_Update(void);
-extern void TIA_AGC_Calculate(void);
+extern void TIA_INIT(void);
+extern void TIA_RSSI_switch_channel(uint8_t die, uint8_t ADC_CH_switch);
+extern void TIA_read_All(uint8_t die);
 
 #endif /* _APP_TIA_CONTROL_H_ */
 

@@ -554,6 +554,8 @@ typedef struct
 		uint8_t PRBS_Reset_Err_Inf_Media;
 		//======MaxLinear DSP Use End======//
 		uint8_t ReInitLDD;
+		uint8_t TIA_Read_All;	//bit 0: TIA1(die 0) / bit 1: TIA2(die 1)
+		uint8_t TIA_Initial;	//bit 0: TIA1(die 0) / bit 1: TIA2(die 1)
 } USER_INT_MAP;
 
 typedef struct {

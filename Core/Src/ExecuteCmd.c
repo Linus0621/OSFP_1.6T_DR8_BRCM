@@ -1422,7 +1422,7 @@ void I2C_CommsState(void)
 	uint8_t reconfigDSPFlag = 0;
 	uint8_t PRBSTemp[6] = {0};
 
-	if((LOWER_MEMORY.STATUS[1] & 0x0E) == MODULE_READY)//DSP & LDD/TIA CMD execute in MODULE_READY state
+//	if((LOWER_MEMORY.STATUS[1] & 0x0E) == MODULE_READY)//DSP & LDD/TIA CMD execute in MODULE_READY state
 	{
 		if(SW_Flag.ReInitLDD)
 		{
@@ -1638,6 +1638,34 @@ void I2C_CommsState(void)
 		{
 //			DSP_EXECUTE_CMD_CHECK();
 			I2C_S_FLAG.EXECUTE.CMD_IS.DSP = 0;
+		}
+
+		if(SW_Flag.TIA_Read_All)
+		{
+			if(SW_Flag.TIA_Read_All & 0x01)
+			{
+				SW_Flag.TIA_Read_All &= 0xFE;
+				TIA_read_All(0);
+			}
+			else if(SW_Flag.TIA_Read_All & 0x02)
+			{
+				SW_Flag.TIA_Read_All &= 0xFD;
+				TIA_read_All(1);
+			}
+		}
+
+		if(SW_Flag.TIA_Initial)
+		{
+			if(SW_Flag.TIA_Initial & 0x01)
+			{
+				SW_Flag.TIA_Initial &= 0xFE;
+				TIA_Initial(0);
+			}
+			else if(SW_Flag.TIA_Initial & 0x02)
+			{
+				SW_Flag.TIA_Initial &= 0xFD;
+				TIA_Initial(1);
+			}
 		}
 	}
 
