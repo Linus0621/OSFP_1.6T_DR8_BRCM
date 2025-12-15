@@ -556,6 +556,9 @@ typedef struct
 		uint8_t ReInitLDD;
 		uint8_t TIA_Read_All;	//bit 0: TIA1(die 0) / bit 1: TIA2(die 1)
 		uint8_t TIA_Initial;	//bit 0: TIA1(die 0) / bit 1: TIA2(die 1)
+		uint8_t AD5593R_1_Act;
+		uint8_t AD5593R_2_Act;
+		uint8_t LDD_Act;
 } USER_INT_MAP;
 
 typedef struct {
@@ -1058,6 +1061,136 @@ typedef struct //page_0xB4 define
 	uint8_t	Reserved_2;			//Address 0xFE
 	uint8_t	Reserved_3;			//Address 0xFF
 }MACOM_TIA_MAP;
+
+typedef struct
+{
+	uint8_t	REG_RESET;			//Address 0x80/0xC0 => Register address : 0x00
+	uint8_t	INT_SRC;			//Address 0x81/0xC1 => Register address : 0x01
+	uint8_t	INT_SRC_M;			//Address 0x82/0xC2 => Register address : 0x02
+	uint8_t	TOPSYS_INT;			//Address 0x83/0xC3 => Register address : 0x03
+	uint8_t	TOPSYS_INT_M;		//Address 0x84/0xC4 => Register address : 0x04
+	uint8_t	TOPSYS_STAT;		//Address 0x85/0xC5 => Register address : 0x05
+	uint8_t	EN_CTRL;			//Address 0x86/0xC6 => Register address : 0x06
+	uint8_t	STUP_DLY1;			//Address 0x87/0xC7 => Register address : 0x07
+	uint8_t	STUP_DLY2;			//Address 0x88/0xC8 => Register address : 0x08
+	uint8_t	STUP_DLY3;			//Address 0x89/0xC9 => Register address : 0x09
+	uint8_t	SHDN_DLY1;			//Address 0x8A/0xCA => Register address : 0x0A
+	uint8_t	SHDN_DLY2;			//Address 0x8B/0xCB => Register address : 0x0B
+	uint8_t	SHDN_DLY3;			//Address 0x8C/0xCC => Register address : 0x0C
+	uint8_t	SHDN_DLY4;			//Address 0x8D/0xCD => Register address : 0x0D
+	uint8_t	WDTRSTB_DEB;		//Address 0x8E/0xCE => Register address : 0x0E
+	uint8_t	GPI_FUNC;			//Address 0x8F/0xCF => Register address : 0x0F
+	uint8_t	GPI_DEB1;			//Address 0x90/0xD0 => Register address : 0x10
+	uint8_t	GPI_DEB2;			//Address 0x91/0xD1 => Register address : 0x11
+	uint8_t	GPI_PD_CTRL;		//Address 0x92/0xD2 => Register address : 0x12
+	uint8_t	PROT_CFG;			//Address 0x93/0xD3 => Register address : 0x13
+	uint8_t	RESERVED_0x94;		//Address 0x94/0xD4
+	uint8_t	I2C_CFG;			//Address 0x95/0xD5 => Register address : 0x15
+	uint8_t	RESERVED_0x96_0x9F;	//Address 0x96-0x9F/0xD6-0xDF
+	uint8_t	BUCK_INT;			//Address 0xA0/0xE0 => Register address : 0x20
+	uint8_t	BUCK_INT_M;			//Address 0xA1/0xE1 => Register address : 0x21
+	uint8_t	BUCK_STAT;			//Address 0xA2/0xE2 => Register address : 0x22
+	uint8_t	M1_VOUT;			//Address 0xA3/0xE3 => Register address : 0x23
+	uint8_t	M2_VOUT;			//Address 0xA4/0xE4 => Register address : 0x24
+	uint8_t	M3_VOUT;			//Address 0xA5/0xE5 => Register address : 0x25
+	uint8_t	M4_VOUT;			//Address 0xA6/0xE6 => Register address : 0x26
+	uint8_t	M1_VOUT_D;			//Address 0xA7/0xE7 => Register address : 0x27
+	uint8_t	M2_VOUT_D;			//Address 0xA8/0xE8 => Register address : 0x28
+	uint8_t	M3_VOUT_D;			//Address 0xA9/0xE9 => Register address : 0x29
+	uint8_t	M4_VOUT_D;			//Address 0xAA/0xEA => Register address : 0x2A
+	uint8_t	M1_VOUT_S;			//Address 0xAB/0xEB => Register address : 0x2B
+	uint8_t	M2_VOUT_S;			//Address 0xAC/0xEC => Register address : 0x2C
+	uint8_t	M3_VOUT_S;			//Address 0xAD/0xED => Register address : 0x2D
+	uint8_t	M4_VOUT_S;			//Address 0xAE/0xEE => Register address : 0x2E
+	uint8_t	M1_CGF;				//Address 0xAF/0xEF => Register address : 0x2F
+	uint8_t	M2_CGF;				//Address 0xB0/0xF0 => Register address : 0x30
+	uint8_t	M3_CGF;				//Address 0xB1/0xF1 => Register address : 0x31
+	uint8_t	M4_CGF;				//Address 0xB2/0xF2 => Register address : 0x32
+	uint8_t	GLB_CFG1;			//Address 0xB3/0xF3 => Register address : 0x33
+	uint8_t	GLB_CFG2;			//Address 0xB4/0xF4 => Register address : 0x34
+	uint8_t	GLB_CFG3;			//Address 0xB5/0xF5 => Register address : 0x35
+	uint8_t	RESERVED_0xB6_0xBF;	//Address 0xB6-0xBF/0xF6-0xFF
+}MAX77812_MAP;
+
+typedef struct
+{
+	MAX77812_MAP MAX77812[2];
+}PMIC_MAP;
+
+typedef struct
+{
+//	uint8_t		AD5593R_1_CH1_DAC_Code_H;
+//	uint8_t		AD5593R_1_CH1_DAC_Code_L;
+//
+//	uint8_t		AD5593R_1_CH2_DAC_Code_H;
+//	uint8_t		AD5593R_1_CH2_DAC_Code_L;
+//
+//	uint8_t		AD5593R_1_CH3_DAC_Code_H;
+//	uint8_t		AD5593R_1_CH3_DAC_Code_L;
+//
+//	uint8_t		AD5593R_1_CH4_DAC_Code_H;
+//	uint8_t		AD5593R_1_CH4_DAC_Code_L;
+//
+//	uint8_t		AD5593R_1_CH5_DAC_Code_H;
+//	uint8_t		AD5593R_1_CH5_DAC_Code_L;
+//
+//	uint8_t		AD5593R_1_CH6_DAC_Code_H;
+//	uint8_t		AD5593R_1_CH6_DAC_Code_L;
+//
+//	uint8_t		AD5593R_1_CH7_DAC_Code_H;
+//	uint8_t		AD5593R_1_CH7_DAC_Code_L;
+//
+//	uint8_t		AD5593R_1_CH8_DAC_Code_H;
+//	uint8_t		AD5593R_1_CH8_DAC_Code_L;
+//
+//	uint8_t		AD5593R_2_CH1_DAC_Code_H;
+//	uint8_t		AD5593R_2_CH1_DAC_Code_L;
+//
+//	uint8_t		AD5593R_2_CH2_DAC_Code_H;
+//	uint8_t		AD5593R_2_CH2_DAC_Code_L;
+//
+//	uint8_t		AD5593R_2_CH3_DAC_Code_H;
+//	uint8_t		AD5593R_2_CH3_DAC_Code_L;
+//
+//	uint8_t		AD5593R_2_CH4_DAC_Code_H;
+//	uint8_t		AD5593R_2_CH4_DAC_Code_L;
+//
+//	uint8_t		AD5593R_2_CH5_DAC_Code_H;
+//	uint8_t		AD5593R_2_CH5_DAC_Code_L;
+//
+//	uint8_t		AD5593R_2_CH6_DAC_Code_H;
+//	uint8_t		AD5593R_2_CH6_DAC_Code_L;
+//
+//	uint8_t		AD5593R_2_CH7_DAC_Code_H;
+//	uint8_t		AD5593R_2_CH7_DAC_Code_L;
+//
+//	uint8_t		AD5593R_2_CH8_DAC_Code_H;
+//	uint8_t		AD5593R_2_CH8_DAC_Code_L;
+//
+//	uint16_t	LDD_ID0_Current_Code;		//Address 0xA0-0xA1
+//	uint16_t	LDD_ID1_Current_Code;		//Address 0xA2-0xA3
+//	uint16_t	LDD_ID2_Current_Code;		//Address 0xA4-0xA5
+//	uint16_t	LDD_ID3_Current_Code;		//Address 0xA6-0xA7
+//	uint8_t		RESERVED_0xA8_0xFF[88];		//Address 0xA8-0xFF
+
+
+	uint16_t	AD5593R1_DAC_Code[8];		//Address 0x80-0x8F
+
+	uint16_t	AD5593R2_DAC_Code[8];		//Address 0x90-0x9F
+
+	uint16_t	LDD_Current_Code[4];		//Address 0xA0-0xA7
+	uint8_t		RESERVED_0xA8_0xAF[8];		//Address 0xA8-0xAF
+
+	uint16_t	AD5593R1_DAC_Code_Rb[8];	//Address 0xB0-0xBF
+
+	uint16_t	AD5593R2_DAC_Code_Rb[8];	//Address 0xC0-0xCF
+
+	uint16_t	LDD_Current_Code_Rb[4];		//Address 0xD0-0xD7
+	uint8_t		RESERVED_0xD8_0xDF[8];		//Address 0xD8-0xDF
+
+	uint8_t		RESERVED_0xE0_0xFF[32];		//Address 0xE0-0xFF
+}TEMP_MAP;
+
 /******************************************LDD MAP End***********************************************/
 
 
@@ -1156,6 +1289,8 @@ typedef struct //page_0xB4 define
 #define TIA_BIAS_LUT_Page	0xEB
 #endif
 
+#define Temp_Page			0xEC
+
 #define Identify_Page		0xF0
 #define Password_Page		0xF4
 #define inner_INFO_page		0xFA
@@ -1214,7 +1349,7 @@ extern MACOM_TIA_MAP		MACOM_TIA[2];
 extern uint8_t				TIA_data1[128];
 extern uint8_t				TIA_data2[128];
 extern uint8_t 				Read_Temp[2][128];
-
+extern TEMP_MAP				Temp;
 
 
 #endif /* INC_MAP_SRAM_H_ */

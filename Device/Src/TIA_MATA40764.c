@@ -1,4 +1,4 @@
-#include "TIA_Control.h"
+#include "TIA_MATA40764.h"
 #include "MAP_SRAM.h"
 
 const char *TIA_ID_MATA_40764B = "MATA-40764B";

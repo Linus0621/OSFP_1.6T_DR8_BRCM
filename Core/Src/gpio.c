@@ -26,7 +26,8 @@
 //#include "spi.h"	// [Linus] SPI相關，目前沒有，後續再加
 //#include "PMIC_Control.h"	// [Linus] PMIC相關，後續再加
 //#include "CMD_DSP.h"	// [Linus] DSP相關，後續再加
-#include "MAX77812.h"
+#include "PMIC_MAX77812.h"
+#include "DAC_AD5593R.h"
 
 
 uint8_t DSP_working = 0;
@@ -244,6 +245,8 @@ void MX_GPIO_Init(void)	// [DONE]
 
 /* USER CODE BEGIN 2 */
 extern I2C_HandleTypeDef hi2c2;
+extern HAL_StatusTypeDef mp5491_set_current(uint8_t channel_id, float target_current_mA,  uint8_t slew_rate_code,uint8_t bank);
+extern HAL_StatusTypeDef mp5491_read_current(uint8_t channel_id, uint16_t *read_back_buf);
 void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順序OK
 {
 	max77812_t pwr;
@@ -341,7 +344,33 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	delay_ms(50);
 	HAL_GPIO_WritePin(EN_3V_6_GPIO_Port, EN_3V_6_Pin, GPIO_PIN_SET);	//EN_3V_6 ON
 	HAL_GPIO_WritePin(EN_3V_3_GPIO_Port, EN_3V_3_Pin, GPIO_PIN_SET);	//EN_3V_3 ON
+
+	HAL_GPIO_WritePin(EN_3V_2_GPIO_Port, EN_3V_2_Pin, GPIO_PIN_SET);	//EN_3V_2 ON
+	delay_ms(5);
+	HAL_GPIO_WritePin(EN_5V5_GPIO_Port, EN_5V5_Pin, GPIO_PIN_SET);		//EN_5V5 ON
+	delay_ms(5);
+	HAL_GPIO_WritePin(EN_MPS_GPIO_Port, EN_MPS_Pin, GPIO_PIN_SET);		//EN_MPS ON
+	delay_ms(5);
+	HAL_GPIO_WritePin(LD_ON_GPIO_Port, LD_ON_Pin, GPIO_PIN_SET);		//LD_ON ON
+	delay_ms(5);
+	HAL_GPIO_WritePin(RESET_EX_VDAC2_GPIO_Port, RESET_EX_VDAC2_Pin, GPIO_PIN_SET);	//RESET_EX_VDAC2 ON
+	delay_ms(5);
+	HAL_GPIO_WritePin(RESET_EX_VDAC_GPIO_Port, RESET_EX_VDAC_Pin, GPIO_PIN_SET);	//RESET_EX_VDAC ON
 	PowerPinRefresh();
+
+	mp5491_set_current(1, 250.0, 0x00, 0);
+	mp5491_read_current(1, &Temp.LDD_Current_Code_Rb[0]);
+
+	mp5491_set_current(2, 250.0, 0x00, 0);
+	mp5491_read_current(2, &Temp.LDD_Current_Code_Rb[1]);
+
+	mp5491_set_current(3, 250.0, 0x00, 0);
+	mp5491_read_current(3, &Temp.LDD_Current_Code_Rb[2]);
+
+	mp5491_set_current(4, 250.0, 0x00, 0);
+	mp5491_read_current(4, &Temp.LDD_Current_Code_Rb[3]);
+
+	App_Init_AD5593R();
 }
 
 void power_sequence_lowpower_mode(void)

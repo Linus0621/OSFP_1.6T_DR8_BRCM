@@ -613,6 +613,10 @@ uint8_t ReadTables(uint8_t TableSelectByte)
 		else
 			errError = 1;
 	}
+	else if(TableSelectByte == Temp_Page)	//page 0xEC
+	{
+		TableAddr = (uint8_t*)&Temp;
+	}
 	else if(TableSelectByte == Identify_Page)	//page 0xF0
 	{
 		if(TablePwd)
@@ -1067,6 +1071,24 @@ void Write_To_Memory(void)
 							SW_Flag.TIA_Initial |= (0x01 << die);
 						}
 //					}
+				}
+			}
+			else if(LOWER_MEMORY.PAGE == Temp_Page) //Table - Temp 0xEC
+			{
+				//memcpy(&Temp + (ucAddr & 0x7F), &i2c_rx_buffer[0], ucCount);
+				memcpy((uint8_t*)&Temp + (ucAddr & 0x7F), &i2c_rx_buffer[0], ucCount);
+
+				WriteFlash = NOT_WORK;
+				DestAddr = (uint32_t)TEMP_DEFAULT;
+				SourceAddr = (uint8_t*)&Temp;
+
+				if((ucAddr >= 0x80) && (ucAddr < 0x90))
+				{
+					SW_Flag.AD5593R_1_Act = 1;
+				}else if((ucAddr >= 0x90) && (ucAddr < 0xA0)){
+					SW_Flag.AD5593R_2_Act = 1;
+				}else if((ucAddr >= 0xA0) && (ucAddr < 0xA8)){
+					SW_Flag.LDD_Act = 1;
 				}
 			}
 			/*************************** BRCM DSP Start *******************************/

@@ -51,4 +51,6 @@ extern const uint8_t TXEQ_LUT_DEFAULT[8][128];
 	extern const int8_t DSP_LTX_PRE_LUT_DEFAULTS[8][128];
 	extern const int8_t DSP_LTX_POST_LUT_DEFAULTS[8][128];
 
+	extern const uint8_t TEMP_DEFAULT[128];
+
 #endif /* INC_MAP_FLASH_H_ */

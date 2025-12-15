@@ -48,11 +48,12 @@
 #include "StateMachine.h"
 
 //[Linus] Device後續再加
-#include "MAX77812.h"
+#include "PMIC_MAX77812.h"
 //#include "LDD_Control.h"
-#include "TIA_Control.h"
+#include "TIA_MATA40764.h"
 //#include "CMD_DSP.h"
 //#include "App_DSP_Control_BRCM.h"
+#include "DAC_AD5593R.h"
 
 //[Linus] DSP後續再加
 ////*=========== BRCM DSP ==============**/

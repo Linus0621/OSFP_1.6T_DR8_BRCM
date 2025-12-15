@@ -543,6 +543,9 @@ static uint8_t checkCmd(void)
 		|| SW_Flag.Reconfig_DSP
 
 		|| SW_Flag.ReInitLDD
+		|| SW_Flag.AD5593R_1_Act
+		|| SW_Flag.AD5593R_2_Act
+		|| SW_Flag.LDD_Act
 	)
 	{
 		return 1;
