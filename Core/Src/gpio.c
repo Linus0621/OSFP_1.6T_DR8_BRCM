@@ -259,6 +259,7 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	HAL_GPIO_WritePin(EN_3V_5_GPIO_Port, EN_3V_5_Pin, GPIO_PIN_SET);	//EN_3V_5(PG6) ON
 
 	delay_us(4500);	//TBD(4.5ms)
+	//delay_ms(10);	//2025.12.15 3V3_5開啟後，多延遲10ms，給EE確認
 
 	//=== Step 2 ===
 	HAL_GPIO_WritePin(EN_DCDC3V_GPIO_Port, EN_DCDC3V_Pin, GPIO_PIN_SET);	//EN_DCDC3V(PI7) ON
@@ -337,6 +338,7 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	HAL_GPIO_WritePin(EN_VTXDRV_GPIO_Port, EN_VTXDRV_Pin, GPIO_PIN_SET);	//EN_VTXDRV(PB2) ON
 
 	delay_ms(2);
+	delay_ms(10);	//2025.12.15 EE提出Reset Low->High時間往後10ms
 
 	//=== Step 10 ===
 	HAL_GPIO_WritePin(RSTL_DSP1_GPIO_Port, RSTL_DSP1_Pin, GPIO_PIN_SET);	//RSTL_DSP1(PD14) ON

@@ -130,7 +130,8 @@ int main(void)
 
 	VccInit();
 //	TemperatureInit();
-	delay_ms(150);
+	//delay_ms(150);
+	delay_ms(140);	//2025.12.15 減少3V3_5前的延遲時間，減少10ms，給EE確認
 	App_function_ini_and_config();
 
 //	monitor_LowPowerMode_init();
