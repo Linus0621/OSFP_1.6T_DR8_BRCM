@@ -247,11 +247,15 @@ void MX_GPIO_Init(void)	// [DONE]
 extern I2C_HandleTypeDef hi2c2;
 extern HAL_StatusTypeDef mp5491_set_current(uint8_t channel_id, float target_current_mA,  uint8_t slew_rate_code,uint8_t bank);
 extern HAL_StatusTypeDef mp5491_read_current(uint8_t channel_id, uint16_t *read_back_buf);
+extern HAL_StatusTypeDef mp5491_set_channel_enable(uint8_t channel_id, uint8_t enable, uint8_t bank);
+extern HAL_StatusTypeDef mp5491_i2c_read(uint8_t reg_addr, uint8_t *data_8bit, uint8_t u8Bank);
+extern HAL_StatusTypeDef mp5491_i2c_write(uint8_t reg_addr, uint8_t data_8bit,uint8_t u8Bank);
 void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順序OK
 {
 	max77812_t pwr;
 //	int test_val = 0;
 //	int r_val = 0;
+	uint8_t rb_data_temp;
 
 	max77812_init(&pwr, &hi2c2, /*addr7=*/0x33, /*timeout_ms=*/20);
 
@@ -360,17 +364,24 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	HAL_GPIO_WritePin(RESET_EX_VDAC_GPIO_Port, RESET_EX_VDAC_Pin, GPIO_PIN_SET);	//RESET_EX_VDAC ON
 	PowerPinRefresh();
 
+	delay_ms(80);	//2025.12.16 實測要有80ms的延遲，後續電流才會輸出
+	mp5491_i2c_write(0x00, 0x80, 0);
+	mp5491_i2c_read(0x00, &rb_data_temp, 0);
 	mp5491_set_current(1, 250.0, 0x00, 0);
 	mp5491_read_current(1, &Temp.LDD_Current_Code_Rb[0]);
+	mp5491_set_channel_enable(1, 1, 0);
 
 	mp5491_set_current(2, 250.0, 0x00, 0);
 	mp5491_read_current(2, &Temp.LDD_Current_Code_Rb[1]);
+	mp5491_set_channel_enable(2, 1, 0);
 
 	mp5491_set_current(3, 250.0, 0x00, 0);
 	mp5491_read_current(3, &Temp.LDD_Current_Code_Rb[2]);
+	mp5491_set_channel_enable(3, 1, 0);
 
 	mp5491_set_current(4, 250.0, 0x00, 0);
 	mp5491_read_current(4, &Temp.LDD_Current_Code_Rb[3]);
+	mp5491_set_channel_enable(4, 1, 0);
 
 	App_Init_AD5593R();
 }

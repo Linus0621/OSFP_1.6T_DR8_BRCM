@@ -96,6 +96,7 @@ HAL_StatusTypeDef AD5593R_Init_AllDAC(ad5593r_t *dev)
      *    本案預設略過。
      */
     /* st = write_cfg16(dev, AD5593R_REG_PD_REF_CTRL, AD5593R_PD_REF_EN_MASK); */
+    st = write_cfg16(dev, AD5593R_REG_PD_REF_CTRL, AD5593R_PD_REF_EN_MASK);
 
     /* 6) 將 8 路 DAC 都寫為 2.5V（mid-scale=0x800） */
 //    for (uint8_t ch = 0; ch < 8; ++ch) {

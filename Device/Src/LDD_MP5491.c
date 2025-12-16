@@ -21,10 +21,18 @@
 #define ID_MSB_REG_BASE 0x07
 #define ID_LSB_REG_BASE 0x08
 
+#define MP5491_REG_CTL1      0x01
+
+#define MP5491_BIT_ID_EN     (1U << 7)   // ID block global enable
+#define MP5491_BIT_ID1_EN    (1U << 3)   // ID1_EN
+#define MP5491_BIT_ID2_EN    (1U << 2)   // ID2_EN
+#define MP5491_BIT_ID3_EN    (1U << 1)   // ID3_EN
+#define MP5491_BIT_ID4_EN    (1U << 0)   // ID4_EN
+
 // LD 電流設定常數
 #define LD_CURRENT_STEP_MA 0.25f // 0.25 mA/LSB
 
-static HAL_StatusTypeDef mp5491_i2c_write(uint8_t reg_addr, uint8_t data_8bit,uint8_t u8Bank);
+HAL_StatusTypeDef mp5491_i2c_write(uint8_t reg_addr, uint8_t data_8bit,uint8_t u8Bank);
 //-------------------------------------------------------------------------------------------------------------
 /*
  * @brief 寫入單一暫存器到 MP5491。
@@ -33,7 +41,7 @@ static HAL_StatusTypeDef mp5491_i2c_write(uint8_t reg_addr, uint8_t data_8bit,ui
  * @param data 要寫入的數據 (8 位元)。
  * @return HAL_StatusTypeDef
  */
-static HAL_StatusTypeDef mp5491_i2c_write(uint8_t reg_addr, uint8_t data_8bit,uint8_t u8Bank)
+HAL_StatusTypeDef mp5491_i2c_write(uint8_t reg_addr, uint8_t data_8bit,uint8_t u8Bank)
 {
 	HAL_StatusTypeDef hal_status;
     uint8_t tx_buffer[2]; // [Pointer Byte] [Data]
@@ -54,7 +62,7 @@ static HAL_StatusTypeDef mp5491_i2c_write(uint8_t reg_addr, uint8_t data_8bit,ui
     return hal_status;
 }
 
-static HAL_StatusTypeDef mp5491_i2c_read(uint8_t reg_addr, uint8_t *data_8bit, uint8_t u8Bank)
+HAL_StatusTypeDef mp5491_i2c_read(uint8_t reg_addr, uint8_t *data_8bit, uint8_t u8Bank)
 {
     HAL_StatusTypeDef hal_status;
 
@@ -184,5 +192,61 @@ HAL_StatusTypeDef mp5491_read_current(uint8_t channel_id, uint16_t *read_back_bu
     *read_back_buf = total_code;
 
     return HAL_OK;
+}
+
+HAL_StatusTypeDef mp5491_set_channel_enable(uint8_t channel_id,
+                                            uint8_t enable,
+                                            uint8_t bank)
+{
+    HAL_StatusTypeDef status;
+    uint8_t reg_val;
+    uint8_t ch_bit;
+
+    // channel_id 檢查：只接受 1~4 (ID1~ID4)
+    if (channel_id < 1 || channel_id > 4)
+        return HAL_ERROR;
+
+    // 對應到 CTL1 的 bit
+    switch (channel_id)
+    {
+        case 1: ch_bit = MP5491_BIT_ID1_EN; break;
+        case 2: ch_bit = MP5491_BIT_ID2_EN; break;
+        case 3: ch_bit = MP5491_BIT_ID3_EN; break;
+        case 4: ch_bit = MP5491_BIT_ID4_EN; break;
+        default: return HAL_ERROR;
+    }
+
+    // 1. 讀出目前 CTL1 (01h)，避免覆蓋 ID_DELAY_SLOT 等設定
+    status = mp5491_i2c_read(MP5491_REG_CTL1, &reg_val, bank);
+    if (status != HAL_OK)
+        return status;
+
+    // 2. 根據 enable 設 / 清該通道的 EN bit
+    if (enable)
+    {
+        // 開啟該通道
+        reg_val |= ch_bit;
+
+        // 同時開啟 ID_EN，讓 ID block 有被使能
+        reg_val |= MP5491_BIT_ID_EN;
+    }
+    else
+    {
+        // 關閉該通道
+        reg_val &= (uint8_t)~ch_bit;
+
+        // 如果四個通道都關掉了，順便關掉 ID_EN
+        if ((reg_val & (MP5491_BIT_ID1_EN |
+                        MP5491_BIT_ID2_EN |
+                        MP5491_BIT_ID3_EN |
+                        MP5491_BIT_ID4_EN)) == 0U)
+        {
+            reg_val &= (uint8_t)~MP5491_BIT_ID_EN;
+        }
+    }
+
+    // 3. 寫回 CTL1
+    status = mp5491_i2c_write(MP5491_REG_CTL1, reg_val, bank);
+    return status;
 }
 //-------------------------------------------------------------------------------------------------------------EOF
