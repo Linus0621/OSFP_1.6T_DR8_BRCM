@@ -255,7 +255,8 @@ void MPU_Config(void)
   MPU_InitStruct.BaseAddress = 0x08000000;
   MPU_InitStruct.LimitAddress = 0x081FFFFF;
   MPU_InitStruct.AttributesIndex = MPU_ATTRIBUTES_NUMBER0;
-  MPU_InitStruct.AccessPermission = MPU_REGION_PRIV_RO;
+//  MPU_InitStruct.AccessPermission = MPU_REGION_PRIV_RO;
+  MPU_InitStruct.AccessPermission = MPU_REGION_PRIV_RW;   // 允許特權寫入
   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_ENABLE;
   MPU_InitStruct.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
 

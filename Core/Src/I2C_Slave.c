@@ -1078,7 +1078,7 @@ void Write_To_Memory(void)
 				//memcpy(&Temp + (ucAddr & 0x7F), &i2c_rx_buffer[0], ucCount);
 				memcpy((uint8_t*)&Temp + (ucAddr & 0x7F), &i2c_rx_buffer[0], ucCount);
 
-				WriteFlash = NOT_WORK;
+				WriteFlash = COMMON_FLASH;
 				DestAddr = (uint32_t)TEMP_DEFAULT;
 				SourceAddr = (uint8_t*)&Temp;
 

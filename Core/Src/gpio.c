@@ -263,7 +263,7 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	HAL_GPIO_WritePin(EN_3V_5_GPIO_Port, EN_3V_5_Pin, GPIO_PIN_SET);	//EN_3V_5(PG6) ON
 
 	delay_us(4500);	//TBD(4.5ms)
-	//delay_ms(10);	//2025.12.15 3V3_5開啟後，多延遲10ms，給EE確認
+	delay_ms(10);	//2025.12.15 3V3_5開啟後，多延遲10ms，給EE確認
 
 	//=== Step 2 ===
 	HAL_GPIO_WritePin(EN_DCDC3V_GPIO_Port, EN_DCDC3V_Pin, GPIO_PIN_SET);	//EN_DCDC3V(PI7) ON
@@ -323,6 +323,7 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	HAL_GPIO_WritePin(EN_P72A_GPIO_Port, EN_P72A_Pin, GPIO_PIN_SET);	//EN_P72A(PC13) ON
 
 	delay_us(300);	// TBD(300us)
+	delay_us(500);	// 2025.12.17 DVDDIO要在DVDDM之後，所以請外包將DVDDIO延後0.1ms
 
 	//=== Step 7 ===
 	HAL_GPIO_WritePin(EN_VDDIO_GPIO_Port, EN_VDDIO_Pin, GPIO_PIN_SET);	//EN_VDDIO(PI6) ON
@@ -342,15 +343,17 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	HAL_GPIO_WritePin(EN_VTXDRV_GPIO_Port, EN_VTXDRV_Pin, GPIO_PIN_SET);	//EN_VTXDRV(PB2) ON
 
 	delay_ms(2);
-	delay_ms(10);	//2025.12.15 EE提出Reset Low->High時間往後10ms
+	delay_ms(700);	//2025.12.17 EE提出Reset Low->High時間往後20ms
 
 	//=== Step 10 ===
 	HAL_GPIO_WritePin(RSTL_DSP1_GPIO_Port, RSTL_DSP1_Pin, GPIO_PIN_SET);	//RSTL_DSP1(PD14) ON
 
+	//TIA Power
 	delay_ms(50);
 	HAL_GPIO_WritePin(EN_3V_6_GPIO_Port, EN_3V_6_Pin, GPIO_PIN_SET);	//EN_3V_6 ON
 	HAL_GPIO_WritePin(EN_3V_3_GPIO_Port, EN_3V_3_Pin, GPIO_PIN_SET);	//EN_3V_3 ON
 
+	//LDD/DAC Power
 	HAL_GPIO_WritePin(EN_3V_2_GPIO_Port, EN_3V_2_Pin, GPIO_PIN_SET);	//EN_3V_2 ON
 	delay_ms(5);
 	HAL_GPIO_WritePin(EN_5V5_GPIO_Port, EN_5V5_Pin, GPIO_PIN_SET);		//EN_5V5 ON
