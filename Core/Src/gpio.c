@@ -324,6 +324,7 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 
 	delay_us(300);	// TBD(300us)
 	delay_us(500);	// 2025.12.17 DVDDIO要在DVDDM之後，所以請外包將DVDDIO延後0.1ms
+	delay_ms(10);	// 2025.12.22 實測後DVDDIO還是比DVDDM快了0.6ms，故再增加延遲時間來驗證。
 
 	//=== Step 7 ===
 	HAL_GPIO_WritePin(EN_VDDIO_GPIO_Port, EN_VDDIO_Pin, GPIO_PIN_SET);	//EN_VDDIO(PI6) ON
