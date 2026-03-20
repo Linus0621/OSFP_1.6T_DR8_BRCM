@@ -100,6 +100,14 @@ void MX_GPIO_Init(void)	// [DONE]
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, LPMode1_Pin|LPM_R0_Pin|EN_VTXDRV_Pin, GPIO_PIN_RESET);
 
+  /**** EE提出需求，OPRXLOS0-7設為output，MCU初始化後設定為HIGH ****/
+  HAL_GPIO_WritePin(GPIOD, OPRXLOS3_Pin | OPRXLOS4_Pin | OPRXLOS5_Pin | OPRXLOS7_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOC, OPRXLOS2_Pin | OPRXLOS1_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOI, OPRXLOS0_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOB, OPRXLOS6_Pin, GPIO_PIN_SET);
+
+  /***************************************************************/
+
   /*Configure GPIO pins : PIPin PIPin PIPin PIPin
                            PIPin */
   GPIO_InitStruct.Pin = EN_DCDC3V_Pin|EN_VDDIO_Pin|M_INT_Pin|I2C_SEL_Pin
@@ -111,14 +119,16 @@ void MX_GPIO_Init(void)	// [DONE]
 
   /*Configure GPIO pins : PDPin PDPin PDPin PDPin */
   GPIO_InitStruct.Pin = OPRXLOS3_Pin|OPRXLOS4_Pin|OPRXLOS5_Pin|OPRXLOS7_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;	//EE提出需求，OPRXLOS0-7設為output，MCU初始化後設定為HIGH
   GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 
   /*Configure GPIO pins : PCPin PCPin */
   GPIO_InitStruct.Pin = OPRXLOS2_Pin|OPRXLOS1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;	//EE提出需求，OPRXLOS0-7設為output，MCU初始化後設定為HIGH
   GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
   /*Configure GPIO pins : PHPin PHPin */
@@ -129,8 +139,9 @@ void MX_GPIO_Init(void)	// [DONE]
 
   /*Configure GPIO pin : PtPin */
   GPIO_InitStruct.Pin = OPRXLOS0_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;	//EE提出需求，OPRXLOS0-7設為output，MCU初始化後設定為HIGH
   GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(OPRXLOS0_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : PtPin */
@@ -202,8 +213,9 @@ void MX_GPIO_Init(void)	// [DONE]
 
   /*Configure GPIO pin : PtPin */
   GPIO_InitStruct.Pin = OPRXLOS6_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;	//EE提出需求，OPRXLOS0-7設為output，MCU初始化後設定為HIGH
   GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(OPRXLOS6_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : PBPin PBPin PBPin */
