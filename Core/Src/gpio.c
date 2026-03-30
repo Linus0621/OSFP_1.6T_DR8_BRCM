@@ -268,6 +268,7 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 //	int test_val = 0;
 //	int r_val = 0;
 	uint8_t rb_data_temp;
+	float Current_tmp;
 
 	max77812_init(&pwr, &hi2c2, /*addr7=*/0x33, /*timeout_ms=*/20);
 
@@ -293,19 +294,28 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 
 	//U21 setting
 	// 設定電壓：LX1=0.60V、LX2=0.60V、LX4=0.72V（LX3不需設定也可）
-	max77812_set_vout_mv(&pwr, 1, 600);   // M1 → LX1 = 0.60V
+//	max77812_set_vout_mv(&pwr, 1, 600);   // M1 → LX1 = 0.60V
+//	delay_ms(1);
+//	max77812_set_vout_mv(&pwr, 2, 600);   // M2 → LX2 = 0.60V
+//	delay_ms(1);
+//	max77812_set_vout_mv(&pwr, 4, 720);   // M4 → LX4 = 0.72V
+//	delay_ms(1);
+//	// max77812_set_vout_mv(&pwr, 3, xxx); // LX3 不輸出，可不設
+	max77812_set_vout_reg(&pwr, 1, PMIC.MAX77812[0].M1_VOUT);   // M1 → LX1 = 0.60V
 	delay_ms(1);
-	max77812_set_vout_mv(&pwr, 2, 600);   // M2 → LX2 = 0.60V
+	max77812_set_vout_reg(&pwr, 2, PMIC.MAX77812[0].M2_VOUT);   // M2 → LX2 = 0.60V
 	delay_ms(1);
-	max77812_set_vout_mv(&pwr, 4, 720);   // M4 → LX4 = 0.72V
+	max77812_set_vout_reg(&pwr, 4, PMIC.MAX77812[0].M4_VOUT);   // M4 → LX4 = 0.72V
 	delay_ms(1);
-	// max77812_set_vout_mv(&pwr, 3, xxx); // LX3 不輸出，可不設
+	// max77812_set_vout_reg(&pwr, 3, xxx); // LX3 不輸出，可不設
 
 	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/0, /*M4*/0);
 	delay_us(300);
 	max77812_set_enable(&pwr, /*M1*/1, /*M2*/1, /*M3*/0, /*M4*/1);
 	delay_us(300);
 	HAL_GPIO_WritePin(MAX_EN_GPIO_Port, MAX_EN_Pin, GPIO_PIN_SET);	//MAX_EN(PH13) ON
+
+	max77812_read_all_regs_to_map(&pwr, &PMIC.MAX77812[0]);
 
 	HAL_GPIO_WritePin(EN_DCDC3V2_GPIO_Port, EN_DCDC3V2_Pin, GPIO_PIN_SET);	//EN_DCDC3V2(PA9) ON
 
@@ -321,10 +331,14 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 
 	//U22 setting
 	// 設定電壓：LX1=0.9V、LX2=0.9V、LX3=1.5V、LX4=0.72V
-	max77812_set_vout_mv(&pwr, 1, 900);   // M1 → LX1 = 0.90V
-	max77812_set_vout_mv(&pwr, 2, 900);   // M2 → LX2 = 0.90V
-	max77812_set_vout_mv(&pwr, 4, 720);   // M4 → LX4 = 0.72V
-	max77812_set_vout_mv(&pwr, 3, 1500);  // M3 → LX3 = 1.50V
+//	max77812_set_vout_mv(&pwr, 1, 900);   // M1 → LX1 = 0.90V
+//	max77812_set_vout_mv(&pwr, 2, 900);   // M2 → LX2 = 0.90V
+//	max77812_set_vout_mv(&pwr, 4, 720);   // M4 → LX4 = 0.72V
+//	max77812_set_vout_mv(&pwr, 3, 1500);  // M3 → LX3 = 1.50V
+	max77812_set_vout_reg(&pwr, 1, PMIC.MAX77812[1].M1_VOUT);   // M1 → LX1 = 0.90V
+	max77812_set_vout_reg(&pwr, 2, PMIC.MAX77812[1].M2_VOUT);   // M2 → LX2 = 0.90V
+	max77812_set_vout_reg(&pwr, 4, PMIC.MAX77812[1].M4_VOUT);   // M4 → LX4 = 0.72V
+	max77812_set_vout_reg(&pwr, 3, PMIC.MAX77812[1].M3_VOUT);   // M3 → LX3 = 1.50V
 
 	delay_ms(1);
 
@@ -352,6 +366,7 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	HAL_GPIO_WritePin(MAX_EN2_GPIO_Port, MAX_EN2_Pin, GPIO_PIN_SET);	//MAX_EN2(PG8) ON
 	delay_us(300);	// TBD(300us)
 
+	max77812_read_all_regs_to_map(&pwr, &PMIC.MAX77812[1]);
 	//=== Step 9 ===
 	HAL_GPIO_WritePin(EN_VTXDRV_GPIO_Port, EN_VTXDRV_Pin, GPIO_PIN_SET);	//EN_VTXDRV(PB2) ON
 
@@ -383,19 +398,28 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	delay_ms(80);	//2025.12.16 實測要有80ms的延遲，後續電流才會輸出
 	mp5491_i2c_write(0x00, 0x80, 0);
 	mp5491_i2c_read(0x00, &rb_data_temp, 0);
-	mp5491_set_current(1, 250.0, 0x00, 0);
+
+	Current_tmp = (float)Temp.LDD_Current_Code[0] * 0.25f;
+	if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
+	mp5491_set_current(1, Current_tmp, 0x00, 0);
 	mp5491_read_current(1, &Temp.LDD_Current_Code_Rb[0]);
 	mp5491_set_channel_enable(1, 1, 0);
 
-	mp5491_set_current(2, 250.0, 0x00, 0);
+	Current_tmp = (float)Temp.LDD_Current_Code[1] * 0.25f;
+	if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
+	mp5491_set_current(2, Current_tmp, 0x00, 0);
 	mp5491_read_current(2, &Temp.LDD_Current_Code_Rb[1]);
 	mp5491_set_channel_enable(2, 1, 0);
 
-	mp5491_set_current(3, 250.0, 0x00, 0);
+	Current_tmp = (float)Temp.LDD_Current_Code[2] * 0.25f;
+	if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
+	mp5491_set_current(3, Current_tmp, 0x00, 0);
 	mp5491_read_current(3, &Temp.LDD_Current_Code_Rb[2]);
 	mp5491_set_channel_enable(3, 1, 0);
 
-	mp5491_set_current(4, 250.0, 0x00, 0);
+	Current_tmp = (float)Temp.LDD_Current_Code[3] * 0.25f;
+	if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
+	mp5491_set_current(4, Current_tmp, 0x00, 0);
 	mp5491_read_current(4, &Temp.LDD_Current_Code_Rb[3]);
 	mp5491_set_channel_enable(4, 1, 0);
 

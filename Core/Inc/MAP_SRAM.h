@@ -1086,7 +1086,7 @@ typedef struct
 	uint8_t	PROT_CFG;			//Address 0x93/0xD3 => Register address : 0x13
 	uint8_t	RESERVED_0x94;		//Address 0x94/0xD4
 	uint8_t	I2C_CFG;			//Address 0x95/0xD5 => Register address : 0x15
-	uint8_t	RESERVED_0x96_0x9F;	//Address 0x96-0x9F/0xD6-0xDF
+	uint8_t	RESERVED_0x96_0x9F[10];	//Address 0x96-0x9F/0xD6-0xDF
 	uint8_t	BUCK_INT;			//Address 0xA0/0xE0 => Register address : 0x20
 	uint8_t	BUCK_INT_M;			//Address 0xA1/0xE1 => Register address : 0x21
 	uint8_t	BUCK_STAT;			//Address 0xA2/0xE2 => Register address : 0x22
@@ -1109,7 +1109,7 @@ typedef struct
 	uint8_t	GLB_CFG1;			//Address 0xB3/0xF3 => Register address : 0x33
 	uint8_t	GLB_CFG2;			//Address 0xB4/0xF4 => Register address : 0x34
 	uint8_t	GLB_CFG3;			//Address 0xB5/0xF5 => Register address : 0x35
-	uint8_t	RESERVED_0xB6_0xBF;	//Address 0xB6-0xBF/0xF6-0xFF
+	uint8_t	RESERVED_0xB6_0xBF[10];	//Address 0xB6-0xBF/0xF6-0xFF
 }MAX77812_MAP;
 
 typedef struct
@@ -1248,6 +1248,7 @@ typedef struct
 	#define GAIN_LUT_Page		0xB0 //2 pages
 #endif
 
+#define PMIC_Page			0xB0
 #define LDD_Page			0xB2 //2 pages
 #define TIA_Page			0xB4 //2 pages
 /*************************** BRCM DSP Start *******************************/
@@ -1350,6 +1351,7 @@ extern uint8_t				TIA_data1[128];
 extern uint8_t				TIA_data2[128];
 extern uint8_t 				Read_Temp[2][128];
 extern TEMP_MAP				Temp;
+extern PMIC_MAP				PMIC;
 
 
 #endif /* INC_MAP_SRAM_H_ */

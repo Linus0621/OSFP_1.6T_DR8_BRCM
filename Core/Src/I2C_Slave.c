@@ -353,14 +353,10 @@ uint8_t ReadTables(uint8_t TableSelectByte)
 	//if TablePwd = 0 indicate that the access denied
 	//so if errError return 1 shows that the upper memory need return page0
 	//==========================================================
-#if NEW_GAIN_LUT
-	if(TableSelectByte == GAIN1_LUT_Page)	//page 0xB0
+	if(TableSelectByte == PMIC_Page)	//page 0xB0
 	{
-		if(TablePwd && (LOWER_MEMORY.Bank_Select < CHANNEL_NUM))    //Password Protected
-		{
-			memcpy(UPPER_MEMORY, VGA1_LUT_DEFAULT[LOWER_MEMORY.Bank_Select], 128);
-			TableAddr = UPPER_MEMORY;
-		}
+		if(TablePwd)    //Password Protected
+			TableAddr = (uint8_t*)&PMIC;
 		else
 			errError = 1;
 	}
@@ -374,15 +370,6 @@ uint8_t ReadTables(uint8_t TableSelectByte)
 		else
 			errError = 1;
 	}
-#else
-	if((TableSelectByte == GAIN_LUT_Page) || (TableSelectByte == (GAIN_LUT_Page + 1)))	//page 0xB0/B1
-	{
-		if(TablePwd)    //Password Protected
-			TableAddr = (uint8_t*)&LDD_VGA_SET[TableSelectByte - GAIN_LUT_Page];
-		else
-			errError = 1;
-	}
-#endif
 	else if((TableSelectByte == LDD_Page) || (TableSelectByte == (LDD_Page + 1)))	//page 0xB2/B3
 	{
 		if(TablePwd)    //Password Protected
@@ -987,16 +974,28 @@ void Write_To_Memory(void)
 				}
 			}
 #if NEW_GAIN_LUT
-			else if(LOWER_MEMORY.PAGE == GAIN1_LUT_Page)
+			else if(LOWER_MEMORY.PAGE == PMIC_Page)
 			{
-				if(TablePwd && (LOWER_MEMORY.Bank_Select < CHANNEL_NUM))
-				{
-					memcpy(&UPPER_MEMORY[ucAddr & 0x7F], &i2c_rx_buffer[0], ucCount);
+				dataEnd = ucAddr + ucCount;
+				if(dataEnd > 256)
+					dataEnd = 256;
+				dataSize = dataEnd - ucAddr;
 
-					WriteFlash = COMMON_FLASH;
-					DestAddr = (uint32_t)&VGA1_LUT_DEFAULT[LOWER_MEMORY.Bank_Select][0];
-					SourceAddr = UPPER_MEMORY;
-				}
+				//copy I2C receiver data to SRAM_CTLE array
+				memcpy((uint8_t*)&PMIC + (ucAddr & 0x7F), &i2c_rx_buffer[0], ucCount);//v1.14 fix bug for missing index, add offset "ucAddr & 0x7F"
+				WriteFlash = COMMON_FLASH;
+				DestAddr = (uint32_t)PMIC_MAX77812_DEFAULT;
+				SourceAddr = (uint8_t*)&PMIC;
+//
+//
+//				if(TablePwd)
+//				{
+//					memcpy(&UPPER_MEMORY[ucAddr & 0x7F], &i2c_rx_buffer[0], ucCount);
+//
+//					WriteFlash = COMMON_FLASH;
+//					DestAddr = (uint32_t)&PMIC_MAX77812_DEFAULT;
+//					SourceAddr = UPPER_MEMORY;
+//				}
 			}
 			else if(LOWER_MEMORY.PAGE == GAIN2_LUT_Page)
 			{
