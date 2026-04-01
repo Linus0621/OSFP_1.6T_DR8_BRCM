@@ -392,10 +392,7 @@ uint8_t ReadTables(uint8_t TableSelectByte)
 	}
 	else if((TableSelectByte == TIA_Page) || (TableSelectByte == (TIA_Page + 1)))	//page 0xB4/B5
 	{
-		if(TablePwd)    //Password Protected
-			TableAddr = (uint8_t*)&MACOM_TIA[TableSelectByte - TIA_Page];
-		else
-			errError = 1;
+		TableAddr = (uint8_t*)&MACOM_TIA[TableSelectByte - TIA_Page];
 	}
 	else if(TableSelectByte == Read_Temp_Page)	//0xBD	//for LDD/TIA direct Read all data
 	{
@@ -1033,44 +1030,38 @@ void Write_To_Memory(void)
 #endif
 			else if((LOWER_MEMORY.PAGE == TIA_Page) || (LOWER_MEMORY.PAGE == TIA_Page + 1)) //Table - TIA
 			{
-				//Password Protected
-				if(TablePwd)
+
+				uint8_t die = LOWER_MEMORY.PAGE - TIA_Page;
+
+				if(ucAddr == 0xFF && ucCount == 1)
 				{
-					uint8_t die = LOWER_MEMORY.PAGE - TIA_Page;
+					if(i2c_rx_buffer[0] & 0x01)
+					{
+						SW_Flag.TIA_Read_All |= (0x01 << die);
+						I2C_S_FLAG.EXECUTE.CMD_IS.TIA = 1;
+					}
+					else if(i2c_rx_buffer[0] & 0x02)
+					{
+						SW_Flag.TIA_Initial |= (0x01 << die);
+						I2C_S_FLAG.EXECUTE.CMD_IS.TIA = 1;
+					}
+				}
+				else
+				{
+					dataEnd = ucAddr + ucCount;
+					if(dataEnd > 256)
+						dataEnd = 256;
+					dataSize = dataEnd - ucAddr;
+					ucAddr &= 0x7F;
 
-					//DSP can only control in Manual mode
-//					if((DEBUG_MEMORY.Now_State & MANUAL) == MANUAL)
-//					{
-						if(ucAddr == 0xFF && ucCount == 1)
-						{
-							if(i2c_rx_buffer[0] & 0x01)
-							{
-								SW_Flag.TIA_Read_All |= (0x01 << die);
-								I2C_S_FLAG.EXECUTE.CMD_IS.TIA = 1;
-							}
-							else if(i2c_rx_buffer[0] & 0x02)
-							{
-								SW_Flag.TIA_Initial |= (0x01 << die);
-								I2C_S_FLAG.EXECUTE.CMD_IS.TIA = 1;
-							}
-						}
-						else
-						{
-							dataEnd = ucAddr + ucCount;
-							if(dataEnd > 256)
-								dataEnd = 256;
-							dataSize = dataEnd - ucAddr;
-							ucAddr &= 0x7F;
+					WriteFlash = COMMON_FLASH;
+					memcpy(&(((uint8_t*)(&MACOM_TIA[die]))[ucAddr]), &i2c_rx_buffer[0], dataSize);
+					DestAddr = (uint32_t)TIA_DEFAULT[die];
 
-							WriteFlash = COMMON_FLASH;
-							memcpy(&(((uint8_t*)(&MACOM_TIA[die]))[ucAddr]), &i2c_rx_buffer[0], dataSize);
-							DestAddr = (uint32_t)TIA_DEFAULT[die];
+					SourceAddr = (uint8_t*)(&MACOM_TIA[die]);
 
-							SourceAddr = (uint8_t*)(&MACOM_TIA[die]);
-
-							SW_Flag.TIA_Initial |= (0x01 << die);
-						}
-//					}
+					SW_Flag.TIA_Initial |= (0x01 << die);
+					I2C_S_FLAG.EXECUTE.CMD_IS.TIA = 1;
 				}
 			}
 			else if(LOWER_MEMORY.PAGE == Temp_Page) //Table - Temp 0xEC

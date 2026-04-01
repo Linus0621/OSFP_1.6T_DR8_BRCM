@@ -131,6 +131,7 @@ void QSFP_DD_SR8_StateMachine(void)
 	||  I2C_S_FLAG.EXECUTE.CMD_IS.EML
 	)
 	{
+		I2C_S_FLAG.EXECUTE.CMD_IS.TIA = 0;
 		DEBUG_MEMORY.Now_State |= EXE_CMD;
 	}
 	
