@@ -363,8 +363,8 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 
 	//TIA Power
 	delay_ms(50);
-	HAL_GPIO_WritePin(EN_3V_6_GPIO_Port, EN_3V_6_Pin, GPIO_PIN_SET);	//EN_3V_6 ON
-	HAL_GPIO_WritePin(EN_3V_3_GPIO_Port, EN_3V_3_Pin, GPIO_PIN_SET);	//EN_3V_3 ON
+	HAL_GPIO_WritePin(EN_3V_6_GPIO_Port, EN_3V_6_Pin, GPIO_PIN_RESET);	//EN_3V_6 ON
+	HAL_GPIO_WritePin(EN_3V_3_GPIO_Port, EN_3V_3_Pin, GPIO_PIN_RESET);	//EN_3V_3 ON
 
 	//LDD/DAC Power
 	HAL_GPIO_WritePin(EN_3V_2_GPIO_Port, EN_3V_2_Pin, GPIO_PIN_SET);	//EN_3V_2 ON
