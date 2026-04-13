@@ -912,52 +912,6 @@ typedef struct
 
 typedef struct //page_0xB2 define
 {
-	//Read-Write
-	//Register Page 00h
-	uint8_t RESET;						//Address 0x80 => Register address : 0x02
-	uint8_t I2C_Config;					//Address 0x81 => Register address : 0x03
-	//Register Page 0Fh
-	uint8_t Driver_Measurement;			//Address 0x82 => Register address : 0x1B
-	//Register Page 30h
-	uint8_t ADC_Config0;				//Address 0x83 => Register address : 0x00
-	uint8_t ADC_Config1;				//Address 0x84 => Register address : 0x01
-	//Register Page 10h-13h
-	LDD_CHANNEL_MAP SET_CHANNEL[4];		//Address 0x85 - 0xD0
-
-	//Read
-	//Register Page 10h-13h
-	LDD_CHANNEL_READ_MAP READ_CHANNEL[4]; //Address 0xD1 - 0xDC
-	//Register Page 30h
-	uint8_t ADC_OUT_MSB;				//Address 0xDD => Register address : 0x05
-	uint8_t ADC_OUT_LSB;				//Address 0xDE => Register address : 0x06
-	//Register Page 00h
-	uint8_t	CHIPID;						//Address 0xDF => Register address : 0x00
-	uint8_t	REVID;						//Address 0xE0 => Register address : 0x01
-	uint8_t LDD_read_ALL;				//Address 0xE1
-	uint8_t tx_eq[8];					//Address 0xE2 - 0xE9
-	uint8_t RSVD1[6];					//Address 0xEA - 0xEF
-	uint8_t BiasModLutUse;				//Address 0xF0 LUT table select
-	uint8_t GainLutUse;					//Address 0xF1
-	uint8_t TxEqLutUse;					//Address 0xF2
-#if NEW_TIA_AGC_LUT
-	uint8_t TIA_AGC_LUT_En;				//Address 0xF3
-	uint8_t TIA_DCD_LUT_En;				//Address 0xF4
-	uint8_t TIA_BIAS_LUT_En;			//Address 0xF5
-#else
-	uint8_t RSVD2[3];					//Address 0xF3 - 0xF5
-#endif
-	uint16_t LDD_Temperature;			//Address 0xF6-F7	//v01.20 add for LDD1/2 Temperature
-	uint16_t LDD_Vcc3P3;			    //Address 0xF8-F9	//v1.17 add for LDD1/2 Vcc 3.3V
-	uint8_t direct_ctrl_status;			//Address 0xFA
-	uint8_t page_select;				//Address 0xFB
-	uint8_t data_addr;					//Address 0xFC
-	uint8_t data;						//Address 0xFD
-	uint8_t direct_RW;					//Address 0xFE
-	uint8_t read_page;				    //Address 0xFF   Direct read all data in page
-}MACOM_LDD_MAP;
-
-typedef struct //page_0xB2 define
-{
 	int8_t	Temperature[11];	//0x80-0x8A	temperature change point
 	uint8_t RSVD[5];			//0x8B-0x8F
 	uint8_t	LUT_EN;				//0x90			VGA Gain LUT enable
@@ -1117,6 +1071,43 @@ typedef struct
 	MAX77812_MAP MAX77812[2];
 }PMIC_MAP;
 
+typedef struct //page_0xB4 define
+{										//Byte		Device Addr		Description
+	uint16_t	ADC_SEQ;				//0x80-81 	0x02 			B0: ADC0, B1: ADC1, B2: ADC2, B3: ADC3, B4: ADC4, B5: ADC5, B6: ADC6, B7: ADC7, B8: TEMP, B9: REP, B10-B15: RSVD
+	uint16_t	GEN_CTRL_REG; 			//0x82-83	0x03 			B0-3: RSVD, B4: DAC_RANGE, B5: ADC_RANGE, B6: ALL_DAC, B7: IO_LOCK, B8: ADC_BUF_EN, B9: ADC_BUF_PRECH, B10-B15: RSVD
+	uint16_t	ADC_CONFIG;				//0x84-85	0x04			B0: ADC0, B1: ADC1, B2: ADC2, B3: ADC3, B4: ADC4, B5: ADC5, B6: ADC6, B7: ADC7, B8-B15: RSVD
+	uint16_t	DAC_CONFIG;				//0x86-87	0x05			B0: DAC0, B1: DAC1, B2: DAC2, B3: DAC3, B4: DAC4, B5: DAC5, B6: DAC6, B7: DAC7, B8-B15: RSVD
+	uint16_t	PULLDWN_CONFIG;			//0x88-89	0x06			B0: PULL_DWN_0, B1: PULL_DWN_1, B2: PULL_DWN_2, B3: PULL_DWN_3, B4: PULL_DWN_4, B5: PULL_DWN_5, B6: PULL_DWN_6, B7: PULL_DWN_7, B8-B15: RSVD
+	uint16_t	LDAC_MODE;				//0x8A-8B	0x07			B0-1: LDAC_MODE
+	uint16_t	GPIO_CONFIG;			//0x8C-8D	0x08			B0: GPIO0, B1: GPIO1, B2: GPIO2, B3: GPIO3, B4: GPIO4, B5: GPIO5, B6: GPIO6, B7: GPIO7, B8-B15: RSVD
+	uint16_t	GPIO_OUTPUT;			//0x8E-8F	0x09			B0: GPIO0, B1: GPIO1, B2: GPIO2, B3: GPIO3, B4: GPIO4, B5: GPIO5, B6: GPIO6, B7: GPIO7, B8-B15: RSVD
+	uint16_t	GPIO_INPUT;				//0x90-91	0x0A			B0: GPIO0, B1: GPIO1, B2: GPIO2, B3: GPIO3, B4: GPIO4, B5: GPIO5, B6: GPIO6, B7: GPIO7, B8-B15: RSVD
+	uint16_t	PD_REF_CTRL;			//0x92-93	0x0B			B0: PD0, B1: PD1, B2: PD2, B3: PD3, B4: PD4, B5: PD5, B6: PD6, B7: PD7, B8: RSVD, B9: EN_REF, B10: PD_ALL, B11-15: RSVD
+	uint16_t	GPIO_OPENDRAIN_CONFIG;	//0x94-95	0x0C			B0: GPIO0, B1: GPIO1, B2: GPIO2, B3: GPIO3, B4: GPIO4, B5: GPIO5, B6: GPIO6, B7: GPIO7, B8-B15: RSVD
+	uint16_t	IO_TS_CONFIG;			//0x96-97	0x0D			B0: TS0, B1: TS1, B2: TS2, B3: TS3, B4: TS4, B5: TS5, B6: TS6, B7: TS7, B8-B15: RSVD
+	uint16_t	SW_RESET;				//0x98-99	0x0F			B0-10: SW_RESET[10:0], B11-B15: RSVD
+	uint16_t	DAC_WR_0_7[8];			//0x9A-A9	0x10-0x17		B0-11: DAC_DATA_WR[11:0], B12-B15: RSVD
+	uint16_t	ADC_RESULT_0;			//0xAA-AB	0x40			B0-11: ADC_DATA_RO[11:0], B12-B14: ADC_address, B15: MSB
+	uint16_t	ADC_RESULT_1;			//0xAC-AD	0x40			B0-11: ADC_DATA_RO[11:0], B12-B14: ADC_address, B15: MSB
+	uint16_t	ADC_RESULT_2;			//0xAE-AF	0x40			B0-11: ADC_DATA_RO[11:0], B12-B14: ADC_address, B15: MSB
+	uint16_t	ADC_RESULT_3;			//0xB0-B1	0x40			B0-11: ADC_DATA_RO[11:0], B12-B14: ADC_address, B15: MSB
+	uint16_t	ADC_RESULT_4;			//0xB2-B3	0x40			B0-11: ADC_DATA_RO[11:0], B12-B14: ADC_address, B15: MSB
+	uint16_t	ADC_RESULT_5;			//0xB4-B5	0x40			B0-11: ADC_DATA_RO[11:0], B12-B14: ADC_address, B15: MSB
+	uint16_t	ADC_RESULT_6;			//0xB6-B7	0x40			B0-11: ADC_DATA_RO[11:0], B12-B14: ADC_address, B15: MSB
+	uint16_t	ADC_RESULT_7;			//0xB8-B9	0x40			B0-11: ADC_DATA_RO[11:0], B12-B14: ADC_address, B15: MSB
+	uint16_t	DAC_DATA_RD_0_7[8];		//0xBA-C9	0x50-0x57		B0-11: DAC_DATA_RO[11:0], B12-B14: DAC_address, B15: MSB
+	uint16_t	GPIO_RESULT_0;			//0xCA-CB	0x60
+	uint16_t	GPIO_RESULT_1;			//0xCC-CD	0x60
+	uint16_t	GPIO_RESULT_2;			//0xCE-CF	0x60
+	uint16_t	GPIO_RESULT_3;			//0xD0-D1	0x60
+	uint16_t	GPIO_RESULT_4;			//0xD2-D3	0x60
+	uint16_t	GPIO_RESULT_5;			//0xD4-D5	0x60
+	uint16_t	GPIO_RESULT_6;			//0xD6-D7	0x60
+	uint16_t	GPIO_RESULT_7;			//0xD8-D9	0x60
+	uint16_t	TMP_SENSE_RESULT;		//0xDA-DB	0x80			B0-11: ADC_DATA[11:0], B12-B15: TMPSENSE_ADDR
+	uint8_t		RSVD_DC_FFh[36];		//0xDC-FF	0x69-6F
+}DAC_MAP;
+
 typedef struct
 {
 //	uint8_t		AD5593R_1_CH1_DAC_Code_H;
@@ -1249,6 +1240,7 @@ typedef struct
 #endif
 
 #define PMIC_Page			0xB0
+#define DAC_Page			0xB1
 #define LDD_Page			0xB2 //2 pages
 #define TIA_Page			0xB4 //2 pages
 /*************************** BRCM DSP Start *******************************/
@@ -1344,7 +1336,6 @@ extern State_Machine_Reg   SM_Reg;
 
 extern ST_CDB_Reset_Flag	CDB_Reset_Flag;
 
-extern MACOM_LDD_MAP		MACOM_LDD[2];
 extern LDD_VGA_LUT			LDD_VGA_SET[2];
 extern MACOM_TIA_MAP		MACOM_TIA[2];
 extern uint8_t				TIA_data1[128];
@@ -1352,6 +1343,7 @@ extern uint8_t				TIA_data2[128];
 extern uint8_t 				Read_Temp[2][128];
 extern TEMP_MAP				Temp;
 extern PMIC_MAP				PMIC;
+extern DAC_MAP				DAC[2];
 
 
 #endif /* INC_MAP_SRAM_H_ */

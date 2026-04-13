@@ -1673,26 +1673,28 @@ void I2C_CommsState(void)
 			}
 		}
 
+		HAL_StatusTypeDef st;
 		if(SW_Flag.AD5593R_1_Act)
 		{
 			SW_Flag.AD5593R_1_Act = 0;
+			st = AD5593R_Set_CtrlReg(&d0, &DAC[0]);
 			for(uint8_t i=0 ; i<8 ; i++)
 			{
-				AD5593R_DAC_SetRaw(&d0, i, Temp.AD5593R1_DAC_Code[i]);
-				//AD5593R_ReadDacInput(&d0, i, &rb1_dac12[i], &rb1_ch[i]);
-				AD5593R_ReadDacInput(&d0, i, &Temp.AD5593R1_DAC_Code_Rb[i], &rb1_ch[i]);
+				st = AD5593R_Set_DAC_Raw(&d0, i, DAC[0].DAC_WR_0_7[i]);
+				delay_ms(1);
 			}
+			st = AD5593R_ReadAllToMap(&d0, &DAC[0]);
 		}
 
 		if(SW_Flag.AD5593R_2_Act)
 		{
 			SW_Flag.AD5593R_2_Act = 0;
+			AD5593R_Set_CtrlReg(&d1, &DAC[1]);
 			for(uint8_t i=0 ; i<8 ; i++)
 			{
-				AD5593R_DAC_SetRaw(&d1, i, Temp.AD5593R2_DAC_Code[i]);
-				//AD5593R_ReadDacInput(&d1, i, &rb2_dac12[i], &rb2_ch[i]);
-				AD5593R_ReadDacInput(&d1, i, &Temp.AD5593R2_DAC_Code_Rb[i], &rb1_ch[i]);
+				AD5593R_Set_DAC_Raw(&d1, i, DAC[1].DAC_WR_0_7[i]);
 			}
+			AD5593R_ReadAllToMap(&d1, &DAC[1]);
 		}
 
 		if(SW_Flag.LDD_Act)

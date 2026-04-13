@@ -423,7 +423,7 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	mp5491_read_current(4, &Temp.LDD_Current_Code_Rb[3]);
 	mp5491_set_channel_enable(4, 1, 0);
 
-	App_Init_AD5593R();
+	AD5593R_Init();
 }
 
 void power_sequence_lowpower_mode(void)

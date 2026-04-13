@@ -355,27 +355,11 @@ uint8_t ReadTables(uint8_t TableSelectByte)
 	//==========================================================
 	if(TableSelectByte == PMIC_Page)	//page 0xB0
 	{
-		if(TablePwd)    //Password Protected
-			TableAddr = (uint8_t*)&PMIC;
-		else
-			errError = 1;
+		TableAddr = (uint8_t*)&PMIC;
 	}
-	else if(TableSelectByte == GAIN2_LUT_Page)	//page 0xB1
+	else if((TableSelectByte == DAC_Page) || (TableSelectByte == (DAC_Page + 1)))	//page 0xB1/B2
 	{
-		if(TablePwd && (LOWER_MEMORY.Bank_Select < CHANNEL_NUM))    //Password Protected
-		{
-			memcpy(UPPER_MEMORY, VGA2_LUT_DEFAULT[LOWER_MEMORY.Bank_Select], 128);
-			TableAddr = UPPER_MEMORY;
-		}
-		else
-			errError = 1;
-	}
-	else if((TableSelectByte == LDD_Page) || (TableSelectByte == (LDD_Page + 1)))	//page 0xB2/B3
-	{
-		if(TablePwd)    //Password Protected
-			TableAddr = (uint8_t*)&MACOM_LDD[TableSelectByte - LDD_Page];
-		else
-			errError = 1;
+		TableAddr = (uint8_t*)&DAC[TableSelectByte - DAC_Page];
 	}
 	else if((TableSelectByte == TIA_Page) || (TableSelectByte == (TIA_Page + 1)))	//page 0xB4/B5
 	{
@@ -928,108 +912,38 @@ void Write_To_Memory(void)
 			}
 			#endif //CDB_Function
 // inner Table Start =============================================================================
-			else if((LOWER_MEMORY.PAGE == LDD_Page) || (LOWER_MEMORY.PAGE == LDD_Page + 1)) //Table - LDD
-			{
-				//Password Protected
-				if(TablePwd)
-				{
-					uint8_t die = LOWER_MEMORY.PAGE - LDD_Page;
-
-					//DSP can only control in Manual mode
-					if((DEBUG_MEMORY.Now_State & MANUAL) == MANUAL)
-					{
-						if(ucAddr == 0xFF && ucCount == 1)
-						{
-							MACOM_LDD[die].read_page = i2c_rx_buffer[0];	//reg:0xE1
-//							LDD_read_All(die);	// [Linus] LDD相關，先mark
-						}
-						else if(ucAddr == 0xFB && ucCount == 4)
-						{
-							MACOM_LDD[die].page_select	= i2c_rx_buffer[0];
-							MACOM_LDD[die].data_addr	= i2c_rx_buffer[1];
-							MACOM_LDD[die].data			= i2c_rx_buffer[2];
-							MACOM_LDD[die].direct_RW	= i2c_rx_buffer[3];
-							// [Linus] LDD相關，先mark
-//							MACOM_LDD[die].direct_ctrl_status = LDD_Direct_Control(MACOM_LDD[die].page_select, MACOM_LDD[die].data_addr, &MACOM_LDD[die].data, MACOM_LDD[die].direct_RW);
-						}
-						else
-						{
-							dataEnd = ucAddr + ucCount;
-							if(dataEnd > 256)
-								dataEnd = 256;
-							dataSize = dataEnd - ucAddr;
-							ucAddr &= 0x7F;
-
-							WriteFlash = COMMON_FLASH;
-							memcpy(&(((uint8_t*)(&MACOM_LDD[die]))[ucAddr]), &i2c_rx_buffer[0], dataSize);
-							DestAddr = (uint32_t)LDD_DEFAULT[die];
-
-							SourceAddr = (uint8_t*)(&MACOM_LDD[die]);
-
-//							if(DEBUG_MEMORY.Now_State & 0x0F != MODULE_LOWPOWER_STATE)
-//								LDD_INIT();
-							SW_Flag.ReInitLDD = 1;
-						}
-					}
-				}
-			}
-#if NEW_GAIN_LUT
-			else if(LOWER_MEMORY.PAGE == PMIC_Page)
+			else if(LOWER_MEMORY.PAGE == PMIC_Page)		//Page B0h - PMIC(MAX77812)
 			{
 				dataEnd = ucAddr + ucCount;
 				if(dataEnd > 256)
 					dataEnd = 256;
 				dataSize = dataEnd - ucAddr;
 
-				//copy I2C receiver data to SRAM_CTLE array
-				memcpy((uint8_t*)&PMIC + (ucAddr & 0x7F), &i2c_rx_buffer[0], ucCount);//v1.14 fix bug for missing index, add offset "ucAddr & 0x7F"
+				memcpy((uint8_t*)&PMIC + (ucAddr & 0x7F), &i2c_rx_buffer[0], ucCount);
 				WriteFlash = COMMON_FLASH;
 				DestAddr = (uint32_t)PMIC_MAX77812_DEFAULT;
 				SourceAddr = (uint8_t*)&PMIC;
-//
-//
-//				if(TablePwd)
-//				{
-//					memcpy(&UPPER_MEMORY[ucAddr & 0x7F], &i2c_rx_buffer[0], ucCount);
-//
-//					WriteFlash = COMMON_FLASH;
-//					DestAddr = (uint32_t)&PMIC_MAX77812_DEFAULT;
-//					SourceAddr = UPPER_MEMORY;
-//				}
 			}
-			else if(LOWER_MEMORY.PAGE == GAIN2_LUT_Page)
+			else if((LOWER_MEMORY.PAGE == DAC_Page) || (LOWER_MEMORY.PAGE == DAC_Page + 1))	//Page B1-B2h - DAC(AD5593R)
 			{
-				if(TablePwd && (LOWER_MEMORY.Bank_Select < CHANNEL_NUM))
-				{
-					memcpy(&UPPER_MEMORY[ucAddr & 0x7F], &i2c_rx_buffer[0], ucCount);
+				uint8_t die = LOWER_MEMORY.PAGE - DAC_Page;
 
-					WriteFlash = COMMON_FLASH;
-					DestAddr = (uint32_t)&VGA2_LUT_DEFAULT[LOWER_MEMORY.Bank_Select][0];
-					SourceAddr = UPPER_MEMORY;
-				}
+				dataEnd = ucAddr + ucCount;
+				if(dataEnd > 256)
+					dataEnd = 256;
+				dataSize = dataEnd - ucAddr;
+				ucAddr &= 0x7F;
+
+				WriteFlash = COMMON_FLASH;
+				memcpy(&(((uint8_t*)(&DAC[die]))[ucAddr]), &i2c_rx_buffer[0], dataSize);
+				DestAddr = (uint32_t)DAC_DEFAULT[die];
+				SourceAddr = (uint8_t*)(&DAC[die]);
+
+				if(die)
+					SW_Flag.AD5593R_2_Act = 1;
+				else
+					SW_Flag.AD5593R_1_Act = 1;
 			}
-#else
-			else if((LOWER_MEMORY.PAGE == GAIN_LUT_Page) || (LOWER_MEMORY.PAGE == GAIN_LUT_Page + 1)) //Table - LDD
-			{
-				//Password Protected
-				if(TablePwd)
-				{
-					uint8_t die = LOWER_MEMORY.PAGE - GAIN_LUT_Page;
-
-					dataEnd = ucAddr + ucCount;
-					if(dataEnd > 256)
-						dataEnd = 256;
-					dataSize = dataEnd - ucAddr;
-					ucAddr &= 0x7F;
-
-					WriteFlash = COMMON_FLASH;
-					memcpy(&(((uint8_t*)(&LDD_VGA_SET[die]))[ucAddr]), &i2c_rx_buffer[0], dataSize);
-					DestAddr = (uint32_t)VGA_LUT_DEFAULT[die];
-
-					SourceAddr = (uint8_t*)(&LDD_VGA_SET[die]);
-				}
-			}
-#endif
 			else if((LOWER_MEMORY.PAGE == TIA_Page) || (LOWER_MEMORY.PAGE == TIA_Page + 1)) //Table - TIA
 			{
 				//Password Protected

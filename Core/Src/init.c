@@ -110,13 +110,13 @@ void configure_memory_map(void)
 	memcpy((uint8_t*)&CALIB_CH, (uint8_t*)CALIBRATIN_CHANNEL_DEFAULTS, sizeof(CALIB_CH));
 	memcpy((uint8_t*)&CALIB_TXP, (uint8_t*)CALIBRATIN_TXP_DEFAULTS, sizeof(CALIB_TXP));
 	
-	//Read Page and copy into SRAM for application usage (LDD Global)
-	memcpy((uint8_t*)&MACOM_LDD, (uint8_t*)LDD_DEFAULT, sizeof(MACOM_LDD));
 #if !NEW_GAIN_LUT
 	memcpy((uint8_t*)&LDD_VGA_SET, (uint8_t*)VGA_LUT_DEFAULT, sizeof(LDD_VGA_SET));
 #endif
 	memcpy((uint8_t*)&MACOM_TIA, (uint8_t*)TIA_DEFAULT, sizeof(MACOM_TIA));
 	memcpy((uint8_t*)&PMIC, (uint8_t*)PMIC_MAX77812_DEFAULT, sizeof(PMIC_MAX77812_DEFAULT));
+	memcpy((uint8_t*)&Temp, (uint8_t*)TEMP_DEFAULT, sizeof(Temp));
+	memcpy((uint8_t*)&DAC, (uint8_t*)DAC_DEFAULT, sizeof(DAC_DEFAULT));
 
 	//Read Page E0 and copy into SRAM for CTLE
 //	memcpy((uint8_t*)&TxEq_Page, TX_EQ_DEFAULTS, 128);

@@ -1,6 +1,6 @@
 #include "All_Include.h"
 
-const uint8_t PMIC_MAX77812_DEFAULT[128] __attribute__((section("..FLASH_PMIC_MAX77812"))) =	//page 0xB0
+const uint8_t PMIC_MAX77812_DEFAULT[128] __attribute__((section(".FLASH_PMIC_MAX77812"))) =	//page 0xB0
 {
 	//MAX77812_1
 	0x00,	//	uint8_t	REG_RESET;			//Address 0x80/0xC0 => Register address : 0x00

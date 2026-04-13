@@ -9,6 +9,8 @@ extern "C" {
 #include <stdint.h>
 #include <stdbool.h>
 
+extern const uint8_t DAC_DEFAULT[2][128];
+
 /* ========= 裝置定義 ========= */
 
 /* 兩顆晶片的 7-bit I2C 位址：
@@ -42,18 +44,21 @@ typedef enum {
  * 這些值在 datasheet 的「Table 10」或「Register Map」。
  * 若你的手冊不同，請對照後調整。
  */
-#define AD5593R_REG_ADC_SEQ           (0x02u)
-#define AD5593R_REG_GEN_CTRL          (0x03u)
-#define AD5593R_REG_ADC_CONFIG        (0x04u)
-#define AD5593R_REG_DAC_CONFIG        (0x05u)
-#define AD5593R_REG_GPIO_WCONF        (0x08u)
-#define AD5593R_REG_GPIO_WDATA        (0x09u)
-#define AD5593R_REG_GPIO_RCONF        (0x0Au)
-#define AD5593R_REG_PD_REF_CTRL       (0x0Bu)
-#define AD5593R_REG_OPEN_DRAIN        (0x0Cu)
-#define AD5593R_REG_TRISTATE          (0x0Du)
-#define AD5593R_REG_LDAC_MODE         (0x07u)
-#define AD5593R_REG_SW_RESET          (0x0Fu)
+#define AD5593R_REG_ADC_SEQ                0x02u
+#define AD5593R_REG_GEN_CTRL               0x03u
+#define AD5593R_REG_ADC_CONFIG             0x04u
+#define AD5593R_REG_DAC_CONFIG             0x05u
+#define AD5593R_REG_PULLDWN_CONFIG         0x06u
+#define AD5593R_REG_LDAC_MODE              0x07u
+#define AD5593R_REG_GPIO_CONFIG            0x08u
+#define AD5593R_REG_GPIO_OUTPUT            0x09u
+#define AD5593R_REG_GPIO_INPUT             0x0Au
+#define AD5593R_REG_PD_REF_CTRL            0x0Bu
+#define AD5593R_REG_GPIO_OPENDRAIN_CONFIG  0x0Cu
+#define AD5593R_REG_IO_TS_CONFIG           0x0Du
+#define AD5593R_REG_SW_RESET               0x0Fu
+
+#define AD5593R_REG_DAC_WR_BASE            0x10u   /* DAC_WR_0 = 0x10 */
 
 /* ========= GEN_CTRL 與相關 bit（請依 datasheet 確認 bit 位置） =========
  * 下列巨集為常見版本示意：設定 DAC 範圍為 2×VREF（= 0~5V）
@@ -92,17 +97,10 @@ typedef struct {
 /* 建立兩顆裝置的物件（不觸發 I2C） */
 void AD5593R_Attach(I2C_HandleTypeDef *hi2c, ad5593r_t *dev0, ad5593r_t *dev1);
 
-/* 初始化：將 IO0~IO7 全部設為 DAC、DAC 範圍=0~5V、LDAC=即時、預設 2.5V */
-HAL_StatusTypeDef AD5593R_Init_AllDAC(ad5593r_t *dev);
 
 /* 設定單一通道（0..7）的 DAC raw 12-bit 值，立即更新輸出 */
-HAL_StatusTypeDef AD5593R_DAC_SetRaw(ad5593r_t *dev, uint8_t channel, uint16_t code12);
+HAL_StatusTypeDef AD5593R_Set_DAC_Raw(ad5593r_t *dev, uint8_t channel, uint16_t code12);
 
-/* 設定單一通道（0..7）的 DAC 電壓（0~5V），立即更新輸出 */
-HAL_StatusTypeDef AD5593R_DAC_SetVolt(ad5593r_t *dev, uint8_t channel, float volts);
-
-/* 批次把 8 路都寫成同一個電壓（例如 2.5V 上電預設） */
-HAL_StatusTypeDef AD5593R_DAC_SetAllVolt(ad5593r_t *dev, float volts);
 
 /* 軟體重置（可選）：寫 0x0DAC 到 SW_RESET */
 HAL_StatusTypeDef AD5593R_SoftwareReset(ad5593r_t *dev);
@@ -118,10 +116,12 @@ HAL_StatusTypeDef AD5593R_ReadCfg16(ad5593r_t *dev, uint8_t reg4, uint16_t *out)
  * out_code12 = 12-bit 碼值（0..4095）
  * out_chan_rb（可為 NULL）= 回讀封包中的通道代碼（理論上會等於 channel）
  */
-HAL_StatusTypeDef AD5593R_ReadDacInput(ad5593r_t *dev, uint8_t channel,
+HAL_StatusTypeDef AD5593R_Read_DAC_Raw(ad5593r_t *dev, uint8_t channel,
                                        uint16_t *out_code12, uint8_t *out_chan_rb);
 
-extern void App_Init_AD5593R(void);
+extern void AD5593R_Init(void);
+HAL_StatusTypeDef AD5593R_ReadAllToMap(ad5593r_t *dev, DAC_MAP *map);
+HAL_StatusTypeDef App_AD5593R_UpdateMap(void);
 
 #ifdef __cplusplus
 }
