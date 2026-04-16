@@ -1416,6 +1416,7 @@ void ExecuteCmdUpperPage2F(uint16_t Address)
 extern ad5593r_t d0, d1;
 extern HAL_StatusTypeDef mp5491_set_current(uint8_t channel_id, float target_current_mA,  uint8_t slew_rate_code,uint8_t bank);
 extern HAL_StatusTypeDef mp5491_read_current(uint8_t channel_id, uint16_t *read_back_buf);
+extern HAL_StatusTypeDef mp5491_write_all_registers_to_device(uint8_t bank);
 void I2C_CommsState(void)
 {
 	uint8_t temp;
@@ -1700,13 +1701,15 @@ void I2C_CommsState(void)
 		if(SW_Flag.LDD_Act)
 		{
 			SW_Flag.LDD_Act = 0;
-			for(uint8_t i=0 ; i<4 ; i++)
-			{
-				Current_tmp = (float)Temp.LDD_Current_Code[i] * 0.25f;
-				if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
-				mp5491_set_current(i+1, Current_tmp, 0x00, 0);
-				mp5491_read_current(i+1, &Temp.LDD_Current_Code_Rb[i]);
-			}
+			mp5491_write_all_registers_to_device(0);
+			mp5491_read_all_registers_to_map(0);
+//			for(uint8_t i=0 ; i<4 ; i++)
+//			{
+//				Current_tmp = (float)Temp.LDD_Current_Code[i] * 0.25f;
+//				if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
+//				mp5491_set_current(i+1, Current_tmp, 0x00, 0);
+//				mp5491_read_current(i+1, &Temp.LDD_Current_Code_Rb[i]);
+//			}
 		}
 	}
 

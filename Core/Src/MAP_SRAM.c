@@ -34,6 +34,7 @@ MACOM_TIA_MAP		MACOM_TIA[2]		__attribute__((section(".TIA_MEMORY")));
 PMIC_MAP			PMIC				__attribute__((section(".MAX77812_MEMORY")));
 DAC_MAP				DAC[2]				__attribute__((section(".DAC_MEMORY")));
 TEMP_MAP			Temp				__attribute__((section(".Temp_MEMORY")));
+LDD_MAP				LDD					__attribute__((section(".LDD_MEMORY")));
 
 uint8_t Read_Temp[2][128];
 

@@ -205,7 +205,7 @@ SECTIONS
 	KEEP (*(.FLASH_RXP0ST))					/* page 0xE5	, RX_POST_DEFAULTS				, 0x081E9C00	, 128	, MAP_FLASH.c		*/		
 	KEEP (*(.FLASH_TXEQ))					/* page 0xE0	, TX_EQ_DEFAULTS				, 0x081E9C80	, 128	, MAP_FLASH.c		*/	
 	KEEP (*(.FLASH_TEMP))					/* page 0xB0-B1 , VGA_LUT_DEFAULT[2]			, 0x081E9D00	, 128x2	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_TEMP2))					/* page 0xB0-B1 , VGA_LUT_DEFAULT[2]			, 0x081E9D00	, 128x2	, MAP_FLASH.c		*/
+	KEEP (*(.FLASH_LDD))					/* page 0xB0-B1 , VGA_LUT_DEFAULT[2]			, 0x081E9D00	, 128x2	, MAP_FLASH.c		*/
 	KEEP (*(.FLASH_DAC))					/* page 0xB2-B3 , LDD_DEFAULT[2]				, 0x081E9E00	, 128x2	, MAP_FLASH.c		*/
 	KEEP (*(.FLASH_TIA))					/* page 0xB4-B5 , TIA_DEFAULT[2]				, 0x081E9F00	, 128x2	, MAP_FLASH.c		*/
 	KEEP (*(.FLASH_PASSWORD))				/* page 0xF4 	, PASSWORD_PAGE_FACTORY_SETTING	, 0x081EA000	, 128	, MAP_FLASH.c		*/	
@@ -280,7 +280,7 @@ SECTIONS
 	
 	/********************************MSA MEMORY MAP END*************************************/ 
 	/********************************FACTORY MEMORY MAP START*******************************/
-	KEEP (*(.IDAC_MEMORY))			/*128*2 Byte			ADDRESS : 0x20080800*/
+	KEEP (*(.LDD_MEMORY))			/*128*2 Byte			ADDRESS : 0x20080800*/
 	KEEP (*(.DAC_MEMORY))			/*256 Byte 				ADDRESS : 0x20080900*/
 	KEEP (*(.LDD_VGA_MEMORY))		/*256 Byte 				ADDRESS : 0x20080A00*/
 	KEEP (*(.TIA_MEMORY))			/*256 Byte 				ADDRESS : 0x20080B00*/

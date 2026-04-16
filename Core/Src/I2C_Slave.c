@@ -361,6 +361,10 @@ uint8_t ReadTables(uint8_t TableSelectByte)
 	{
 		TableAddr = (uint8_t*)&DAC[TableSelectByte - DAC_Page];
 	}
+	else if(TableSelectByte == LDD_Page)	//page 0xB3
+	{
+		TableAddr = (uint8_t*)&LDD;
+	}
 	else if((TableSelectByte == TIA_Page) || (TableSelectByte == (TIA_Page + 1)))	//page 0xB4/B5
 	{
 		if(TablePwd)    //Password Protected
@@ -943,6 +947,21 @@ void Write_To_Memory(void)
 					SW_Flag.AD5593R_2_Act = 1;
 				else
 					SW_Flag.AD5593R_1_Act = 1;
+			}
+			else if(LOWER_MEMORY.PAGE == LDD_Page)	//Page B3h - LDD(MP5491)
+			{
+				dataEnd = ucAddr + ucCount;
+				if(dataEnd > 256)
+					dataEnd = 256;
+				dataSize = dataEnd - ucAddr;
+
+				memcpy((uint8_t*)&LDD + (ucAddr & 0x7F), &i2c_rx_buffer[0], ucCount);
+				WriteFlash = COMMON_FLASH;
+				DestAddr = (uint32_t)LDD_DEFAULT;
+				SourceAddr = (uint8_t*)&LDD;
+
+				SW_Flag.LDD_Act = 1;
+
 			}
 			else if((LOWER_MEMORY.PAGE == TIA_Page) || (LOWER_MEMORY.PAGE == TIA_Page + 1)) //Table - TIA
 			{

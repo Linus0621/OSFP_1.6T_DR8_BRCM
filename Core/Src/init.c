@@ -117,6 +117,7 @@ void configure_memory_map(void)
 	memcpy((uint8_t*)&PMIC, (uint8_t*)PMIC_MAX77812_DEFAULT, sizeof(PMIC_MAX77812_DEFAULT));
 	memcpy((uint8_t*)&Temp, (uint8_t*)TEMP_DEFAULT, sizeof(Temp));
 	memcpy((uint8_t*)&DAC, (uint8_t*)DAC_DEFAULT, sizeof(DAC_DEFAULT));
+	memcpy((uint8_t*)&LDD, (uint8_t*)LDD_DEFAULT, sizeof(LDD_DEFAULT));
 
 	//Read Page E0 and copy into SRAM for CTLE
 //	memcpy((uint8_t*)&TxEq_Page, TX_EQ_DEFAULTS, 128);

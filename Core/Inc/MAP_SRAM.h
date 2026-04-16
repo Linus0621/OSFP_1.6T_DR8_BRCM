@@ -1071,6 +1071,28 @@ typedef struct
 	MAX77812_MAP MAX77812[2];
 }PMIC_MAP;
 
+typedef struct //page_0xB3 define
+{											//Byte		Device Addr						Description
+	uint8_t		CTL0;						//0x80 		=> Register address : 0x00
+	uint8_t		CTL1;						//0x81 		=> Register address : 0x01
+	uint8_t		CTL2;						//0x82 		=> Register address : 0x03
+	uint8_t		RSVD_0x83;
+	uint16_t	LDD_Current_Code[4];		//0x84-0x8B => Register address : 0x07-0x0E
+	uint8_t		GPO_CONFIG;					//0x8C 		=> Register address : 0x19
+	uint8_t		GPO_PULL_UP;				//0x8D 		=> Register address : 0x1A
+	uint8_t		PROTECT;					//0x8E 		=> Register address : 0x29
+	uint8_t		CTL3;						//0x8F 		=> Register address : 0x2D
+	uint8_t		STATUS1;					//0x90 		=> Register address : 0x2E
+	uint8_t		STATUS2;					//0x91 		=> Register address : 0x2F
+	uint8_t		STATUS3;					//0x92 		=> Register address : 0x30
+	uint8_t		STATUS4;					//0x93 		=> Register address : 0x31
+	uint8_t		INT;						//0x94 		=> Register address : 0x32
+	uint8_t		MASK;						//0x95 		=> Register address : 0x34
+	uint8_t		IADJ;						//0x96 		=> Register address : 0x36
+
+	uint8_t		RESERVED_0x97_0xFF[105];	//0x97-0xFF
+}LDD_MAP;
+
 typedef struct //page_0xB4 define
 {										//Byte		Device Addr		Description
 	uint16_t	ADC_SEQ;				//0x80-81 	0x02 			B0: ADC0, B1: ADC1, B2: ADC2, B3: ADC3, B4: ADC4, B5: ADC5, B6: ADC6, B7: ADC7, B8: TEMP, B9: REP, B10-B15: RSVD
@@ -1240,8 +1262,8 @@ typedef struct
 #endif
 
 #define PMIC_Page			0xB0
-#define DAC_Page			0xB1
-#define LDD_Page			0xB2 //2 pages
+#define DAC_Page			0xB1 //2 pages
+#define LDD_Page			0xB3
 #define TIA_Page			0xB4 //2 pages
 /*************************** BRCM DSP Start *******************************/
 #define DSP_FEC_1_Page		0xB6
@@ -1344,6 +1366,7 @@ extern uint8_t 				Read_Temp[2][128];
 extern TEMP_MAP				Temp;
 extern PMIC_MAP				PMIC;
 extern DAC_MAP				DAC[2];
+extern LDD_MAP				LDD;
 
 
 #endif /* INC_MAP_SRAM_H_ */
