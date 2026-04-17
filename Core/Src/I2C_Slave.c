@@ -785,7 +785,7 @@ void Write_To_Memory(void)
 				{
 					PAGE14_MEMORY.DiagnosticsSelector = UPPER_MEMORY[0];
 					memset((uint8_t*)PAGE14_MEMORY.ErrInformationRegisters, 0x00, 64);
-//					UpdatePRBSInformation();	// [Linus] DSP相關，先mark
+//					UpdatePRBSInformation();	// [Linus] DSP相關，後續再加
 				}
 			}
 			#endif
@@ -2155,7 +2155,6 @@ static void I2C_S_stop_complete(struct __I2C_HandleTypeDef *hi2c)
 
 static HAL_StatusTypeDef I2C_Slave_ISR_OPT(struct __I2C_HandleTypeDef *hi2c, uint32_t ITFlags, uint32_t ITSources)
 {
-	// [Linus] I2C相關，根據實際應用修改，後續再加
 	uint32_t tmpITFlags = ITFlags;
 	uint8_t flag1, flag2;
 	/* Process locked */
@@ -2215,7 +2214,6 @@ static HAL_StatusTypeDef I2C_Slave_ISR_OPT(struct __I2C_HandleTypeDef *hi2c, uin
 
 void I2C_slave_init(void)
 {
-	// [Linus] I2C相關，根據實際應用修改，後續再加
 	struct __I2C_HandleTypeDef *hi2c_tmp = &hi2c1;
 
 	HAL_I2C_RegisterCallback(hi2c_tmp, HAL_I2C_LISTEN_COMPLETE_CB_ID	,I2C_S_stop_complete);

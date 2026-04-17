@@ -178,52 +178,57 @@ SECTIONS
 
    .TABLE 0x081E8000 :
   {
-  	/*MSA MAP default 2K*/ 
-	KEEP (*(.FLASH_PAGE00_default))			/* page 0x00 ,define in QSP_DD.h	, 0x081E8000 - 128 B ,				*/		
-	KEEP (*(.FLASH_PAGE01_default))			/* page 0x01 ,define in QSP_DD.h	, 0x081E8080 - 128 B ,				*/	
-	KEEP (*(.FLASH_PAGE02_default))			/* page 0x02 ,define in QSP_DD.h	, 0x081E8100 - 128 B ,				*/
-	KEEP (*(.FLASH_PAGE03_default))			/* page 0x03 ,define in QSP_DD.h	, 0x081E8180 - 128 B ,				*/
-	KEEP (*(.FLASH_PAGE15_default))			/* page 0x15						, 0x081E8200 - 128 B ,				*/	
-	KEEP (*(.FLASH_PAGE28_VDM_THRESHOLD))	/* page 0x28 ,define in QSP_DD.h	, 0x081E8280 - 128 B ,				*/
-	KEEP (*(.FLASH_PAGE29_VDM_THRESHOLD))	/* page 0x29 ,define in QSP_DD.h	, 0x081E8300 - 128 B ,				*/
-	KEEP (*(.FLASH_PAGE2A_VDM_THRESHOLD))	/* page 0x2A ,define in QSP_DD.h	, 0x081E8380 - 128 B ,				*/	
-	KEEP (*(.FLASH_PAGE2B_VDM_THRESHOLD))	/* page 0x2B ,define in QSP_DD.h	, 0x081E8400 - 128 B ,				*/	
- 	KEEP (*(.FLASH_PAGE13))					/* page 0x13						, 0x081E8480 - 128 B ,				*/ 	
+  	/*MSA MAP default 2K*/ 					/* Page		Addr			Size	*/
+	KEEP (*(.FLASH_PAGE00_default))			/* 00h		0x81E8000		128		*/		
+	KEEP (*(.FLASH_PAGE01_default))			/* 01h	 	0x81E8080		128		*/	
+	KEEP (*(.FLASH_PAGE02_default))			/* 02h		0x81E8100		128		*/
+	KEEP (*(.FLASH_PAGE03_default))			/* 03h		0x81E8180		128		*/
+ 	KEEP (*(.FLASH_PAGE13))					/* 13h		0x81E8200		128		*/ 	
+	KEEP (*(.FLASH_PAGE15_default))			/* 15h		0x81E8280		128		*/	
+	KEEP (*(.FLASH_PAGE28_VDM_THRESHOLD))	/* 28h		0x81E8300		128		*/
+	KEEP (*(.FLASH_PAGE29_VDM_THRESHOLD))	/* 29h		0x81E8380		128		*/
+	KEEP (*(.FLASH_PAGE2A_VDM_THRESHOLD))	/* 2Ah		0x81E8400		128		*/	
+	KEEP (*(.FLASH_PAGE2B_VDM_THRESHOLD))	/* 2Bh		0x81E8480		128		*/	
+
 	
  	/*Factory MAP default*/
-  	. = 0x1000;
-  	KEEP (*(.FLASH_BIAS))					/* page 0xC0-C7	, BIAS[8]						, 0x081E9000	, 128x8	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_MOD))					/* page 0xC8-CF , MOD[8]						, 0x081E9400	, 128x8 , MAP_FLASH.c		*/
-  	KEEP (*(.FLASH_CALIB_GB))				/* page 0xE4 	, CALIBRATIN_GLOBAL_DEFAULTS	, 0x081E9800 	, 128 	, MAP_FLASH.c		*/	
-	KEEP (*(.FLASH_CALIB_CH))				/* page 0xE6 	, CALIBRATIN_CHANNEL_DEFAULTS	, 0x081E9880	, 128	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_CALIB_TXP))				/* page 0xE7 	, CALIBRATIN_TXP_DEFAULTS		, 0x081E9900	, 128	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_INNER_INFO_BACKUP))		/* page 0xFA 	, FLASH_INNER_INFO_DEFAULT		, 0x081E9980	, 128	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_SRAM_PAGE))				/* page 0xE8	, SRAM_PAGE_DEFAULTS			, 0x081E9A00	, 128	, MAP_FLASH.c		*/		
-	KEEP (*(.FLASH_IDENTIFY))				/* page 0xF0	, IDENTIFY_DEFAULTS				, 0x081E9A80	, 128	, MAP_FLASH.c		*/		
-	KEEP (*(.FLASH_RXPRE))					/* page 0xE1	, RX_PRE_DEFAULTS				, 0x081E9B00	, 128	, MAP_FLASH.c		*/		
-	KEEP (*(.FLASH_RXAMP))					/* page 0xE3	, RX_AMP_DEFAULTS				, 0x081E9B80	, 128	, MAP_FLASH.c		*/		
-	KEEP (*(.FLASH_RXP0ST))					/* page 0xE5	, RX_POST_DEFAULTS				, 0x081E9C00	, 128	, MAP_FLASH.c		*/		
-	KEEP (*(.FLASH_TXEQ))					/* page 0xE0	, TX_EQ_DEFAULTS				, 0x081E9C80	, 128	, MAP_FLASH.c		*/	
-	KEEP (*(.FLASH_TEMP))					/* page 0xB0-B1 , VGA_LUT_DEFAULT[2]			, 0x081E9D00	, 128x2	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_LDD))					/* page 0xB0-B1 , VGA_LUT_DEFAULT[2]			, 0x081E9D00	, 128x2	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_DAC))					/* page 0xB2-B3 , LDD_DEFAULT[2]				, 0x081E9E00	, 128x2	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_TIA))					/* page 0xB4-B5 , TIA_DEFAULT[2]				, 0x081E9F00	, 128x2	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_PASSWORD))				/* page 0xF4 	, PASSWORD_PAGE_FACTORY_SETTING	, 0x081EA000	, 128	, MAP_FLASH.c		*/	
-	KEEP (*(.FLASH_DSP_Global))				/* page 0xB8 	, DSP_GLOBAL_DEFAULTS			, 0x081EA080	, 128	, DSP_BRCM_MAP.c	*/
-	KEEP (*(.FLASH_DSP_HOST_PRBS))			/* page 0xBA 	, DSP_HOST_PRBS_DEFAULTS		, 0x081EA100	, 128	, DSP_BRCM_MAP.c	*/
-	KEEP (*(.FLASH_DSP_LINE_PRBS))			/* page 0xBB 	, DSP_LINE_PRBS_DEFAULTS		, 0x081EA180	, 128	, DSP_BRCM_MAP.c	*/
-	KEEP (*(.FLASH_PMIC_MAX77812))			/* page 0xB0	, PMIC_DEFAULT					, 0x081EA200	, 128	, MAX77812.c	*/
-	KEEP (*(.FLASH_DSP_HOST_LANE_CONFIG))	/* page 0xD0-D7 , DSP_HOST_TRX_DEFAULTS[8]		, 0x081EA280	, 128x8 , DSP_BRCM_MAP.c	*/
-	KEEP (*(.FLASH_DSP_LINE_LANE_CONFIG))	/* page 0xD8-DF , DSP_LINE_TRX_DEFAULTS[8]		, 0x081EA680	, 128x8 , DSP_BRCM_MAP.c	*/	
-	KEEP (*(.FLASH_DSP_LTX_MAIN_LUT))		/* page 0xE9	, DSP_LTX_MAIN_LUT_DEFAULTS[8]	, 0x081EAA80	, 128x8	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_DSP_LTX_PRE_LUT))		/* page 0xEA	, DSP_LTX_PRE_LUT_DEFAULTS[8]	, 0x081EAE80	, 128x8	, MAP_FLASH.c		*/
-	KEEP (*(.FLASH_DSP_LTX_POST_LUT))		/* page 0xEB	, DSP_LTX_POST_LUT_DEFAULTS[8]	, 0x081EB280	, 128x8	, MAP_FLASH.c		*/
+  	. = 0x1000;								/* Page		Addr			Size	*/
+	KEEP (*(.FLASH_PMIC_MAX77812))			/* B0h		0x81E9000		128		*/
+	KEEP (*(.FLASH_DAC))					/* B1h-B2h	0x81E9080		128x2	*/
+	KEEP (*(.FLASH_LDD))					/* B3h		0x81E9180		128		*/
+	KEEP (*(.FLASH_TIA))					/* B4h-B5h	0x81E9200		128x2	*/
+	KEEP (*(.FLASH_DSP_Global))				/* B8h		0x81EA300		128		*/
+	KEEP (*(.FLASH_DSP_HOST_PRBS))			/* B9h		0x81EA380		128		*/
+	KEEP (*(.FLASH_DSP_LINE_PRBS))			/* BAh		0x81EA400		128		*/
 	
+  	KEEP (*(.FLASH_BIAS))					/* C0h-C7h	0x81E9480		128x8	*/
+	KEEP (*(.FLASH_MOD))					/* C8h-CFh	0x81E9880		128x8	*/
+
+	KEEP (*(.FLASH_DSP_HOST_LANE_CONFIG))	/* D0h-D7h	0x81E9C80		128x8	*/
+	KEEP (*(.FLASH_DSP_LINE_LANE_CONFIG))	/* D8h-DFh	0x81EA080		128x8	*/	
+	
+	KEEP (*(.FLASH_TXEQ))					/* E0h		0x81EA480		128		*/	
+	KEEP (*(.FLASH_RXPRE))					/* E1h		0x81EA500		128		*/	
+	KEEP (*(.FLASH_RXAMP))					/* E3h		0x81EA580		128		*/	
+  	KEEP (*(.FLASH_CALIB_GB))				/* E4h		0x81EA600		128		*/	
+	KEEP (*(.FLASH_RXP0ST))					/* E5h		0x81EA680		128		*/	
+	KEEP (*(.FLASH_CALIB_CH))				/* E6h		0x81EA700		128		*/
+	KEEP (*(.FLASH_CALIB_TXP))				/* E7h		0x81EA780		128		*/
+	KEEP (*(.FLASH_SRAM_PAGE))				/* E8h		0x81EA800		128		*/	
+	KEEP (*(.FLASH_DSP_LTX_MAIN_LUT))		/* E9h		0x81EA880		128x8	*/
+	KEEP (*(.FLASH_DSP_LTX_PRE_LUT))		/* EAh		0x81EAC80		128x8	*/
+	KEEP (*(.FLASH_DSP_LTX_POST_LUT))		/* EBh		0x81EB080		128x8	*/
+	KEEP (*(.FLASH_TEMP))					/* ECh		0x81EB480		128		*/
+	
+	KEEP (*(.FLASH_IDENTIFY))				/* F0h		0x81EB500		128		*/	
+	KEEP (*(.FLASH_PASSWORD))				/* F4h		0x81EB580		128		*/	
+	KEEP (*(.FLASH_INNER_INFO_BACKUP))		/* FAh		0x81EB600		128		*/
+
 	/*4K for GAIN LUT*/
 	. = 0x4000;
-	KEEP (*(.FLASH_LDD_GAIN1_LUT))			/* page 0xB0 ,define in Flash_map.h	, 0x81EF000 - 128x8 , 8 lane LUT	*/
-	KEEP (*(.FLASH_LDD_GAIN2_LUT))			/* page 0xB1 ,define in Flash_map.h	, 0x81EF400 - 128x8 , 8 lane LUT	*/	
-  	KEEP (*(.FLASH_LDD_TXEQ_LUT))			/* page 0xBD ,define in Flash_map.h	, 0x81EF800 - 128x8 , 8 lane LUT	*/
+	KEEP (*(.FLASH_LDD_GAIN1_LUT))			/* */
+	KEEP (*(.FLASH_LDD_GAIN2_LUT))			/* */	
+  	KEEP (*(.FLASH_LDD_TXEQ_LUT))			/* */
 
 	
 	/*2 x 2K for user data backup*/

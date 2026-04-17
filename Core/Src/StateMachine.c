@@ -111,7 +111,7 @@ void monitor_LowPowerMode_init(void)
 	SW_Flag.Init_Threshould = (CALIB_GB.InitMode_PIN_Threshould >= 0x00001FFF)?CALIB_GB.InitMode_PIN_Threshould:0x00001FFF;
 	
 	//CMIS4.0_190514, Get the Input Voltage Level from Initmode Pin
-//	LowPowerMode = HAL_GPIO_ReadPin(LPWn_GPIO_Port, LPWn_Pin);	// [Linus] IO相關，後續再加
+	LowPowerMode = HAL_GPIO_ReadPin(M_LPWn_GPIO_Port, M_LPWn_Pin);
 	//CMIS4.0_190514, Get the Input Voltage Level from Initmode Pin
 	LowPowerMode = (LowPowerMode > 0x00)?0x00:0x01;
 	SW_Flag.pre_Init_PIN = (LowPowerMode) ? SW_Flag.Init_Threshould : 0;	
@@ -420,8 +420,7 @@ static void monitor_LowPowerMode(void)
 	{
 		//check LPMode[pin]
 		CALIB_GB.InitMode_PIN = CALIB_GB.InitMode_PIN << 1;
-		// [Linus] IO相關，根據實際控制修改，後續再加
-//		CALIB_GB.InitMode_PIN |= (HAL_GPIO_ReadPin(LPWn_GPIO_Port, LPWn_Pin) )?0x00:0x01;	//increase bit counter
+		CALIB_GB.InitMode_PIN |= (HAL_GPIO_ReadPin(M_LPWn_GPIO_Port, M_LPWn_Pin) )?0x00:0x01;	//increase bit counter
 			
 		//If Lp_Buffer is too small , set default value
 		SW_Flag.Init_Threshould = (CALIB_GB.InitMode_PIN_Threshould >= 0x00001FFF)?CALIB_GB.InitMode_PIN_Threshould:0x00001FFF;

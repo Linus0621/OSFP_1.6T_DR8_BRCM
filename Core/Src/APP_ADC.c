@@ -346,7 +346,7 @@ static void VrefInit(void)
 
 void VccInit(void)
 {
-//	VrefInit();
+	VrefInit();
 
 	uint32_t ADC_Value_BUF = 0;
 	uint16_t ADC_CAL_timeout = 100;
@@ -386,8 +386,6 @@ void VccInit(void)
 	}
 
 	MCU_Vcc = 0;
-
-
 
 }
 

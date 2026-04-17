@@ -306,7 +306,7 @@ void Check_VDM_Mask(uint8_t LatchValue, uint16_t setBit, uint8_t maskValue)
 	}
 }
 
-// [Linus] DSP�����A����A�[
+// [Linus] DSP相關，後續再加
 //void VDM_monitor_SNR_LTP(DSP_SIDE side)
 //{
 //	/*
@@ -441,7 +441,7 @@ void VDM_FLAG_CLEAN(void)
 
 void VDM_Update(uint8_t update_count)
 {	
-// [Linus] DSP�����A����A�[
+// [Linus] DSP相關，後續再加
 //	uint8_t Latch_Request, channel;
 //
 //

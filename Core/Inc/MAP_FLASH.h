@@ -30,7 +30,7 @@ extern const uint8_t FLASH_INNER_INFO_DEFAULT[128];	//v00.13 add
 
 extern const uint8_t PASSWORD_PAGE_FACTORY_SETTING[128];
 
-extern const uint8_t LDD_DEFAULT[2][128];
+extern const uint8_t LDD_DEFAULT[128];
 extern const uint8_t TIA_DEFAULT[2][128];
 extern const uint8_t TXEQ_LUT_DEFAULT[8][128];
 

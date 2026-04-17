@@ -23,9 +23,6 @@
 
 /* USER CODE BEGIN 0 */
 #include "tim.h"
-//#include "spi.h"	// [Linus] SPI相關，目前沒有，後續再加
-//#include "PMIC_Control.h"	// [Linus] PMIC相關，後續再加
-//#include "CMD_DSP.h"	// [Linus] DSP相關，後續再加
 #include "PMIC_MAX77812.h"
 #include "DAC_AD5593R.h"
 
@@ -257,13 +254,6 @@ void MX_GPIO_Init(void)	// [DONE]
 
 /* USER CODE BEGIN 2 */
 extern I2C_HandleTypeDef hi2c2;
-extern HAL_StatusTypeDef mp5491_set_current(uint8_t channel_id, float target_current_mA,  uint8_t slew_rate_code,uint8_t bank);
-extern HAL_StatusTypeDef mp5491_read_current(uint8_t channel_id, uint16_t *read_back_buf);
-extern HAL_StatusTypeDef mp5491_set_channel_enable(uint8_t channel_id, uint8_t enable, uint8_t bank);
-extern HAL_StatusTypeDef mp5491_i2c_read(uint8_t reg_addr, uint8_t *data_8bit, uint8_t u8Bank);
-extern HAL_StatusTypeDef mp5491_i2c_write(uint8_t reg_addr, uint8_t data_8bit,uint8_t u8Bank);
-extern HAL_StatusTypeDef mp5491_read_all_registers_to_map(uint8_t bank);
-extern HAL_StatusTypeDef mp5491_write_all_registers_to_device(uint8_t bank);
 void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順序OK
 {
 	max77812_t pwr;
@@ -398,32 +388,6 @@ void power_sequence(void)	// [DONE] 2025.11.20 EE確認Power Sequence上電順�
 	PowerPinRefresh();
 
 	delay_ms(80);	//2025.12.16 實測要有80ms的延遲，後續電流才會輸出
-//	mp5491_i2c_write(0x00, 0x80, 0);
-//	mp5491_i2c_read(0x00, &rb_data_temp, 0);
-//
-//	Current_tmp = (float)Temp.LDD_Current_Code[0] * 0.25f;
-//	if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
-//	mp5491_set_current(1, Current_tmp, 0x00, 0);
-//	mp5491_read_current(1, &Temp.LDD_Current_Code_Rb[0]);
-//	mp5491_set_channel_enable(1, 1, 0);
-//
-//	Current_tmp = (float)Temp.LDD_Current_Code[1] * 0.25f;
-//	if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
-//	mp5491_set_current(2, Current_tmp, 0x00, 0);
-//	mp5491_read_current(2, &Temp.LDD_Current_Code_Rb[1]);
-//	mp5491_set_channel_enable(2, 1, 0);
-//
-//	Current_tmp = (float)Temp.LDD_Current_Code[2] * 0.25f;
-//	if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
-//	mp5491_set_current(3, Current_tmp, 0x00, 0);
-//	mp5491_read_current(3, &Temp.LDD_Current_Code_Rb[2]);
-//	mp5491_set_channel_enable(3, 1, 0);
-//
-//	Current_tmp = (float)Temp.LDD_Current_Code[3] * 0.25f;
-//	if(Current_tmp > 250.0f)	Current_tmp = 250.0f;
-//	mp5491_set_current(4, Current_tmp, 0x00, 0);
-//	mp5491_read_current(4, &Temp.LDD_Current_Code_Rb[3]);
-//	mp5491_set_channel_enable(4, 1, 0);
 
 	mp5491_write_all_registers_to_device(0);
 	mp5491_read_all_registers_to_map(0);
