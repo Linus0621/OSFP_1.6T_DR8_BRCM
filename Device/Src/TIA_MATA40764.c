@@ -56,6 +56,29 @@ static void TIA_CH_INIT(uint8_t channel)	//[DONE]
 	MACOM_I2C_M_RW(TIA_Slave, TIA_BIAS_AVERAGED_UP_DN			, MACOM_TIA[die].SET_CHANNEL[channel].BIAS_AVERAGED_UP_DN	, 0x01	);
 
 	MACOM_I2C_M_RW(TIA_Slave, TIA_FILTER_LOCK_FREEZE			, MACOM_TIA[die].SET_CHANNEL[channel].FILTER_LOCK_FREEZE	, 0x32	);
+
+	/* From FAE suggest
+		//===================================================================================================
+		// TIA -- Signal path -- All channels
+		//===================================================================================================
+		1F 19 18 7F		//Do not squelch on an LOS Event.  page.2Nh.19[7]=0b is only change
+		1F 18 0F		//Increase dynamic range of DCD loop for VGA0 and VGA2
+		1F 01 2D		//set tia regulator to 2.57V, and vga regulator to 2.77V
+		1F 02 04		//set target output swing to 80%.
+		1F F8 34		//set sequence to #4
+		1F 00 C0		//set PRE1 to 48d
+		1F 05 38		//set PRE2 to 56d
+		1F 08 53		//set agc dac master current to 3d
+	 * */
+	MACOM_I2C_M_RW(TIA_Slave, TIA_LOS_THRESH_HYST, 0x18, 0x7F);		//Do not squelch on an LOS Event.  page.2Nh.19[7]=0b is only change
+	MACOM_I2C_M_RW(TIA_Slave, 0x18, 0x0F, 0xFF);					//Increase dynamic range of DCD loop for VGA0 and VGA2
+	MACOM_I2C_M_RW(TIA_Slave, 0x01, 0x2D, 0xFF);					//set tia regulator to 2.57V, and vga regulator to 2.77V
+	MACOM_I2C_M_RW(TIA_Slave, TIA_REFERENCE_SWING, 0x04, 0xFF);		//set target output swing to 80%.
+	MACOM_I2C_M_RW(TIA_Slave, TIA_FILTER_LOCK_FREEZE, 0x34, 0xFF);	//set sequence to #4
+	MACOM_I2C_M_RW(TIA_Slave, TIA_OUTPUT_EQUALIZER, 0xC0, 0xFF);	//set PRE1 to 48d
+	MACOM_I2C_M_RW(TIA_Slave, TIA_HIGH_FREQ_EQ, 0x38, 0xFF);		//set PRE2 to 56d
+	MACOM_I2C_M_RW(TIA_Slave, 0x08, 0x53, 0xFF);					//set agc dac master current to 3d
+
 }
 
 void TIA_Initial(uint8_t die)	//[DONE]
@@ -92,6 +115,8 @@ void TIA_INIT(void)	//[DONE]
 	for(uint8_t channel = 0; channel < 4; channel++)
 		TIA_CH_INIT(channel);
 
+	TIA_read_All(0);
+
 	/////////////////////////////CH5 ~ CH8////////////////////////////////
 	//Page 00h Read
 	LDD_TIA_I2C_M_W(TIA2_Slave, TIA_PAGE_SEL	, TIA_PAGE_00);
@@ -105,6 +130,8 @@ void TIA_INIT(void)	//[DONE]
 	for(uint8_t channel = 4; channel < 8; channel++)
 		TIA_CH_INIT(channel);
 	
+	TIA_read_All(1);
+
 }
 
 void TIA_RSSI_switch_channel(uint8_t die, uint8_t ADC_CH_switch)	//[DONE]

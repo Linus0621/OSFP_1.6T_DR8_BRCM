@@ -8,7 +8,7 @@
 #ifndef INC_OPTIONFUNCTION_H_
 #define INC_OPTIONFUNCTION_H_
 
-#define PCBA_Test_USE 1
+#define PCBA_Test_USE 0
 
 //Version
 #define CMIS4_1					1	//CMIS 4.1 Function Implement,0:CMIS4_0;

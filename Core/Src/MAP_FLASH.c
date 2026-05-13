@@ -1295,7 +1295,7 @@ const uint8_t TIA_DEFAULT[2][128] __attribute__((section(".FLASH_TIA"))) =	//pag
 {
 	{//TIA1
 		//Global Page
-		0x6C,//uint8_t	CHIPID;				//Address 0x80 => Register address : 00h / 0x00
+		0x00,//uint8_t	CHIPID;				//Address 0x80 => Register address : 00h / 0x00
 		0x00,//uint8_t	REVID;				//Address 0x81 => Register address : 00h / 0x01
 		0x00,//uint8_t	RESET; 				//Address 0x82 => Register address : 00h / 0x02
 		0x00,//uint8_t	PIN_MODE;			//Address 0x83 => Register address : 00h / 0x03
@@ -1434,7 +1434,7 @@ const uint8_t TIA_DEFAULT[2][128] __attribute__((section(".FLASH_TIA"))) =	//pag
 	},
 	{//TIA2
 			//Global Page
-			0x6C,//uint8_t	CHIPID;				//Address 0x80 => Register address : 00h / 0x00
+			0x00,//uint8_t	CHIPID;				//Address 0x80 => Register address : 00h / 0x00
 			0x00,//uint8_t	REVID;				//Address 0x81 => Register address : 00h / 0x01
 			0x00,//uint8_t	RESET; 				//Address 0x82 => Register address : 00h / 0x02
 			0x00,//uint8_t	PIN_MODE;			//Address 0x83 => Register address : 00h / 0x03
