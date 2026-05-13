@@ -13,7 +13,6 @@
 #include "adc.h"
 #include "crc.h"
 #include "i2c.h"
-//#include "spi.h"	//[Linus] 暫無SPI
 #include "tim.h"
 #include "gpio.h"
 
@@ -39,7 +38,6 @@
 #include "APP_CTLE.h"
 #include "App_DataPath_Check.h"
 #include "APP_EEPROM.h"
-//#include "APP_EXT_FLASH.h"	//[Linus] 暫無外部FLASH
 #include "APP_MCU_FLASH.h"
 #include "APP_VDM.h"
 #include "App_Tool.h"
@@ -47,15 +45,14 @@
 #include "ExecuteCmd.h"
 #include "StateMachine.h"
 
-//[Linus] Device後續再加
 #include "PMIC_MAX77812.h"
-//#include "LDD_Control.h"
 #include "TIA_MATA40764.h"
 //#include "CMD_DSP.h"
 //#include "App_DSP_Control_BRCM.h"
 #include "DAC_AD5593R.h"
+#include "LDD_MP5491.h"
 
-//[Linus] DSP後續再加
+//[Linus] DSP相關，後續再加
 ////*=========== BRCM DSP ==============**/
 ///*======app_interface======*/
 ///*===capi===*/

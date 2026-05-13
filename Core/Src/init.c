@@ -17,16 +17,16 @@ void App_function_ini_and_config(void)
 	//Enable EXT IRQ for ModSelL pin to enable I2C_Slave or not
 	I2C_slave_init();
 	
-//#if VDM_Funtion
-//	VDM_init();
-//#endif //#if VDM_Funtion
-//
-//#if CDB_Function
-//
-//	DATA_RECORD_CHECK(CDB_FLAG_FLASH);
-//	CDB_Function_init();
-//
-//#endif //#if CDB_Function
+#if VDM_Funtion
+	VDM_init();
+#endif //#if VDM_Funtion
+
+#if CDB_Function
+
+	DATA_RECORD_CHECK(CDB_FLAG_FLASH);
+//	CDB_Function_init();	// [Linus] 函式有用到EEPROM，待決定如何修改
+
+#endif //#if CDB_Function
 
 	//CMIS 4.0
 	//update Active FW Version
@@ -110,12 +110,14 @@ void configure_memory_map(void)
 	memcpy((uint8_t*)&CALIB_CH, (uint8_t*)CALIBRATIN_CHANNEL_DEFAULTS, sizeof(CALIB_CH));
 	memcpy((uint8_t*)&CALIB_TXP, (uint8_t*)CALIBRATIN_TXP_DEFAULTS, sizeof(CALIB_TXP));
 	
-	//Read Page and copy into SRAM for application usage (LDD Global)
-	memcpy((uint8_t*)&MACOM_LDD, (uint8_t*)LDD_DEFAULT, sizeof(MACOM_LDD));
 #if !NEW_GAIN_LUT
 	memcpy((uint8_t*)&LDD_VGA_SET, (uint8_t*)VGA_LUT_DEFAULT, sizeof(LDD_VGA_SET));
 #endif
 	memcpy((uint8_t*)&MACOM_TIA, (uint8_t*)TIA_DEFAULT, sizeof(MACOM_TIA));
+	memcpy((uint8_t*)&PMIC, (uint8_t*)PMIC_MAX77812_DEFAULT, sizeof(PMIC_MAX77812_DEFAULT));
+	memcpy((uint8_t*)&Temp, (uint8_t*)TEMP_DEFAULT, sizeof(Temp));
+	memcpy((uint8_t*)&DAC, (uint8_t*)DAC_DEFAULT, sizeof(DAC_DEFAULT));
+	memcpy((uint8_t*)&LDD, (uint8_t*)LDD_DEFAULT, sizeof(LDD_DEFAULT));
 
 	//Read Page E0 and copy into SRAM for CTLE
 //	memcpy((uint8_t*)&TxEq_Page, TX_EQ_DEFAULTS, 128);
@@ -431,101 +433,6 @@ void configure_memory_map_cdb(void)
 
 }
 
-#ifdef _ExtEEPROM_
-void configure_memory_map_from_eeprom(void)
-{
-	uint8_t read_buffer[128] = {0};
-	uint8_t Fail = 0;
-	
-	SW_Flag.EEPROM_EN = eeprom_enable_check();
-	if(!SW_Flag.EEPROM_EN)
-	{	
-		SW_Flag.EEPROM_EN = eeprom_Recheck();//For bootloader v2.10.
-	}
-	
-	
-	if(SW_Flag.EEPROM_EN)
-	{
-		Fail = EEPROM_READ( CRC32_INFO_BOOTLOADER_VER, (uint8_t*)&read_buffer[0x60], 2 );
-		if(!Fail)
-		{			
-			memcpy( (uint8_t*)&IDENTIFY_PAGE[0x60], &read_buffer[0x60], 2);
-		}
-		
-		Fail = EEPROM_READ( PAGE00_EEPROM_DEFAULTS, read_buffer, 128);
-		if(!Fail)
-		{
-			memcpy( (uint8_t*)PAGE00_MEMORY, &read_buffer, 128);
-			LOWER_MEMORY.IDENTIFIER = PAGE00_MEMORY[0];
-		}
-		
-		Fail = EEPROM_READ( PAGE01_EEPROM_DEFAULTS, read_buffer, 128);
-		if(!Fail)
-		{//byte 80-81 inactive FW version update in CDB init, so do not cover the value.
-			memcpy( (uint8_t*)&PAGE01_MEMORY, &read_buffer, 128);
-		}
-		
-		Fail = EEPROM_READ( PAGE02_EEPROM_DEFAULTS, read_buffer, 128);
-		if(!Fail)
-		{
-			memcpy( (uint8_t*)&PAGE02_MEMORY, &read_buffer, 128);
-		}
-		
-		Fail = EEPROM_READ( PAGE03_EEPROM_DEFAULTS, read_buffer, 128);
-		if(!Fail)
-		{
-			memcpy( (uint8_t*)PAGE03_MEMORY, &read_buffer, 128);
-		}
-		
-		Fail = EEPROM_READ( PAGE15_EEPROM_DEFAULTS, read_buffer, 128);
-		if(!Fail)
-		{
-			memcpy( (uint8_t*)&PAGE15_MEMORY, &read_buffer, 128);
-		}
-		
-	}
-}
-
-uint8_t eeprom_enable_check(void)
-{
-	uint8_t EEPROM_Chk_read[4] = {0};
-	uint8_t length = strlen(EEPROM_Chk_key);
-
-
-	EEPROM_READ( Bootloader_Chk_EEPROM, EEPROM_Chk_read, length);
-	for (uint8_t key_index = 0 ; key_index < length ; key_index++)
-	{
-		//compare file info
-		if (EEPROM_Chk_read[key_index] != EEPROM_Chk_key[key_index])
-		{
-			return false;
-		}
-	}
-	return true;
-}
-
-uint8_t eeprom_Recheck(void)
-{
-	uint8_t EEPROM_Chk_read[4] = {0};
-	uint8_t length = strlen(EEPROM_Chk_key);
-
-	EEPROM_PAGE_WRITE(Bootloader_Chk_EEPROM, (uint8_t *)EEPROM_Chk_key, length);
-	delay_ms(2);
-	
-	EEPROM_READ( Bootloader_Chk_EEPROM, EEPROM_Chk_read, length);
-	for (uint8_t key_index = 0 ; key_index < length ; key_index++)
-	{
-		//compare file info
-		if (EEPROM_Chk_read[key_index] != EEPROM_Chk_key[key_index])
-		{
-			return false;
-		}
-	}
-	return true;
-}
-
-#endif
-
 void DSP_init_cfg(void)
 {
 	// [Linus] DSP相關，後續再加
@@ -619,12 +526,12 @@ void Init_Drivers_for_CDB_RUN(void)
 //		DSP_GET_FW_DOWNLOAD_STATUS();
 //	}
 
-	if(LOWER_MEMORY.STATUS[1] == MODULE_READY_STATE)
-	{
-		//Update Bias and Mod Currents for all channels based on TINDEX
-		for(uint8_t i=0; i<8; i++)
-			UpdateBiasMod(i);
-	}
+//	if(LOWER_MEMORY.STATUS[1] == MODULE_READY_STATE)
+//	{
+//		//Update Bias and Mod Currents for all channels based on TINDEX
+//		for(uint8_t i=0; i<8; i++)
+//			UpdateBiasMod(i);
+//	}
 
 
 	CheckMask(LOWER_MEMORY.L_ModuleStateChange & BIT0, MODULE_STATE_CHANGE_INT, LOWER_MEMORY.M_ModuleStateChange & BIT0);

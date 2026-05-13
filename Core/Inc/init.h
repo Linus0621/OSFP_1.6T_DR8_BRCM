@@ -27,7 +27,6 @@ extern const uint8_t LDDTxChannelMap[8];
 
 void configure_memory_map(void);
 void configure_memory_map_cdb(void);
-void configure_memory_map_from_eeprom(void);
 uint8_t eeprom_enable_check(void);
 uint8_t eeprom_Recheck(void);
 

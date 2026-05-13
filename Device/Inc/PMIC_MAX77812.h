@@ -13,8 +13,9 @@
 //-----------------------------------------------------------------------------
 #include <stdint.h>
 #include <stdbool.h>
+#include "MAP_SRAM.h"
 
-extern const uint8_t PMIC_DEFAULT[128];
+extern const uint8_t PMIC_MAX77812_DEFAULT[128];
 
 //-----------------------------------------------------------------------------
 // Defines
@@ -102,5 +103,9 @@ int max77812_config_and_enable_4phase(max77812_t *dev, unsigned m1_mv, unsigned 
 
 /* 範例：快速 bring-up */
 int max77812_example_quick_start(max77812_t *dev);
+
+int max77812_read_all_regs_to_map(max77812_t *dev, MAX77812_MAP *map);
+int max77812_read_two_devs_to_pmic(max77812_t *dev1, max77812_t *dev2);
+int max77812_set_vout_reg(max77812_t *dev, unsigned master_idx_1to4, uint8_t code);
 
 //#endif /* _MAX77812_H_ */

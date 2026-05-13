@@ -899,231 +899,6 @@ const uint8_t FLASH_INNER_INFO_DEFAULT[128]__attribute__ ((section(".FLASH_INNER
 	[0x70 ... 0x7F] = 0x00
 };
 
-const uint8_t LDD_DEFAULT[2][128] __attribute__((section(".FLASH_LDD"))) =	//page 0xB2
-{
-	{//LDD1
-		0x00,//	uint8_t RESET;							//Address 0x80 => Register address : 0x02
-		0x00,//	uint8_t I2C_Config;						//Address 0x81 => Register address : 0x03
-		0x08,//	uint8_t Driver_Measurement;				//Address 0x82 => Register address : 0x1B
-		0x06,//	uint8_t ADC_Config0;					//Address 0x83 => Register address : 0x00
-		0x00,//	uint8_t ADC_Config1;					//Address 0x84 => Register address : 0x01
-
-		//CH1
-		0x00,//uint8_t 	CHANNEL_POWERDOWN;				//Register address : 0x00 Address 0x85
-		0x0F,//uint8_t	VGA1_Gain_Stg;					//Register address : 0x01
-		0x00,//uint8_t 	VGA1_Gain_Change;				//Register address : 0x02
-		0x00,//uint8_t	VGA1_Bandwidth;					//Register address : 0x03
-		0x19,//uint8_t	VGA2_Gain_Stg;					//Register address : 0x04
-		0x00,//uint8_t	VGA2_Gain_Change;				//Register address : 0x05
-		0x00,//uint8_t	VGA2_Bandwidth;					//Register address : 0x06
-		0x03,//uint8_t	Input_Differential_Termination; //Register address : 0x07
-		0x00,//uint8_t	VGA_DCD_VCM;					//Register address : 0x08
-		0x03,//uint8_t	LOS_Config;						//Register address : 0x09
-		0x01,//uint8_t	DRIVER_MUTE_CONTROL;			//Register address : 0x0D
-		0x20,//uint8_t	RVCSEL;							//Register address : 0x10	Address 0x90
-		0x50,//uint8_t	IBIAS;							//Register address : 0x11
-		0x00,//uint8_t	IBURNIN;						//Register address : 0x12
-		0x7D,//uint8_t	OUTPUT_STAGE_TAIL_CURRENT;		//Register address : 0x14
-		0x10,//uint8_t	EQ_VGA_Gain_Range;				//Register address : 0x15
-		0x01,//uint8_t	EQ_Range;						//Register address : 0x16
-		0x00,//uint8_t	DRIVER_PK_AVG_SEL;				//Register address : 0x17
-		0x00,//uint8_t	CHANNEL_TO_ADC;					//Register address : 0x18
-		//CH2
-		0x00,//uint8_t 	CHANNEL_POWERDOWN;				//Register address : 0x00
-		0x0F,//uint8_t	VGA1_Gain_Stg;					//Register address : 0x01
-		0x00,//uint8_t 	VGA1_Gain_Change;				//Register address : 0x02
-		0x00,//uint8_t	VGA1_Bandwidth;					//Register address : 0x03
-		0x19,//uint8_t	VGA2_Gain_Stg;					//Register address : 0x04
-		0x00,//uint8_t	VGA2_Gain_Change;				//Register address : 0x05
-		0x00,//uint8_t	VGA2_Bandwidth;					//Register address : 0x06
-		0x03,//uint8_t	Input_Differential_Termination; //Register address : 0x07
-		0x00,//uint8_t	VGA_DCD_VCM;					//Register address : 0x08
-		0x03,//uint8_t	LOS_Config;						//Register address : 0x09
-		0x01,//uint8_t	DRIVER_MUTE_CONTROL;			//Register address : 0x0D
-		0x20,//uint8_t	RVCSEL;							//Register address : 0x10
-		0x50,//uint8_t	IBIAS;							//Register address : 0x11
-		0x00,//uint8_t	IBURNIN;						//Register address : 0x12
-		0x7D,//uint8_t	OUTPUT_STAGE_TAIL_CURRENT;		//Register address : 0x14
-		0x10,//uint8_t	EQ_VGA_Gain_Range;				//Register address : 0x15
-		0x01,//uint8_t	EQ_Range;						//Register address : 0x16
-		0x00,//uint8_t	DRIVER_PK_AVG_SEL;				//Register address : 0x17
-		0x00,//uint8_t	CHANNEL_TO_ADC;					//Register address : 0x18
-		//CH3
-		0x00,//uint8_t 	CHANNEL_POWERDOWN;				//Register address : 0x00
-		0x0F,//uint8_t	VGA1_Gain_Stg;					//Register address : 0x01
-		0x00,//uint8_t 	VGA1_Gain_Change;				//Register address : 0x02
-		0x00,//uint8_t	VGA1_Bandwidth;					//Register address : 0x03
-		0x19,//uint8_t	VGA2_Gain_Stg;					//Register address : 0x04
-		0x00,//uint8_t	VGA2_Gain_Change;				//Register address : 0x05
-		0x00,//uint8_t	VGA2_Bandwidth;					//Register address : 0x06
-		0x03,//uint8_t	Input_Differential_Termination; //Register address : 0x07
-		0x00,//uint8_t	VGA_DCD_VCM;					//Register address : 0x08
-		0x03,//uint8_t	LOS_Config;						//Register address : 0x09
-		0x01,//uint8_t	DRIVER_MUTE_CONTROL;			//Register address : 0x0D
-		0x20,//uint8_t	RVCSEL;							//Register address : 0x10
-		0x50,//uint8_t	IBIAS;							//Register address : 0x11
-		0x00,//uint8_t	IBURNIN;						//Register address : 0x12
-		0x7D,//uint8_t	OUTPUT_STAGE_TAIL_CURRENT;		//Register address : 0x14
-		0x10,//uint8_t	EQ_VGA_Gain_Range;				//Register address : 0x15
-		0x01,//uint8_t	EQ_Range;						//Register address : 0x16
-		0x00,//uint8_t	DRIVER_PK_AVG_SEL;				//Register address : 0x17
-		0x00,//uint8_t	CHANNEL_TO_ADC;					//Register address : 0x18
-		//CH4
-		0x00,//uint8_t 	CHANNEL_POWERDOWN;				//Register address : 0x00
-		0x0F,//uint8_t	VGA1_Gain_Stg;					//Register address : 0x01
-		0x00,//uint8_t 	VGA1_Gain_Change;				//Register address : 0x02
-		0x00,//uint8_t	VGA1_Bandwidth;					//Register address : 0x03
-		0x19,//uint8_t	VGA2_Gain_Stg;					//Register address : 0x04
-		0x00,//uint8_t	VGA2_Gain_Change;				//Register address : 0x05
-		0x00,//uint8_t	VGA2_Bandwidth;					//Register address : 0x06
-		0x03,//uint8_t	Input_Differential_Termination; //Register address : 0x07
-		0x00,//uint8_t	VGA_DCD_VCM;					//Register address : 0x08
-		0x03,//uint8_t	LOS_Config;						//Register address : 0x09
-		0x01,//uint8_t	DRIVER_MUTE_CONTROL;			//Register address : 0x0D
-		0x20,//uint8_t	RVCSEL;							//Register address : 0x10
-		0x50,//uint8_t	IBIAS;							//Register address : 0x11
-		0x00,//uint8_t	IBURNIN;						//Register address : 0x12
-		0x7D,//uint8_t	OUTPUT_STAGE_TAIL_CURRENT;		//Register address : 0x14
-		0x10,//uint8_t	EQ_VGA_Gain_Range;				//Register address : 0x15
-		0x01,//uint8_t	EQ_Range;						//Register address : 0x16
-		0x00,//uint8_t	DRIVER_PK_AVG_SEL;				//Register address : 0x17
-		0x00,//uint8_t	CHANNEL_TO_ADC;					//Register address : 0x18
-
-		//Read-Only default
-		//CH1
-		0x00,//uint8_t	LOS_OUT;						//Register address : 0x0C
-		0x21,//uint8_t 	DRIVER_FAULT_ALARM;				//Register address : 0x0E
-		0x00,//uint8_t	DRIVER_FAULT_CLEAR;				//Register address : 0x0F
-		//CH2
-		0x00,//uint8_t	LOS_OUT;						//Register address : 0x0C
-		0x21,//uint8_t 	DRIVER_FAULT_ALARM;				//Register address : 0x0E
-		0x00,//uint8_t	DRIVER_FAULT_CLEAR;				//Register address : 0x0F
-		//CH3
-		0x00,//uint8_t	LOS_OUT;						//Register address : 0x0C
-		0x21,//uint8_t 	DRIVER_FAULT_ALARM;				//Register address : 0x0E
-		0x00,//uint8_t	DRIVER_FAULT_CLEAR;				//Register address : 0x0F
-		//CH4
-		0x00,//uint8_t	LOS_OUT;						//Register address : 0x0C
-		0x21,//uint8_t 	DRIVER_FAULT_ALARM;				//Register address : 0x0E
-		0x00,//uint8_t	DRIVER_FAULT_CLEAR;				//Register address : 0x0F
-
-		[0x5D ... 0x6F] = 0,
-		//V1.22 EE-Eric Wang Request Bias?�Mod?�Gain Enable for Default setting	(mail:RE: About OSFP 800G SR8 MxL FW Hex Release. 20231212)
-		0xFF,//uint8_t BiasModLutUse;					//Address 0xF0 BIAS LUT table select    Ch1~Ch8
-		0xFF,//uint8_t GainLutUse;						//Address 0xF1 GAIN LUT table select	Ch1~Ch8
-		0xFF,//uint8_t TxEq_LutUse;						//Address 0xF2 TxEq LUT table select    Ch1~Ch8
-		[0x73 ... 0x7F] = 0
-	},
-	{//LDD2
-		0x00,//	uint8_t RESET;							//Address 0x80 => Register address : 0x02
-		0x00,//	uint8_t I2C_Config;						//Address 0x81 => Register address : 0x03
-		0x08,//	uint8_t Driver_Measurement;				//Address 0x82 => Register address : 0x1B
-		0x06,//	uint8_t ADC_Config0;					//Address 0x83 => Register address : 0x00
-		0x00,//	uint8_t ADC_Config1;					//Address 0x84 => Register address : 0x01
-
-		//CH5
-		0x00,//uint8_t 	CHANNEL_POWERDOWN;				//Register address : 0x00
-		0x0F,//uint8_t	VGA1_Gain_Stg;					//Register address : 0x01
-		0x00,//uint8_t 	VGA1_Gain_Change;				//Register address : 0x02
-		0x00,//uint8_t	VGA1_Bandwidth;					//Register address : 0x03
-		0x19,//uint8_t	VGA2_Gain_Stg;					//Register address : 0x04
-		0x00,//uint8_t	VGA2_Gain_Change;				//Register address : 0x05
-		0x00,//uint8_t	VGA2_Bandwidth;					//Register address : 0x06
-		0x03,//uint8_t	Input_Differential_Termination; //Register address : 0x07
-		0x00,//uint8_t	VGA_DCD_VCM;					//Register address : 0x08
-		0x03,//uint8_t	LOS_Config;						//Register address : 0x09
-		0x01,//uint8_t	DRIVER_MUTE_CONTROL;			//Register address : 0x0D
-		0x20,//uint8_t	RVCSEL;							//Register address : 0x10
-		0x50,//uint8_t	IBIAS;							//Register address : 0x11
-		0x00,//uint8_t	IBURNIN;						//Register address : 0x12
-		0x7D,//uint8_t	OUTPUT_STAGE_TAIL_CURRENT;		//Register address : 0x14
-		0x10,//uint8_t	EQ_VGA_Gain_Range;				//Register address : 0x15
-		0x01,//uint8_t	EQ_Range;						//Register address : 0x16
-		0x00,//uint8_t	DRIVER_PK_AVG_SEL;				//Register address : 0x17
-		0x00,//uint8_t	CHANNEL_TO_ADC;					//Register address : 0x18
-		//CH6
-		0x00,//uint8_t 	CHANNEL_POWERDOWN;				//Register address : 0x00
-		0x0F,//uint8_t	VGA1_Gain_Stg;					//Register address : 0x01
-		0x00,//uint8_t 	VGA1_Gain_Change;				//Register address : 0x02
-		0x00,//uint8_t	VGA1_Bandwidth;					//Register address : 0x03
-		0x19,//uint8_t	VGA2_Gain_Stg;					//Register address : 0x04
-		0x00,//uint8_t	VGA2_Gain_Change;				//Register address : 0x05
-		0x00,//uint8_t	VGA2_Bandwidth;					//Register address : 0x06
-		0x03,//uint8_t	Input_Differential_Termination; //Register address : 0x07
-		0x00,//uint8_t	VGA_DCD_VCM;					//Register address : 0x08
-		0x03,//uint8_t	LOS_Config;						//Register address : 0x09
-		0x01,//uint8_t	DRIVER_MUTE_CONTROL;			//Register address : 0x0D
-		0x20,//uint8_t	RVCSEL;							//Register address : 0x10
-		0x50,//uint8_t	IBIAS;							//Register address : 0x11
-		0x00,//uint8_t	IBURNIN;						//Register address : 0x12
-		0x7D,//uint8_t	OUTPUT_STAGE_TAIL_CURRENT;		//Register address : 0x14
-		0x10,//uint8_t	EQ_VGA_Gain_Range;				//Register address : 0x15
-		0x01,//uint8_t	EQ_Range;						//Register address : 0x16
-		0x00,//uint8_t	DRIVER_PK_AVG_SEL;				//Register address : 0x17
-		0x00,//uint8_t	CHANNEL_TO_ADC;					//Register address : 0x18
-		//CH7
-		0x00,//uint8_t 	CHANNEL_POWERDOWN;				//Register address : 0x00
-		0x0F,//uint8_t	VGA1_Gain_Stg;					//Register address : 0x01
-		0x00,//uint8_t 	VGA1_Gain_Change;				//Register address : 0x02
-		0x00,//uint8_t	VGA1_Bandwidth;					//Register address : 0x03
-		0x19,//uint8_t	VGA2_Gain_Stg;					//Register address : 0x04
-		0x00,//uint8_t	VGA2_Gain_Change;				//Register address : 0x05
-		0x00,//uint8_t	VGA2_Bandwidth;					//Register address : 0x06
-		0x03,//uint8_t	Input_Differential_Termination; //Register address : 0x07
-		0x00,//uint8_t	VGA_DCD_VCM;					//Register address : 0x08
-		0x03,//uint8_t	LOS_Config;						//Register address : 0x09
-		0x01,//uint8_t	DRIVER_MUTE_CONTROL;			//Register address : 0x0D
-		0x20,//uint8_t	RVCSEL;							//Register address : 0x10
-		0x50,//uint8_t	IBIAS;							//Register address : 0x11
-		0x00,//uint8_t	IBURNIN;						//Register address : 0x12
-		0x7D,//uint8_t	OUTPUT_STAGE_TAIL_CURRENT;		//Register address : 0x14
-		0x10,//uint8_t	EQ_VGA_Gain_Range;				//Register address : 0x15
-		0x01,//uint8_t	EQ_Range;						//Register address : 0x16
-		0x00,//uint8_t	DRIVER_PK_AVG_SEL;				//Register address : 0x17
-		0x00,//uint8_t	CHANNEL_TO_ADC;					//Register address : 0x18
-		//CH8
-		0x00,//uint8_t 	CHANNEL_POWERDOWN;				//Register address : 0x00
-		0x0F,//uint8_t	VGA1_Gain_Stg;					//Register address : 0x01
-		0x00,//uint8_t 	VGA1_Gain_Change;				//Register address : 0x02
-		0x00,//uint8_t	VGA1_Bandwidth;					//Register address : 0x03
-		0x19,//uint8_t	VGA2_Gain_Stg;					//Register address : 0x04
-		0x00,//uint8_t	VGA2_Gain_Change;				//Register address : 0x05
-		0x00,//uint8_t	VGA2_Bandwidth;					//Register address : 0x06
-		0x03,//uint8_t	Input_Differential_Termination; //Register address : 0x07
-		0x00,//uint8_t	VGA_DCD_VCM;					//Register address : 0x08
-		0x03,//uint8_t	LOS_Config;						//Register address : 0x09
-		0x01,//uint8_t	DRIVER_MUTE_CONTROL;			//Register address : 0x0D
-		0x20,//uint8_t	RVCSEL;							//Register address : 0x10
-		0x50,//uint8_t	IBIAS;							//Register address : 0x11
-		0x00,//uint8_t	IBURNIN;						//Register address : 0x12
-		0x7D,//uint8_t	OUTPUT_STAGE_TAIL_CURRENT;		//Register address : 0x14
-		0x10,//uint8_t	EQ_VGA_Gain_Range;				//Register address : 0x15
-		0x01,//uint8_t	EQ_Range;						//Register address : 0x16
-		0x00,//uint8_t	DRIVER_PK_AVG_SEL;				//Register address : 0x17
-		0x00,//uint8_t	CHANNEL_TO_ADC;					//Register address : 0x18
-
-		//Read-Only default
-		//CH1
-		0x00,//uint8_t	LOS_OUT;						//Register address : 0x0C
-		0x21,//uint8_t 	DRIVER_FAULT_ALARM;				//Register address : 0x0E
-		0x00,//uint8_t	DRIVER_FAULT_CLEAR;				//Register address : 0x0F
-		//CH2
-		0x00,//uint8_t	LOS_OUT;						//Register address : 0x0C
-		0x21,//uint8_t 	DRIVER_FAULT_ALARM;				//Register address : 0x0E
-		0x00,//uint8_t	DRIVER_FAULT_CLEAR;				//Register address : 0x0F
-		//CH3
-		0x00,//uint8_t	LOS_OUT;						//Register address : 0x0C
-		0x21,//uint8_t 	DRIVER_FAULT_ALARM;				//Register address : 0x0E
-		0x00,//uint8_t	DRIVER_FAULT_CLEAR;				//Register address : 0x0F
-		//CH4
-		0x00,//uint8_t	LOS_OUT;						//Register address : 0x0C
-		0x21,//uint8_t 	DRIVER_FAULT_ALARM;				//Register address : 0x0E
-		0x00,//uint8_t	DRIVER_FAULT_CLEAR;				//Register address : 0x0F
-
-		[0x5D ... 0x7F] = 0,
-	}
-};
-
 const uint8_t TXEQ_LUT_DEFAULT[8][128] __attribute__((section(".FLASH_LDD_TXEQ_LUT"))) =
 {
 	{//CH1
@@ -2371,37 +2146,35 @@ const uint8_t TEMP_DEFAULT[128] __attribute__((section(".FLASH_TEMP"))) =	//page
 	0x00, 0x08,		//		uint16_t	AD5593R2_CH6_DAC_Code;		//Address 0x9C-0x9D
 	0x00, 0x08,		//		uint16_t	AD5593R2_CH7_DAC_Code;		//Address 0x9E-0x9F
 					//
-	0xE8, 0x03,		//		uint16_t	LDD_ID0_Current_Code;		//Address 0xA0-0xA1
-	0xE8, 0x03,		//		uint16_t	LDD_ID1_Current_Code;		//Address 0xA2-0xA3
-	0xE8, 0x03,		//		uint16_t	LDD_ID2_Current_Code;		//Address 0xA4-0xA5
-	0xE8, 0x03,		//		uint16_t	LDD_ID3_Current_Code;		//Address 0xA6-0xA7
+	0x00, 0x00,		//		uint16_t	LDD_ID0_Current_Code;		//Address 0xA0-0xA1
+	0x00, 0x00,		//		uint16_t	LDD_ID1_Current_Code;		//Address 0xA2-0xA3
+	0x00, 0x00,		//		uint16_t	LDD_ID2_Current_Code;		//Address 0xA4-0xA5
+	0x00, 0x00,		//		uint16_t	LDD_ID3_Current_Code;		//Address 0xA6-0xA7
 	[0x28 ... 0x7F] = 0		//		uint8_t		RESERVED_0xA8_0xFF[88];		//Address 0xA8-0xFF
 };
 
-const uint8_t TEMP_DEFAULT2[128] __attribute__((section(".FLASH_TEMP2"))) =	//page 0xEC
+const uint8_t LDD_DEFAULT[128] __attribute__((section(".FLASH_LDD"))) =	//page 0xB3
 {
-	0x00, 0x08,		//		uint16_t	AD5593R1_CH0_DAC_Code;		//Address 0x80-0x81
-	0x00, 0x08,		//		uint16_t	AD5593R1_CH1_DAC_Code;		//Address 0x82-0x83
-	0x00, 0x08,		//		uint16_t	AD5593R1_CH2_DAC_Code;		//Address 0x84-0x85
-	0x00, 0x08,		//		uint16_t	AD5593R1_CH3_DAC_Code;		//Address 0x86-0x87
-	0x00, 0x08,		//		uint16_t	AD5593R1_CH4_DAC_Code;		//Address 0x88-0x89
-	0x00, 0x08,		//		uint16_t	AD5593R1_CH5_DAC_Code;		//Address 0x8A-0x8B
-	0x00, 0x08,		//		uint16_t	AD5593R1_CH6_DAC_Code;		//Address 0x8C-0x8D
-	0x00, 0x08,		//		uint16_t	AD5593R1_CH7_DAC_Code;		//Address 0x8E-0x8F
-					//
-	0x00, 0x08,		//		uint16_t	AD5593R2_CH0_DAC_Code;		//Address 0x90-0x91
-	0x00, 0x08,		//		uint16_t	AD5593R2_CH1_DAC_Code;		//Address 0x92-0x93
-	0x00, 0x08,		//		uint16_t	AD5593R2_CH2_DAC_Code;		//Address 0x94-0x95
-	0x00, 0x08,		//		uint16_t	AD5593R2_CH3_DAC_Code;		//Address 0x96-0x97
-	0x00, 0x08,		//		uint16_t	AD5593R2_CH4_DAC_Code;		//Address 0x98-0x99
-	0x00, 0x08,		//		uint16_t	AD5593R2_CH5_DAC_Code;		//Address 0x9A-0x9B
-	0x00, 0x08,		//		uint16_t	AD5593R2_CH6_DAC_Code;		//Address 0x9C-0x9D
-	0x00, 0x08,		//		uint16_t	AD5593R2_CH7_DAC_Code;		//Address 0x9E-0x9F
-					//
-	0xE8, 0x03,		//		uint16_t	LDD_ID0_Current_Code;		//Address 0xA0-0xA1
-	0xE8, 0x03,		//		uint16_t	LDD_ID1_Current_Code;		//Address 0xA2-0xA3
-	0xE8, 0x03,		//		uint16_t	LDD_ID2_Current_Code;		//Address 0xA4-0xA5
-	0xE8, 0x03,		//		uint16_t	LDD_ID3_Current_Code;		//Address 0xA6-0xA7
-	[0x28 ... 0x7F] = 0		//		uint8_t		RESERVED_0xA8_0xFF[88];		//Address 0xA8-0xFF
+	0x80,	//		uint8_t		CTL0;						//0x80 		=> Register address : 0x00
+	0x8F,	//		uint8_t		CTL1;						//0x81 		=> Register address : 0x01
+	0x00,	//		uint8_t		CTL2;						//0x82 		=> Register address : 0x03
+	0x00,	//		uint8_t		RSVD_0x83					//0x83
+			//		uint16_t	LDD_Current_Code[4];		//0x84-0x8B => Register address : 0x07-0x0E
+	0x00, 0x00,
+	0x00, 0x00,
+	0x00, 0x00,
+	0x00, 0x00,
+	0x00,	//		uint8_t		GPO_CONFIG;					//0x8C 		=> Register address : 0x19
+	0x00,	//		uint8_t		GPO_PULL_UP;				//0x8D 		=> Register address : 0x1A
+	0x80,	//		uint8_t		PROTECT;					//0x8E 		=> Register address : 0x29
+	0xF0,	//		uint8_t		CTL3;						//0x8F 		=> Register address : 0x2D
+	0x00,	//		uint8_t		STATUS1;					//0x90 		=> Register address : 0x2E
+	0x00,	//		uint8_t		STATUS2;					//0x91 		=> Register address : 0x2F
+	0x00,	//		uint8_t		STATUS3;					//0x92 		=> Register address : 0x30
+	0x00,	//		uint8_t		STATUS4;					//0x93 		=> Register address : 0x31
+	0x00,	//		uint8_t		INT;						//0x94 		=> Register address : 0x32
+	0x00,	//		uint8_t		MASK;						//0x95 		=> Register address : 0x34
+	0x00,	//		uint8_t		IADJ;						//0x96 		=> Register address : 0x36
+	[0x17 ... 0x7F] = 0										//Address 0xA8-0xFF
 };
 

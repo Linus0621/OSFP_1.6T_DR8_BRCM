@@ -29,12 +29,10 @@ extern "C" {
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
-#include "Common.h""
 #include "MAP_SRAM.h"
 /* USER CODE END Includes */
 
 /* USER CODE BEGIN Private defines */
-//[Linus] 根據實際腳位重定義
 #define INTL_ASRT  HAL_GPIO_WritePin(M_INT_GPIO_Port, M_INT_Pin, GPIO_PIN_RESET)
 #define INTL_DASRT HAL_GPIO_WritePin(M_INT_GPIO_Port, M_INT_Pin, GPIO_PIN_SET)
 /* USER CODE END Private defines */

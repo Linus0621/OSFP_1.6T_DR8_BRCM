@@ -5,7 +5,7 @@
 
 void CTLE_Index(uint8_t cmd)
 {
-// [Linus] DSP�����A����A�[
+// [Linus] DSP相關，後續再加
 //#if EMPHASIS
 //    if(cmd & EMPHASIS_SET)
 //    {
@@ -168,7 +168,7 @@ uint8_t RX_AMP_Index(int16_t *Address)
 
 void setToActiveCTLE(uint8_t acceptCh)
 {
-// [Linus] DSP�����A����A�[
+// [Linus] DSP相關，後續再加
 //	uint8_t Channel, temp, checkLane, checkBit, checkByte, eraseRange;
 //	uint8_t *SetValue;
 //	uint8_t set_flag = 0;
@@ -297,7 +297,7 @@ void setToActiveCTLE(uint8_t acceptCh)
 
 void setActiveCTLE(uint8_t acceptCh)
 {
-// [Linus] DSP�����A����A�[
+// [Linus] DSP相關，後續再加
 //	uint8_t Channel, temp, checkLane, checkBit, checkByte, eraseRange;
 //	uint8_t *SetValue;
 //	uint8_t set_flag = 0;

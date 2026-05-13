@@ -29,11 +29,12 @@ I2C_S_FLAG_MAP		I2C_S_FLAG;			//__attribute__((section (".FA_I2C_S_FLAG")))	;
 State_Machine_Reg   SM_Reg				__attribute__((section(".STATE_MACHINE_FLAG")));
 ST_CDB_Reset_Flag	CDB_Reset_Flag		__attribute__((section(".CDB_RESET_FLAG")));
 
-MACOM_LDD_MAP		MACOM_LDD[2]		__attribute__((section(".LDD_MEMORY")));
 LDD_VGA_LUT			LDD_VGA_SET[2]		__attribute__((section(".LDD_VGA_MEMORY")));
 MACOM_TIA_MAP		MACOM_TIA[2]		__attribute__((section(".TIA_MEMORY")));
 PMIC_MAP			PMIC				__attribute__((section(".MAX77812_MEMORY")));
+DAC_MAP				DAC[2]				__attribute__((section(".DAC_MEMORY")));
 TEMP_MAP			Temp				__attribute__((section(".Temp_MEMORY")));
+LDD_MAP				LDD					__attribute__((section(".LDD_MEMORY")));
 
 uint8_t Read_Temp[2][128];
 

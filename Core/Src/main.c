@@ -17,15 +17,14 @@
   */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
-#include "main.h"
-#include "adc.h"
-#include "crc.h"
-#include "flash.h"
-#include "gtzc.h"
-#include "i2c.h"
-#include "memorymap.h"
-#include "tim.h"
-#include "gpio.h"
+#include <All_Include.h>
+//#include "main.h"
+//#include "adc.h"
+//#include "crc.h"
+//#include "flash.h"
+//#include "i2c.h"
+//#include "tim.h"
+//#include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -56,8 +55,6 @@ bool CDB_LIVE_UPDATE = false;
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
-static void MPU_Initialize(void);
-static void MPU_Config(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -76,100 +73,89 @@ int main(void)
   /* USER CODE BEGIN 1 */
 	SCB->VTOR = (uint32_t)&_sfixed; //Redirect Interrupt pointer.
 
-//	CDB_LIVE_UPDATE = _CDB_Live_update_check();	// [Linus] CDB�����A����A�[
+	CDB_LIVE_UPDATE = _CDB_Live_update_check();
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
 
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
-  HAL_Init();
-
-  /* MPU Configuration--------------------------------------------------------*/
-  MPU_Config();
+	HAL_Init();
 
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
 
   /* Configure the system clock */
-  SystemClock_Config();
-  /* GTZC initialisation */
-  MX_GTZC_Init();
+	SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
 
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
-  MX_GPIO_Init();
-  MX_MEMORYMAP_Init();
-  MX_ADC1_Init();
-  MX_ADC2_Init();
-  MX_I2C1_Init();
-  MX_I2C2_Init();
-  MX_I2C3_Init();
-  MX_TIM1_Init();
-  MX_TIM2_Init();
-  MX_CRC_Init();
-//  MX_FLASH_Init();
+	if(!CDB_LIVE_UPDATE)
+	{
+	  MX_GPIO_Init();
+	}
+	MX_ADC1_Init();
+	MX_ADC2_Init();
+	MX_I2C1_Init();
+	MX_I2C2_Init();
+	MX_I2C3_Init();
+	MX_TIM1_Init();
+	MX_TIM2_Init();
+	MX_CRC_Init();
   /* USER CODE BEGIN 2 */
-//	if(!CDB_LIVE_UPDATE)
-//	{
+	if(!CDB_LIVE_UPDATE)
+	{
 		configure_memory_map();
-//	#ifdef _ExtEEPROM_
-//		configure_memory_map_from_eeprom();
-//	#endif
-//	}
-//	else
-//	{
-//	  configure_memory_map_cdb();
-//	#ifdef _ExtEEPROM_
-//	  configure_memory_map_from_eeprom();
-//	#endif
-//	}
+	}
+	else
+	{
+	  configure_memory_map_cdb();
+	}
 
 	VccInit();
-//	TemperatureInit();
-	//delay_ms(150);
+//	TemperatureInit();	//[Linus] 沒有外部熱敏電阻，溫度部分需再看怎麼做
 	delay_ms(140);	//2025.12.15 減少3V3_5前的延遲時間，減少10ms，給EE確認
 	App_function_ini_and_config();
 
-//	monitor_LowPowerMode_init();
+	monitor_LowPowerMode_init();
 
-//	if(CDB_LIVE_UPDATE)	//from CMD_0109 + Hitless Reset
-//	{
-//		CDB_Reset_Flag.Reset_Hitless_En = 0x00;    //Clear Hitless flag after jump.
-//		power_sequence_for_CDB_RUN();	//set each MCU's GPIO high
-//
-//		Init_Drivers_for_CDB_RUN();
-//		resampleADC();
-//	}
-//	else
-//	{
-//		if(LowPwrS()) ////If LowPwrs True, Enter ModuleLowPwr ;
-//		{
-//			LOWER_MEMORY.STATUS[1] = (LOWER_MEMORY.STATUS[1] & 0xF1) | MODULE_LOWPOWER_STATE;
-//			DEBUG_MEMORY.Now_State |= MODULE_LP;
-//			//Raise State Change Flag
-//			LOWER_MEMORY.L_ModuleStateChange |= BIT0;
-//			CheckMask(LOWER_MEMORY.L_ModuleStateChange & BIT0, MODULE_STATE_CHANGE_INT, LOWER_MEMORY.M_ModuleStateChange & BIT0);
-//			power_sequence_lowpower_mode();
-//
-//			delay_ms(50);
-//			resampleADC();
-//			HAL_I2C_DeInit(&hi2c2);
-//		}
-//		else //If LowPwrs False, Enter ModulePwrUp and prepare for ModuleReady
-//		{
-//			//Exit condition met, Set the State to MODULE_PWRUP_STATE and Bypass to ModuleReady
-//			LOWER_MEMORY.STATUS[1] = (LOWER_MEMORY.STATUS[1] & 0xF1) | MODULE_PWRUP_STATE;
-//			DEBUG_MEMORY.Now_State = MODULE_PWRUP;
-//			//SM = enter ModulePwrUp
+	if(CDB_LIVE_UPDATE)	//from CMD_0109 + Hitless Reset
+	{
+		CDB_Reset_Flag.Reset_Hitless_En = 0x00;    //Clear Hitless flag after jump.
+		power_sequence_for_CDB_RUN();	//set each MCU's GPIO high
+
+		Init_Drivers_for_CDB_RUN();
+		resampleADC();
+	}
+	else
+	{
+		if(LowPwrS()) ////If LowPwrs True, Enter ModuleLowPwr ;
+		{
+			LOWER_MEMORY.STATUS[1] = (LOWER_MEMORY.STATUS[1] & 0xF1) | MODULE_LOWPOWER_STATE;
+			DEBUG_MEMORY.Now_State |= MODULE_LP;
+			//Raise State Change Flag
+			LOWER_MEMORY.L_ModuleStateChange |= BIT0;
+			CheckMask(LOWER_MEMORY.L_ModuleStateChange & BIT0, MODULE_STATE_CHANGE_INT, LOWER_MEMORY.M_ModuleStateChange & BIT0);
+			power_sequence_lowpower_mode();
+
+			delay_ms(50);
+			resampleADC();
+			HAL_I2C_DeInit(&hi2c2);
+		}
+		else //If LowPwrs False, Enter ModulePwrUp and prepare for ModuleReady
+		{
+			//Exit condition met, Set the State to MODULE_PWRUP_STATE and Bypass to ModuleReady
+			LOWER_MEMORY.STATUS[1] = (LOWER_MEMORY.STATUS[1] & 0xF1) | MODULE_PWRUP_STATE;
+			DEBUG_MEMORY.Now_State = MODULE_PWRUP;
+			//SM = enter ModulePwrUp
 			power_sequence();
 			Init_Drivers();
 			//SM = exit ModulePwrUp
-//		}
-//	}
+		}
+	}
 	_Global_TCC_1s_init();
   /* USER CODE END 2 */
 
@@ -238,53 +224,6 @@ void SystemClock_Config(void)
 
 /* USER CODE END 4 */
 
-/* MPU Configuration */
-
-void MPU_Config(void)
-{
-  MPU_Region_InitTypeDef MPU_InitStruct = {0};
-  MPU_Attributes_InitTypeDef MPU_AttributesInit = {0};
-
-  /* Disables the MPU */
-  HAL_MPU_Disable();
-
-  /** Initializes and configures the Region and the memory to be protected
-  */
-  MPU_InitStruct.Enable = MPU_REGION_ENABLE;
-  MPU_InitStruct.Number = MPU_REGION_NUMBER0;
-  MPU_InitStruct.BaseAddress = 0x08000000;
-  MPU_InitStruct.LimitAddress = 0x081FFFFF;
-  MPU_InitStruct.AttributesIndex = MPU_ATTRIBUTES_NUMBER0;
-//  MPU_InitStruct.AccessPermission = MPU_REGION_PRIV_RO;
-  MPU_InitStruct.AccessPermission = MPU_REGION_PRIV_RW;   // 允許特權寫入
-  MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_ENABLE;
-  MPU_InitStruct.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
-
-  HAL_MPU_ConfigRegion(&MPU_InitStruct);
-  MPU_AttributesInit.Number = MPU_REGION_NUMBER0;
-  MPU_AttributesInit.Attributes = MPU_DEVICE_nGnRnE | MPU_WRITE_THROUGH
-                              | MPU_TRANSIENT | MPU_R_ALLOCATE;
-
-  HAL_MPU_ConfigMemoryAttributes(&MPU_AttributesInit);
-
-  /** Initializes and configures the Region and the memory to be protected
-  */
-  MPU_InitStruct.Number = MPU_REGION_NUMBER1;
-  MPU_InitStruct.BaseAddress = 0x20000000;
-  MPU_InitStruct.LimitAddress = 0x2009FFFF;
-  MPU_InitStruct.AttributesIndex = MPU_ATTRIBUTES_NUMBER1;
-  MPU_InitStruct.AccessPermission = MPU_REGION_PRIV_RW;
-
-  HAL_MPU_ConfigRegion(&MPU_InitStruct);
-  MPU_AttributesInit.Number = MPU_REGION_NUMBER1;
-  MPU_AttributesInit.Attributes = MPU_DEVICE_nGnRnE | MPU_WRITE_BACK
-                              | MPU_TRANSIENT | MPU_RW_ALLOCATE;
-
-  HAL_MPU_ConfigMemoryAttributes(&MPU_AttributesInit);
-  /* Enables the MPU */
-  HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
-
-}
 
 /**
   * @brief  This function is executed in case of error occurrence.

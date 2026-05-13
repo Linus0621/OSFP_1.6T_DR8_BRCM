@@ -1,6 +1,6 @@
 #include "All_Include.h"
 
-const uint8_t PMIC_DEFAULT[128] __attribute__((section(".FLASH_PMIC"))) =	//page 0xB0
+const uint8_t PMIC_MAX77812_DEFAULT[128] __attribute__((section(".FLASH_PMIC_MAX77812"))) =	//page 0xB0
 {
 	//MAX77812_1
 	0x00,	//	uint8_t	REG_RESET;			//Address 0x80/0xC0 => Register address : 0x00
@@ -24,15 +24,15 @@ const uint8_t PMIC_DEFAULT[128] __attribute__((section(".FLASH_PMIC"))) =	//page
 	0x0F,	//	uint8_t	GPI_PD_CTRL;		//Address 0x92/0xD2 => Register address : 0x12
 	0x82,	//	uint8_t	PROT_CFG;			//Address 0x93/0xD3 => Register address : 0x13
 	0x00,	//	uint8_t	RESERVED_0x94;		//Address 0x94/0xD4
-	0x00,	//	uint8_t	I2C_CFG;			//Address 0x95/0xD5 => Register address : 0x15
+	0x10,	//	uint8_t	I2C_CFG;			//Address 0x95/0xD5 => Register address : 0x15
 	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,	//	uint8_t	RESERVED_0x96_0x9F;	//Address 0x96-0x9F/0xD6-0xDF
 	0x00,	//	uint8_t	BUCK_INT;			//Address 0xA0/0xE0 => Register address : 0x20
 	0x0F,	//	uint8_t	BUCK_INT_M;			//Address 0xA1/0xE1 => Register address : 0x21
 	0x00,	//	uint8_t	BUCK_STAT;			//Address 0xA2/0xE2 => Register address : 0x22
-	0x50,	//	uint8_t	M1_VOUT;			//Address 0xA3/0xE3 => Register address : 0x23
-	0x50,	//	uint8_t	M2_VOUT;			//Address 0xA4/0xE4 => Register address : 0x24
+	0x46,	//	uint8_t	M1_VOUT;			//Address 0xA3/0xE3 => Register address : 0x23
+	0x46,	//	uint8_t	M2_VOUT;			//Address 0xA4/0xE4 => Register address : 0x24
 	0x46,	//	uint8_t	M3_VOUT;			//Address 0xA5/0xE5 => Register address : 0x25
-	0x46,	//	uint8_t	M4_VOUT;			//Address 0xA6/0xE6 => Register address : 0x26
+	0x5E,	//	uint8_t	M4_VOUT;			//Address 0xA6/0xE6 => Register address : 0x26
 	0x78,	//	uint8_t	M1_VOUT_D;			//Address 0xA7/0xE7 => Register address : 0x27
 	0x78,	//	uint8_t	M2_VOUT_D;			//Address 0xA8/0xE8 => Register address : 0x28
 	0x78,	//	uint8_t	M3_VOUT_D;			//Address 0xA9/0xE9 => Register address : 0x29
@@ -72,15 +72,15 @@ const uint8_t PMIC_DEFAULT[128] __attribute__((section(".FLASH_PMIC"))) =	//page
 	0x0F,	//	uint8_t	GPI_PD_CTRL;		//Address 0x92/0xD2 => Register address : 0x12
 	0x82,	//	uint8_t	PROT_CFG;			//Address 0x93/0xD3 => Register address : 0x13
 	0x00,	//	uint8_t	RESERVED_0x94;		//Address 0x94/0xD4
-	0x00,	//	uint8_t	I2C_CFG;			//Address 0x95/0xD5 => Register address : 0x15
+	0x10,	//	uint8_t	I2C_CFG;			//Address 0x95/0xD5 => Register address : 0x15
 	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,	//	uint8_t	RESERVED_0x96_0x9F;	//Address 0x96-0x9F/0xD6-0xDF
 	0x00,	//	uint8_t	BUCK_INT;			//Address 0xA0/0xE0 => Register address : 0x20
 	0x0F,	//	uint8_t	BUCK_INT_M;			//Address 0xA1/0xE1 => Register address : 0x21
 	0x00,	//	uint8_t	BUCK_STAT;			//Address 0xA2/0xE2 => Register address : 0x22
-	0x50,	//	uint8_t	M1_VOUT;			//Address 0xA3/0xE3 => Register address : 0x23
-	0x50,	//	uint8_t	M2_VOUT;			//Address 0xA4/0xE4 => Register address : 0x24
-	0x46,	//	uint8_t	M3_VOUT;			//Address 0xA5/0xE5 => Register address : 0x25
-	0x46,	//	uint8_t	M4_VOUT;			//Address 0xA6/0xE6 => Register address : 0x26
+	0x82,	//	uint8_t	M1_VOUT;			//Address 0xA3/0xE3 => Register address : 0x23
+	0x82,	//	uint8_t	M2_VOUT;			//Address 0xA4/0xE4 => Register address : 0x24
+	0xFA,	//	uint8_t	M3_VOUT;			//Address 0xA5/0xE5 => Register address : 0x25
+	0x5E,	//	uint8_t	M4_VOUT;			//Address 0xA6/0xE6 => Register address : 0x26
 	0x78,	//	uint8_t	M1_VOUT_D;			//Address 0xA7/0xE7 => Register address : 0x27
 	0x78,	//	uint8_t	M2_VOUT_D;			//Address 0xA8/0xE8 => Register address : 0x28
 	0x78,	//	uint8_t	M3_VOUT_D;			//Address 0xA9/0xE9 => Register address : 0x29
@@ -161,6 +161,20 @@ int max77812_set_vout_mv(max77812_t *dev, unsigned master_idx_1to4, unsigned mv)
         default: return -1;
     }
     uint8_t code = max77812_vout_code_from_mv(mv);
+    return i2c_write_reg8_hal(dev, reg, code);
+}
+
+int max77812_set_vout_reg(max77812_t *dev, unsigned master_idx_1to4, uint8_t code)
+{
+    uint8_t reg = 0;
+    switch (master_idx_1to4)
+    {
+        case 1: reg = MAX77812_REG_M1_VOUT; break;
+        case 2: reg = MAX77812_REG_M2_VOUT; break;
+        case 3: reg = MAX77812_REG_M3_VOUT; break;
+        case 4: reg = MAX77812_REG_M4_VOUT; break;
+        default: return -1;
+    }
     return i2c_write_reg8_hal(dev, reg, code);
 }
 
@@ -247,3 +261,109 @@ int max77812_example_quick_start(max77812_t *dev)
     if (max77812_set_power_seq(dev, 0, 0, 1, 2, 2, 1, 0, 0)) return -1; /* 上電 M2/M3/M4 0/1/2 step；關機反序 */
     return max77812_config_and_enable_4phase(dev, 1000, 1000, 1000, 1000);
 }
+
+/*
+ * 功用：
+ * 讀取單顆 MAX77812 目前 0x00~0x3F 的所有暫存器值，
+ * 並寫入指定的 MAX77812_MAP 結構。
+ *
+ * 參數：
+ * dev : MAX77812 裝置控制物件
+ * map : 目的地結構指標
+ *
+ * 回傳：
+ * 0  : 成功
+ * -1 : 失敗
+ */
+int max77812_read_all_regs_to_map(max77812_t *dev, MAX77812_MAP *map)
+{
+    uint8_t reg_val;
+
+    if ((dev == NULL) || (map == NULL))
+        return -1;
+
+    if (i2c_read_reg8_hal(dev, 0x00, &map->REG_RESET)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x01, &map->INT_SRC)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x02, &map->INT_SRC_M)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x03, &map->TOPSYS_INT)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x04, &map->TOPSYS_INT_M)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x05, &map->TOPSYS_STAT)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x06, &map->EN_CTRL)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x07, &map->STUP_DLY1)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x08, &map->STUP_DLY2)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x09, &map->STUP_DLY3)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x0A, &map->SHDN_DLY1)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x0B, &map->SHDN_DLY2)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x0C, &map->SHDN_DLY3)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x0D, &map->SHDN_DLY4)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x0E, &map->WDTRSTB_DEB)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x0F, &map->GPI_FUNC)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x10, &map->GPI_DEB1)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x11, &map->GPI_DEB2)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x12, &map->GPI_PD_CTRL)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x13, &map->PROT_CFG)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x14, &map->RESERVED_0x94)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x15, &map->I2C_CFG)) return -1;
+
+    for (uint8_t i = 0; i < 10; i++)
+    {
+        if (i2c_read_reg8_hal(dev, (uint8_t)(0x16 + i), &reg_val)) return -1;
+        map->RESERVED_0x96_0x9F[i] = reg_val;
+    }
+
+    if (i2c_read_reg8_hal(dev, 0x20, &map->BUCK_INT)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x21, &map->BUCK_INT_M)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x22, &map->BUCK_STAT)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x23, &map->M1_VOUT)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x24, &map->M2_VOUT)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x25, &map->M3_VOUT)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x26, &map->M4_VOUT)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x27, &map->M1_VOUT_D)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x28, &map->M2_VOUT_D)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x29, &map->M3_VOUT_D)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x2A, &map->M4_VOUT_D)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x2B, &map->M1_VOUT_S)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x2C, &map->M2_VOUT_S)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x2D, &map->M3_VOUT_S)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x2E, &map->M4_VOUT_S)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x2F, &map->M1_CGF)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x30, &map->M2_CGF)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x31, &map->M3_CGF)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x32, &map->M4_CGF)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x33, &map->GLB_CFG1)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x34, &map->GLB_CFG2)) return -1;
+    if (i2c_read_reg8_hal(dev, 0x35, &map->GLB_CFG3)) return -1;
+
+    for (uint8_t i = 0; i < 10; i++)
+    {
+        if (i2c_read_reg8_hal(dev, (uint8_t)(0x36 + i), &reg_val)) return -1;
+        map->RESERVED_0xB6_0xBF[i] = reg_val;
+    }
+
+    return 0;
+}
+
+/*
+ * 功用：
+ * 讀取兩顆 MAX77812 的所有暫存器，
+ * 並分別存入全域 PMIC.MAX77812[0] 與 PMIC.MAX77812[1]。
+ *
+ * 參數：
+ * dev1 : 第 1 顆 MAX77812
+ * dev2 : 第 2 顆 MAX77812
+ *
+ * 回傳：
+ * 0  : 成功
+ * -1 : 任一顆讀取失敗
+ */
+int max77812_read_two_devs_to_pmic(max77812_t *dev1, max77812_t *dev2)
+{
+    if (max77812_read_all_regs_to_map(dev1, &PMIC.MAX77812[0]) != 0)
+        return -1;
+
+    if (max77812_read_all_regs_to_map(dev2, &PMIC.MAX77812[1]) != 0)
+        return -1;
+
+    return 0;
+}
+
